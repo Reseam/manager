@@ -13,6 +13,7 @@ import app.reseam.manager.data.PatchedAppRepository
 import app.reseam.manager.data.SavedApk
 import app.reseam.manager.data.SavedApkRepository
 import app.reseam.manager.data.SettingsRepository
+import app.reseam.manager.data.VersionOption
 import app.reseam.manager.data.isNewerVersion
 import app.reseam.manager.platform.DeviceProfile
 import app.reseam.manager.platform.InstalledApp
@@ -92,13 +93,13 @@ class AppUpdatePlanner(
     /** One app the service can't answer for keeps what it had; the others still update. */
     suspend fun checkNewest() {
         val catalog = bundles.catalog.filterNotNull().first()
-        val apps = patchedApps.apps.first().filterNot { it.followsOriginal }
+        val apps = patchedApps.apps.first()
         for (app in apps) {
             val newer = catalog.versions(app.packageName).mapNotNull { it.versionName }.filter { version -> app.versionName?.let { isNewerVersion(version, it) } ?: true }
             requirements.check(app.packageName, newer)
         }
         val unpinned = apps
-            .filter { catalog.versions(it.packageName).first().versionName == null }
+            .filter { !it.followsOriginal && catalog.versions(it.packageName).first().versionName == null }
             .map { it.packageName }
             .distinct()
         for (packageName in unpinned) {
@@ -131,17 +132,31 @@ class AppUpdatePlanner(
         known: AndroidRequirementLibrary,
     ): AppUpdate? {
         val versionName = app.versionName ?: return null
+        val options = catalog.versions(app.packageName)
         if (app.followsOriginal) {
             val installed = original?.versionName ?: return null
+            if (!settings.settings.value.allowIncompatiblePatches && options.excludes(installed)) return newer(app, installed, options, patches, newest, known)
             if (installed != versionName) return offer(AppUpdate(app, AppSource.Installed(installed), UpdateReason.Original(installed)), editor(app, installed, patches))
             return patchUpdate(app, versionName, patches, saved)
         }
-        val option = requirements.fit(app.packageName, catalog.versions(app.packageName), known).first()
-        val target = (if (option.android is AndroidFit.Needs) null else option.versionName ?: newest[app.packageName])?.takeIf { isNewerVersion(it, versionName) }
-        val newer = target?.let { offer(AppUpdate(app, AppSource.Download(it), UpdateReason.Version(it)), editor(app, it, patches)) }
+        val newer = newer(app, versionName, options, patches, newest, known)
         // A newer version the patches fail on still leaves patch changes for the version the app has.
         if (newer != null && !newer.held) return newer
         return patchUpdate(app, versionName, patches, saved) ?: newer
+    }
+
+    /** Patching the version the patches recommend, downloaded, when it is newer than [than] and runs on the device. */
+    private fun newer(
+        app: PatchedApp,
+        than: String,
+        options: List<VersionOption>,
+        patches: Map<String, List<PatchMetadata>>,
+        newest: Map<String, String>,
+        known: AndroidRequirementLibrary,
+    ): AppUpdate? {
+        val option = requirements.fit(app.packageName, options, known).first()
+        val target = (if (option.android is AndroidFit.Needs) null else option.versionName ?: newest[app.packageName])?.takeIf { isNewerVersion(it, than) } ?: return null
+        return offer(AppUpdate(app, AppSource.Download(target), UpdateReason.Version(target)), editor(app, target, patches))
     }
 
     private suspend fun patchUpdate(app: PatchedApp, versionName: String, patches: Map<String, List<PatchMetadata>>, saved: List<SavedApk>): AppUpdate? {
@@ -195,9 +210,14 @@ class AppUpdatePlanner(
 
 /**
  * The original stays on the device beside the build, so updates follow it as the store updates it: a mount, or an
- * install from the installed app under another package. Other builds follow the versions the patches support.
+ * install from the installed app under another package. Other builds, and these once the patches [exclude][excludes] the store's
+ * version, follow the versions the patches support.
  */
 private val PatchedApp.followsOriginal: Boolean
     get() = installMethod == InstallMethod.MOUNT || (source is AppSource.Installed && installedAs != packageName)
+
+/** The app's patches name the versions they take, and [versionName] is not one of them. */
+private fun List<VersionOption>.excludes(versionName: String): Boolean =
+    any { it.versionName != null } && none { it.versionName == versionName || (it.versionName == null && it.patchCount > 0) }
 
 private data class PlanInputs(val apps: List<PatchedApp>, val patches: Map<String, List<PatchMetadata>>, val newest: Map<String, String>, val known: AndroidRequirementLibrary)
