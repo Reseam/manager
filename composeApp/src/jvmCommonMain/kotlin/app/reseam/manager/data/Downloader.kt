@@ -137,8 +137,9 @@ class Downloader(private val baseUrl: String, private val session: SourceSession
     suspend fun resolve(build: Build): DownloadTarget =
         ask(Query(source, "resolve", build = build.id), DownloadTarget.serializer())
 
-    suspend fun download(target: DownloadTarget, into: PlatformFile, onProgress: (Transfer) -> Unit) =
+    suspend fun download(target: DownloadTarget, into: PlatformFile, onProgress: (Transfer) -> Unit) = challengeable(target.url) {
         httpDownload(target.url, into, sourceHeaders(target.url) + target.headers, onProgress)
+    }
 
     private suspend fun <T> ask(query: Query, serializer: DeserializationStrategy<T>): T = lock.withLock {
         withContext(Dispatchers.IO) {
@@ -160,13 +161,16 @@ class Downloader(private val baseUrl: String, private val session: SourceSession
     private suspend fun fetch(request: Request): Page {
         val headers = sourceHeaders(request.url) + request.headers
         val body = if (request.method == "POST") request.body.orEmpty() else null
-        val page = try {
-            httpText(request.url, headers, body)
-        } catch (refused: HttpStatusException) {
-            if (refused.header("cf-mitigated") == "challenge") throw Failure.HumanCheckRequired(request.url)
-            throw refused
-        }
+        val page = challengeable(request.url) { httpText(request.url, headers, body) }
         return Page(request.id, page.status, page.body)
+    }
+
+    /** The source's bot check refuses [url] until the user passes it in a browser. */
+    private suspend fun <T> challengeable(url: String, request: suspend () -> T): T = try {
+        request()
+    } catch (refused: HttpStatusException) {
+        if (refused.header("cf-mitigated") == "challenge") throw Failure.HumanCheckRequired(url)
+        throw refused
     }
 
     private fun sourceHeaders(url: String): Map<String, String> = buildMap {
