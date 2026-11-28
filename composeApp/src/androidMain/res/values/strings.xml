@@ -3,4 +3,5 @@
     <string name="notification_channel_progress">Patching</string>
     <string name="notification_channel_runs">Patch results</string>
     <string name="notification_channel_updates">Updates</string>
+    <string name="notification_channel_crashes">Crash reports</string>
 </resources>

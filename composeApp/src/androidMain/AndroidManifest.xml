@@ -71,6 +71,12 @@
                 android:resource="@xml/artifact_paths" />
         </provider>
 
+        <!-- Patched apps report their crashes here; the provider checks who is calling. -->
+        <provider
+            android:name=".platform.CrashReportProvider"
+            android:authorities="${applicationId}.crashes"
+            android:exported="true" />
+
         <receiver
             android:name=".platform.InstallResultReceiver"
             android:exported="false" />

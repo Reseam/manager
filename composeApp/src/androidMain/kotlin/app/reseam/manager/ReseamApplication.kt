@@ -7,19 +7,29 @@ import app.reseam.manager.platform.AndroidApkPresentationReader
 import app.reseam.manager.platform.AndroidBackgroundRun
 import app.reseam.manager.platform.AndroidInstalledApps
 import app.reseam.manager.platform.AndroidInstaller
+import app.reseam.manager.platform.AndroidReportShare
 import app.reseam.manager.platform.AndroidSourceSession
 import app.reseam.manager.platform.ApkManagerInstaller
 import app.reseam.manager.platform.DeviceProfile
 import app.reseam.manager.platform.RootAppMounter
+import app.reseam.manager.platform.RootCrashLogs
 import app.reseam.manager.platform.WorkBackgroundUpdates
 import app.reseam.manager.platform.applyLanguage
 import app.reseam.manager.platform.createNotificationChannels
 import app.reseam.sdk.ReseamAndroidHost
 import io.github.vinceglb.filekit.PlatformFile
+import java.util.concurrent.CountDownLatch
 
 class ReseamApplication : Application() {
     lateinit var graph: AppGraph
         private set
+    private val created = CountDownLatch(1)
+
+    /** Other apps can call Manager's content providers before [onCreate] has made the graph. */
+    fun awaitGraph(): AppGraph {
+        created.await()
+        return graph
+    }
 
     override fun onCreate() {
         super.onCreate()
@@ -39,9 +49,12 @@ class ReseamApplication : Application() {
             backgroundRun = AndroidBackgroundRun(this),
             backgroundUpdates = WorkBackgroundUpdates(this),
             managerInstaller = ApkManagerInstaller.forDevice(installer),
+            reportShare = AndroidReportShare(this),
+            crashLogs = RootCrashLogs(),
         )
         // Background work has no screen to set the language, and its notifications use it.
         applyLanguage(graph.settings.settings.value.language, resources.configuration)
         createNotificationChannels(this)
+        created.countDown()
     }
 }

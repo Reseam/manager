@@ -5,20 +5,32 @@ import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.res.Configuration
+import androidx.core.app.NotificationCompat
+import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.getSystemService
 import app.reseam.manager.R
+import app.reseam.manager.data.CrashReport
+import app.reseam.manager.data.PatchedApp
+import app.reseam.manager.resources.Res
+import app.reseam.manager.resources.notify_crash_body
+import app.reseam.manager.resources.notify_crash_title
 import java.util.Locale
+import org.jetbrains.compose.resources.getString
 
 internal const val ProgressChannel = "progress"
 internal const val ResultChannel = "runs"
 internal const val UpdatesChannel = "updates"
+internal const val CrashesChannel = "crashes"
 
 internal const val ResultNotificationId = 1
 internal const val ProgressNotificationId = 2
 internal const val ManagerUpdateNotificationId = 3
 internal const val AppUpdatesNotificationId = 4
 
-/** Patching shows progress quietly; results of the user's own runs and updates found in the background can each be muted. */
+/** Tagged with the build's package, so each app shows its latest crash. */
+internal const val CrashNotificationId = 5
+
+/** Patching shows progress quietly; results of the user's own runs, updates found in the background and crashes of patched apps can each be muted. */
 fun createNotificationChannels(context: Context) {
     // The app's language can differ from the device's, which is all the context's own resources know.
     val localized = context.createConfigurationContext(Configuration(context.resources.configuration).apply { setLocale(Locale.getDefault()) })
@@ -27,6 +39,7 @@ fun createNotificationChannels(context: Context) {
             NotificationChannel(ProgressChannel, localized.getString(R.string.notification_channel_progress), NotificationManager.IMPORTANCE_LOW),
             NotificationChannel(ResultChannel, localized.getString(R.string.notification_channel_runs), NotificationManager.IMPORTANCE_DEFAULT),
             NotificationChannel(UpdatesChannel, localized.getString(R.string.notification_channel_updates), NotificationManager.IMPORTANCE_DEFAULT),
+            NotificationChannel(CrashesChannel, localized.getString(R.string.notification_channel_crashes), NotificationManager.IMPORTANCE_DEFAULT),
         ),
     )
 }
@@ -41,9 +54,32 @@ internal fun updateApps(context: Context): PendingIntent = PendingIntent.getActi
     PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
 )
 
+const val ShowCrashAction = "app.reseam.manager.action.SHOW_CRASH"
+const val CrashIdExtra = "app.reseam.manager.extra.CRASH_ID"
+
+internal fun showCrash(context: Context, id: String): PendingIntent = PendingIntent.getActivity(
+    context,
+    id.hashCode(),
+    checkNotNull(context.packageManager.getLaunchIntentForPackage(context.packageName)).setAction(ShowCrashAction).putExtra(CrashIdExtra, id),
+    PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+)
+
 internal fun openManager(context: Context): PendingIntent = PendingIntent.getActivity(
     context,
     0,
     context.packageManager.getLaunchIntentForPackage(context.packageName),
     PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
 )
+
+internal suspend fun Context.notifyCrash(app: PatchedApp, report: CrashReport) {
+    val notifications = NotificationManagerCompat.from(this)
+    if (!notifications.areNotificationsEnabled()) return
+    val notification = NotificationCompat.Builder(this, CrashesChannel)
+        .setSmallIcon(R.drawable.ic_launcher_foreground)
+        .setContentTitle(getString(Res.string.notify_crash_title, app.name))
+        .setContentText(report.headline.ifEmpty { getString(Res.string.notify_crash_body) })
+        .setContentIntent(showCrash(this, report.id))
+        .setAutoCancel(true)
+        .build()
+    notifications.notify(app.packageName, CrashNotificationId, notification)
+}

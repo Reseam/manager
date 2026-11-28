@@ -29,7 +29,7 @@ import org.jetbrains.compose.resources.getString
  * Checks for a new Manager, new patches and new app versions, as opening Manager does. With auto-update on and
  * notifications allowed, so no app changes without the user hearing, patched apps update; when installing would ask
  * first (Play Protect), they get ready and wait for one tap. Otherwise the user hears they can update. Each finding is
- * told once.
+ * told once. Mounted builds' crashes are told here too: they reach Manager only when it reads Android's logs.
  */
 class AppUpdateWorker(context: Context, parameters: WorkerParameters) : CoroutineWorker(context, parameters) {
     private val notifications = UpdateNotifications(context)
@@ -50,6 +50,7 @@ class AppUpdateWorker(context: Context, parameters: WorkerParameters) : Coroutin
                 prepare(graph, asking)
             }
         }
+        graph.mountedCrashes?.collect()?.forEach { (app, report) -> applicationContext.notifyCrash(app, report) }
         return Result.success()
     }
 

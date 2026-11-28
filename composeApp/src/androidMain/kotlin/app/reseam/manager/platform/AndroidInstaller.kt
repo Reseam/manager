@@ -8,7 +8,6 @@ import android.content.pm.PackageInstaller
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings
-import androidx.core.content.FileProvider
 import app.reseam.manager.data.Failure
 import app.reseam.manager.data.Installer
 import app.reseam.manager.data.exportArtifact
@@ -67,12 +66,7 @@ class AndroidInstaller(private val context: Context) : ArtifactAction {
         } else {
             File(artifact.path)
         }
-        val uri = FileProvider.getUriForFile(context, "${context.packageName}.artifacts", file)
-        val send = Intent(Intent.ACTION_SEND)
-            .setType("application/vnd.android.package-archive")
-            .putExtra(Intent.EXTRA_STREAM, uri)
-            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-        context.startActivity(Intent.createChooser(send, null).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        context.shareFile(file, "application/vnd.android.package-archive")
         return true
     }
 

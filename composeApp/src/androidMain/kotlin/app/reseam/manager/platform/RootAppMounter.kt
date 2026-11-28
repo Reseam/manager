@@ -113,16 +113,12 @@ class RootAppMounter(private val context: Context) : AppMounter {
 
     private suspend fun root(script: RootScript): String = root(script) { it.readBytes().decodeToString() }
 
-    private suspend fun <T> root(script: RootScript, read: (InputStream) -> T): T = withContext(Dispatchers.IO) {
-        val shell = when (script.namespace) {
+    private suspend fun <T> root(script: RootScript, read: (InputStream) -> T): T = runAsRoot(
+        when (script.namespace) {
             MountNamespace.GLOBAL -> "sh"
             MountNamespace.PRIVATE -> "unshare -m sh"
-        }
-        val process = ProcessBuilder("su", "--mount-master", "-c", shell).start()
-        process.outputStream.bufferedWriter().use { it.write(script.script) }
-        val result = process.inputStream.use(read)
-        val errors = process.errorStream.bufferedReader().use { it.readText() }
-        if (process.waitFor() != 0) throw Failure.RootCommandFailed(errors.trim())
-        result
-    }
+        },
+        script.script,
+        read,
+    )
 }

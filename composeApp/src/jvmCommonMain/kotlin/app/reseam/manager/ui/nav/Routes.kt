@@ -1,11 +1,16 @@
 package app.reseam.manager.ui.nav
 
 import androidx.navigation3.runtime.NavKey
+import androidx.savedstate.serialization.SavedStateConfiguration
 import app.reseam.manager.data.AppSource
 import app.reseam.manager.data.Fit
+import app.reseam.manager.data.PatchedAppKey
 import app.reseam.manager.sdk.SelectionSerializer
 import app.reseam.sdk.PatchSelection
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.modules.SerializersModule
+import kotlinx.serialization.modules.polymorphic
+import kotlinx.serialization.modules.subclass
 
 @Serializable
 sealed interface Route : NavKey {
@@ -27,6 +32,10 @@ sealed interface Route : NavKey {
         val unusedBundles: Set<String>,
         val startedAtEpochMs: Long,
     ) : Route
+
+    @Serializable data class Crashes(val build: PatchedAppKey) : Route
+
+    @Serializable data class Crash(val id: String) : Route
 
     @Serializable data object Settings : Route
 
@@ -63,3 +72,30 @@ val Route.packageName: String?
         is Route.Patches -> packageName
         else -> null
     }
+
+/** Every route, so the back stack outlives the process. */
+internal val NavState = SavedStateConfiguration {
+    serializersModule = SerializersModule {
+        polymorphic(NavKey::class) {
+            subclass(Route.Home::class)
+            subclass(Route.App::class)
+            subclass(Route.Patches::class)
+            subclass(Route.Run::class)
+            subclass(Route.Crashes::class)
+            subclass(Route.Crash::class)
+            subclass(Route.Settings::class)
+            subclass(Route.Sources::class)
+            subclass(Route.Source::class)
+            subclass(Route.SourceReview::class)
+            subclass(Route.Patch::class)
+            subclass(Route.SigningKey::class)
+            subclass(Route.SavedApks::class)
+            subclass(Route.Licenses::class)
+            subclass(Route.Updates::class)
+            subclass(Route.Announcement::class)
+            subclass(Route.WhatsNew::class)
+            subclass(Route.Releases::class)
+            subclass(Route.Release::class)
+        }
+    }
+}

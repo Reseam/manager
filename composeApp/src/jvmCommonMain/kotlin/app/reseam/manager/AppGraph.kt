@@ -11,11 +11,14 @@ import app.reseam.manager.data.BundleLibrary
 import app.reseam.manager.data.BundleRepository
 import app.reseam.manager.data.BundleSyncer
 import app.reseam.manager.data.CommunityRepository
+import app.reseam.manager.data.CrashLibrary
+import app.reseam.manager.data.CrashReportRepository
 import app.reseam.manager.data.DefaultDownloaderBaseUrl
 import app.reseam.manager.data.DefaultSource
 import app.reseam.manager.data.Downloader
 import app.reseam.manager.data.JsonStore
 import app.reseam.manager.data.ManagerUpdater
+import app.reseam.manager.data.MountedCrashCollector
 import app.reseam.manager.data.PatchedAppLibrary
 import app.reseam.manager.data.PatchedAppRepository
 import app.reseam.manager.data.SavedApkLibrary
@@ -34,7 +37,9 @@ import app.reseam.manager.platform.BackgroundUpdates
 import app.reseam.manager.platform.DeviceProfile
 import app.reseam.manager.platform.InstalledApps
 import app.reseam.manager.platform.ManagerInstaller
+import app.reseam.manager.platform.ReportShare
 import app.reseam.manager.platform.SourceSession
+import app.reseam.manager.platform.SystemCrashLogs
 import app.reseam.manager.resources.Res
 import app.reseam.manager.resources.notify_updating_title
 import io.github.vinceglb.filekit.PlatformFile
@@ -43,9 +48,12 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.getString
 
@@ -61,6 +69,10 @@ class AppGraph(
     val backgroundRun: BackgroundRun?,
     val backgroundUpdates: BackgroundUpdates?,
     managerInstaller: ManagerInstaller?,
+    /** Null where there is no share sheet, as on desktop: reports are saved instead. */
+    val reportShare: ReportShare?,
+    /** Null where Manager can't mount, as on desktop. */
+    crashLogs: SystemCrashLogs?,
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val appIdentities = AppIdentityReader(cacheDirectory / "icons", presentation)
@@ -84,7 +96,21 @@ class AppGraph(
     val appUpdates = AppUpdatePlanner(bundles, patchedApps, savedApks, settings, installedApps, downloader, androidRequirements, device)
     val appUpdater = AppUpdater(scope, bundles, apkSources, patcher, patchedApps, actions, artifactAction, settings, backgroundRun) { getString(Res.string.notify_updating_title, it) }
     val updateChecks = UpdateChecks(scope, announcements, managerUpdates, bundleSyncer, appUpdates)
-    val debugReports = DebugReports(installedApps, actions, bundles, signingKeys, settings, device)
+    val crashReports = CrashReportRepository(JsonStore(dataDirectory, "crashes.json", CrashLibrary.serializer(), CrashLibrary()), dataDirectory / "crashes")
+    val mountedCrashes = crashLogs?.let { MountedCrashCollector(it, patchedApps, crashReports) }
+    val debugReports = DebugReports(installedApps, actions, bundles, signingKeys, settings, crashReports, device)
+    private val crashesToShow = Channel<String>(Channel.CONFLATED)
+
+    /** Crash reports to open, by id, as their notifications are tapped. */
+    val shownCrashes: Flow<String> = crashesToShow.receiveAsFlow()
+
+    fun showCrash(id: String) {
+        crashesToShow.trySend(id)
+    }
+
+    fun collectMountedCrashes() {
+        mountedCrashes?.let { scope.launch { notices.attempt { it.collect() } } }
+    }
 
     /** Starts every update found that isn't already running. */
     fun updateAllApps() {
@@ -106,6 +132,9 @@ class AppGraph(
             }
         }
         backgroundUpdates?.schedule()
+        scope.launch {
+            patchedApps.apps.collect { apps -> notices.attempt { crashReports.retain(apps.map { it.key }.toSet()) } }
+        }
         scope.launch {
             bundles.catalog.filterNotNull().collectLatest { catalog ->
                 val packageNames = catalog.apps.map { it.packageName }

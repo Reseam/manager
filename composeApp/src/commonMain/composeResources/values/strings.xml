@@ -186,6 +186,27 @@
     <string name="patched_remove">Remove</string>
     <string name="patched_debug">Save debug info</string>
     <string name="patched_debug_supporting">Versions, sources, patches and device, for bug reports</string>
+    <string name="patched_crashes">Crash reports</string>
+    <plurals name="patched_crashes_supporting">
+        <item quantity="one">%1$d report, latest %2$s</item>
+        <item quantity="other">%1$d reports, latest %2$s</item>
+    </plurals>
+    <string name="crashes_empty_title">No crash reports</string>
+    <string name="crashes_empty_body">When %1$s crashes, its report shows here.</string>
+    <string name="crashes_delete">Delete all reports</string>
+    <string name="crash_kind_java">Crash</string>
+    <string name="crash_kind_native">Native crash</string>
+    <string name="crash_kind_anr">Not responding</string>
+    <string name="crash_meta">%1$s · %2$s</string>
+    <string name="crash_process">Process %1$s, PID %2$d</string>
+    <string name="crash_trace">Trace</string>
+    <string name="crash_log">Recent log</string>
+    <string name="crash_share">Share report</string>
+    <string name="crash_save">Save report</string>
+    <string name="crash_copy">Copy report</string>
+    <string name="crash_gone_title">Report deleted</string>
+    <string name="crash_failed_title">Couldn’t read the report</string>
+    <string name="crash_gone_body">This crash report is no longer on this device.</string>
     <string name="remove_title">Remove %1$s?</string>
     <string name="remove_body">Deletes the patched APK. The app on your phone stays installed.</string>
     <string name="remove_body_mounted">Unmounts it and deletes the patched APK. The original app stays installed.</string>
@@ -265,6 +286,8 @@
         <item quantity="other">%1$d patched apps can update</item>
     </plurals>
     <string name="notify_manager_update_body">Open Reseam Manager to update</string>
+    <string name="notify_crash_title">%1$s crashed</string>
+    <string name="notify_crash_body">Tap to see the crash report</string>
     <plurals name="notify_updates_ready_title">
         <item quantity="one">%1$d patched app is ready to update</item>
         <item quantity="other">%1$d patched apps are ready to update</item>

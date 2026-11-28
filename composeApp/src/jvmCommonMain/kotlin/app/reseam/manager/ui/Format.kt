@@ -32,6 +32,9 @@ fun versionLabel(versionName: String?): String =
 fun localDate(isoInstant: String): String =
     runCatching { DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withZone(ZoneId.systemDefault()).format(Instant.parse(isoInstant)) }.getOrDefault(isoInstant)
 
+fun localDateTime(epochMs: Long): String =
+    DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM, FormatStyle.SHORT).withZone(ZoneId.systemDefault()).format(Instant.ofEpochMilli(epochMs))
+
 fun String.fingerprint(length: Int = 16): String = take(length).chunked(4).joinToString(" ")
 
 @Composable

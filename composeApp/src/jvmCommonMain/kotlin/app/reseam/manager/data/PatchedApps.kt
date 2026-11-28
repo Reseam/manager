@@ -26,6 +26,7 @@ import kotlinx.serialization.Serializable
 data class AppliedPatch(val id: String, val bundle: String, val name: String = id)
 
 /** A library entry: an app keeps one build per install method, since a mount and an install reach different places. */
+@Serializable
 data class PatchedAppKey(val packageName: String, val installMethod: InstallMethod) {
     /** Never the `<package>.reseamed` of libraries that kept one build per app, so their files can't be overwritten by another build. */
     val stem: String get() = "$packageName-reseamed-${installMethod.name.lowercase()}"

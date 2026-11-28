@@ -4,6 +4,8 @@ import app.reseam.manager.data.AppSource
 import app.reseam.manager.data.AppliedPatch
 import app.reseam.manager.data.BundleRef
 import app.reseam.manager.data.BundleRepository
+import app.reseam.manager.data.CrashReport
+import app.reseam.manager.data.CrashReportRepository
 import app.reseam.manager.data.PatchedApp
 import app.reseam.manager.data.SettingsRepository
 import app.reseam.manager.data.SigningKeyRepository
@@ -15,6 +17,7 @@ import app.reseam.sdk.OptionValue
 import app.reseam.sdk.PatchSelection
 import kotlin.time.ExperimentalTime
 import kotlin.time.Instant
+import kotlinx.coroutines.flow.first
 
 class DebugReports(
     private val installedApps: InstalledApps?,
@@ -22,10 +25,14 @@ class DebugReports(
     private val bundles: BundleRepository,
     private val signingKeys: SigningKeyRepository,
     private val settings: SettingsRepository,
+    private val crashReports: CrashReportRepository,
     private val device: DeviceProfile?,
 ) {
+    /** Ends with the build's latest crash, if it has one. */
+    suspend fun of(app: PatchedApp): String = of(app, crashReports.of(app.key).first().firstOrNull())
+
     @OptIn(ExperimentalTime::class)
-    suspend fun of(app: PatchedApp): String {
+    suspend fun of(app: PatchedApp, crash: CrashReport?): String {
         val installed = installedApps?.query(listOfNotNull(app.packageName, app.installedAs))?.associateBy { it.packageName }
         val settings = settings.settings.value
         return buildString {
@@ -72,6 +79,21 @@ class DebugReports(
             field("Auto-install after patching", settings.installAfterPatching.yesNo)
             field("Keep downloads", settings.keepDownloads.yesNo)
             field("Mount with root", settings.mountWithRoot.yesNo)
+
+            if (crash != null) {
+                val detail = crashReports.detail(crash)
+                section("Crash")
+                field("Kind", crash.kind.name.lowercase())
+                field("At", Instant.fromEpochMilliseconds(crash.atEpochMs))
+                field("Version", listOfNotNull(crash.versionName, crash.versionCode?.let { "($it)" }).joinToString(" "))
+                field("Process", "${crash.process} (pid ${crash.pid})")
+                section("Trace")
+                append(detail.trace.trimEnd()).append('\n')
+                detail.log?.let {
+                    section("Recent log")
+                    append(it.trimEnd()).append('\n')
+                }
+            }
         }
     }
 }

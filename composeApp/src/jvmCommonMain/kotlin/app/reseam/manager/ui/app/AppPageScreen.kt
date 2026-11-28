@@ -4,7 +4,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -25,43 +24,28 @@ import androidx.compose.ui.draw.clip
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.reseam.manager.data.PatchedAppKey
 import app.reseam.manager.resources.*
-import app.reseam.manager.ui.ArtifactTask
 import app.reseam.manager.ui.HumanCheckSheet
 import app.reseam.manager.ui.ReplaceDialog
 import app.reseam.manager.ui.UpdateStoppedDialog
 import app.reseam.manager.ui.components.AppHeader
 import app.reseam.manager.ui.components.BottomBarLayout
 import app.reseam.manager.ui.components.Button
-import app.reseam.manager.ui.components.Chevron
 import app.reseam.manager.ui.components.ConfirmDialog
-import app.reseam.manager.ui.components.GroupedItem
 import app.reseam.manager.ui.components.Icons
-import app.reseam.manager.ui.components.ItemGroup
-import app.reseam.manager.ui.components.PatchesCard
-import app.reseam.manager.ui.components.SectionLabel
-import app.reseam.manager.ui.components.Spinner
-import app.reseam.manager.ui.components.SwitchItem
 import app.reseam.manager.ui.components.TopBar
-import app.reseam.manager.ui.deliverIcon
-import app.reseam.manager.ui.deliverLabel
 import app.reseam.manager.ui.nav.ContainerEnd
 import app.reseam.manager.ui.nav.Route
 import app.reseam.manager.ui.nav.SharedKeys
 import app.reseam.manager.ui.nav.sharedContainer
-import app.reseam.manager.ui.shareLabel
 import app.reseam.manager.ui.theme.Layout
 import app.reseam.manager.ui.theme.Radius
 import app.reseam.manager.ui.theme.Space
 import app.reseam.manager.ui.updateAction
 import app.reseam.manager.ui.versionLabel
-import app.reseam.sdk.InstallMethod
-import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
-private const val PreviewChips = 4
-
 @Composable
-fun AppPageScreen(viewModel: AppPageViewModel, onBack: () -> Unit, onSelectPatches: () -> Unit, onRun: (Route.Run) -> Unit) {
+fun AppPageScreen(viewModel: AppPageViewModel, onBack: () -> Unit, onSelectPatches: () -> Unit, onRun: (Route.Run) -> Unit, onCrashes: (PatchedAppKey) -> Unit) {
     val session = viewModel.session
     val app by session.app.collectAsStateWithLifecycle()
     val source by session.source.collectAsStateWithLifecycle()
@@ -76,6 +60,7 @@ fun AppPageScreen(viewModel: AppPageViewModel, onBack: () -> Unit, onSelectPatch
     val updatingPatches by viewModel.updatingPatches.collectAsStateWithLifecycle()
     val presence by viewModel.presence.collectAsStateWithLifecycle()
     val update by viewModel.update.collectAsStateWithLifecycle()
+    val crashes by viewModel.crashes.collectAsStateWithLifecycle()
     var choosingSource by remember { mutableStateOf(false) }
     var removing by remember { mutableStateOf<PatchedAppKey?>(null) }
     var checking by remember { mutableStateOf<String?>(null) }
@@ -134,39 +119,10 @@ fun AppPageScreen(viewModel: AppPageViewModel, onBack: () -> Unit, onSelectPatch
                     .padding(start = Layout.margin, end = Layout.margin, top = Space.xxl, bottom = Space.lg),
                 verticalArrangement = Arrangement.spacedBy(Space.md),
             ) {
-                builds.forEach { build -> PatchedSection(build, viewModel, onRemove = { removing = build.app.key }) }
-                SectionLabel(stringResource(Res.string.app_patches))
-                editor?.let { editor ->
-                    val enabled = editor.enabled
-                    PatchesCard(
-                        title = patchCounts(editor),
-                        supporting = presetLabel(editor.preset),
-                        chips = enabled.take(PreviewChips).map { it.text.name },
-                        more = (enabled.size - PreviewChips).takeIf { it > 0 }?.let { stringResource(Res.string.app_more, it) },
-                        onClick = onSelectPatches,
-                        note = editorNote(editor),
-                    )
+                builds.forEach { build ->
+                    PatchedSection(build, viewModel, crashes[build.app.key].orEmpty(), onCrashes = { onCrashes(build.app.key) }, onRemove = { removing = build.app.key })
                 }
-                SectionLabel(stringResource(Res.string.app_file), Modifier.padding(top = Space.sm))
-                ItemGroup {
-                    source?.let { current ->
-                        item { shape ->
-                            GroupedItem(
-                                title = current.title(),
-                                supporting = current.supporting(versions),
-                                shape = shape,
-                                icon = current.icon,
-                                onClick = { choosingSource = true },
-                                trailing = { Chevron() },
-                            )
-                        }
-                    }
-                    if (canMount) {
-                        item { shape ->
-                            SwitchItem(stringResource(Res.string.app_mount), mount, session::setMount, shape, supporting = stringResource(Res.string.app_mount_supporting), icon = Icons.Layers)
-                        }
-                    }
-                }
+                SetupSection(session, canMount, onSelectPatches, onChooseSource = { choosingSource = true })
             }
         }
     }
@@ -217,81 +173,4 @@ fun AppPageScreen(viewModel: AppPageViewModel, onBack: () -> Unit, onSelectPatch
 private fun Presence.label(): String = when (this) {
     is Presence.Installed -> versionLabel(versionName)
     Presence.NotInstalled -> stringResource(Res.string.app_not_installed)
-}
-
-@Composable
-private fun ColumnScope.PatchedSection(build: BuildState, viewModel: AppPageViewModel, onRemove: () -> Unit) {
-    val (app, status) = build
-    val (outputExists, installed, mount) = status
-    val job by viewModel.tasks.busy.collectAsStateWithLifecycle()
-    val idle = job == null
-    val busy = job?.takeIf { it.build == app.key }?.task
-    SectionLabel(stringResource(if (app.installMethod == InstallMethod.MOUNT) Res.string.app_patched_mount else Res.string.app_patched))
-    ItemGroup(Modifier.padding(bottom = Space.sm)) {
-        if (installed && viewModel.canOpenApps) {
-            item { shape ->
-                GroupedItem(stringResource(Res.string.patched_open, app.name), shape, icon = Icons.ExternalLink, onClick = { viewModel.openPatched(app) })
-            }
-        }
-        if (app.installMethod == InstallMethod.MOUNT) {
-            item { shape ->
-                SwitchItem(
-                    title = stringResource(Res.string.app_mount),
-                    checked = mount == MountStatus.Mounted,
-                    onCheckedChange = { if (it) viewModel.tasks.mount(app.key) else viewModel.tasks.unmount(app.key) },
-                    shape = shape,
-                    supporting = when (val status = mount) {
-                        MountStatus.Mounted -> stringResource(Res.string.mount_on)
-                        MountStatus.NotInstalled -> stringResource(Res.string.mount_not_installed, app.name)
-                        is MountStatus.Updated -> stringResource(Res.string.mount_updated, status.installedVersion.orEmpty())
-                        MountStatus.NotMounted, MountStatus.Checking -> stringResource(Res.string.mount_off)
-                    },
-                    icon = Icons.Layers,
-                    enabled = idle && (mount == MountStatus.Mounted || mount == MountStatus.NotMounted && outputExists),
-                )
-            }
-        } else if (outputExists) {
-            item { shape ->
-                GroupedItem(
-                    title = viewModel.artifactKind.deliverLabel(),
-                    supporting = pluralStringResource(Res.plurals.patched_summary, app.patches.size, app.patches.size, app.versionName.orEmpty()),
-                    shape = shape,
-                    icon = viewModel.artifactKind.deliverIcon,
-                    onClick = { viewModel.tasks.deliver(app.key) }.takeIf { idle },
-                    trailing = { if (busy == ArtifactTask.Deliver) Spinner() },
-                )
-            }
-        }
-        if (outputExists) {
-            item { shape ->
-                GroupedItem(
-                    title = viewModel.artifactKind.shareLabel(),
-                    supporting = app.nativeAbi?.let { stringResource(Res.string.patched_share_this_phone) },
-                    shape = shape,
-                    icon = Icons.Upload,
-                    onClick = { viewModel.tasks.share(app.key) }.takeIf { idle },
-                    trailing = { if (busy == ArtifactTask.Share) Spinner() },
-                )
-            }
-        }
-        item { shape ->
-            GroupedItem(
-                title = stringResource(Res.string.patched_debug),
-                supporting = stringResource(Res.string.patched_debug_supporting),
-                shape = shape,
-                icon = Icons.FileText,
-                onClick = { viewModel.exportDebugReport(app) },
-            )
-        }
-        item { shape ->
-            GroupedItem(
-                title = stringResource(Res.string.patched_remove),
-                shape = shape,
-                icon = Icons.Trash,
-                titleColor = MaterialTheme.colorScheme.error,
-                onClick = onRemove.takeIf { idle },
-                trailing = { if (busy == ArtifactTask.Remove) Spinner(color = MaterialTheme.colorScheme.error) },
-            )
-        }
-    }
 }

@@ -13,6 +13,8 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.graphics.toArgb
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.reseam.manager.platform.CrashIdExtra
+import app.reseam.manager.platform.ShowCrashAction
 import app.reseam.manager.platform.UpdateAppsAction
 import app.reseam.manager.platform.sourceInput
 import app.reseam.manager.ui.ReseamApp
@@ -46,13 +48,21 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    override fun onStart() {
+        super.onStart()
+        graph.collectMountedCrashes()
+    }
+
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         handle(intent)
     }
 
     private fun handle(intent: Intent) {
-        if (intent.action == UpdateAppsAction) graph.updateAllApps()
+        when (intent.action) {
+            UpdateAppsAction -> graph.updateAllApps()
+            ShowCrashAction -> intent.getStringExtra(CrashIdExtra)?.let(graph::showCrash)
+        }
         intent.sourceInput()?.let(graph.sourceImports::open)
     }
 }
