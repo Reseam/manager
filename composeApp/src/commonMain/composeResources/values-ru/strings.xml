@@ -39,6 +39,8 @@
     <string name="error_output_missing">Пропатченный APK отсутствует. Пропатчите заново.</string>
     <string name="error_install_failed">Не удалось установить.</string>
     <string name="error_install_failed_detail">Не удалось установить: %1$s</string>
+    <string name="error_shizuku_not_running">Shizuku не запущен. Запустите его и повторите попытку.</string>
+    <string name="error_shizuku_not_allowed">Reseam Manager не разрешено использовать Shizuku. Разрешите это в настройках и повторите попытку.</string>
     <string name="install_conflict">Установлено приложение с тем же именем, но другой подписью. Удалите его и попробуйте ещё раз.</string>
     <string name="install_incompatible">Это приложение не работает на вашем устройстве.</string>
     <string name="install_downgrade">Установлена более новая версия этого приложения. Удалите её и попробуйте ещё раз.</string>
@@ -198,6 +200,29 @@
     <string name="patched_remove">Удалить</string>
     <string name="patched_debug">Сохранить отладочные данные</string>
     <string name="patched_debug_supporting">Версии, источники, патчи и устройство, для отчётов об ошибках</string>
+    <string name="patched_crashes">Отчёты о сбоях</string>
+    <plurals name="patched_crashes_supporting">
+        <item quantity="one">%1$d отчёт, последний %2$s</item>
+        <item quantity="few">%1$d отчёта, последний %2$s</item>
+        <item quantity="many">%1$d отчётов, последний %2$s</item>
+        <item quantity="other">%1$d отчёта, последний %2$s</item>
+    </plurals>
+    <string name="crashes_empty_title">Нет отчётов о сбоях</string>
+    <string name="crashes_empty_body">Когда %1$s завершится сбоем, отчёт появится здесь.</string>
+    <string name="crashes_delete">Удалить все отчёты</string>
+    <string name="crash_kind_java">Сбой</string>
+    <string name="crash_kind_native">Нативный сбой</string>
+    <string name="crash_kind_anr">Не отвечает</string>
+    <string name="crash_meta">%1$s · %2$s</string>
+    <string name="crash_process">Процесс %1$s, PID %2$d</string>
+    <string name="crash_trace">Трассировка</string>
+    <string name="crash_log">Недавний лог</string>
+    <string name="crash_share">Поделиться отчётом</string>
+    <string name="crash_save">Сохранить отчёт</string>
+    <string name="crash_copy">Копировать отчёт</string>
+    <string name="crash_gone_title">Отчёт удалён</string>
+    <string name="crash_failed_title">Не удалось прочитать отчёт</string>
+    <string name="crash_gone_body">Этого отчёта о сбое больше нет на устройстве.</string>
     <string name="remove_title">Удалить %1$s?</string>
     <string name="remove_body">Удаляет пропатченный APK. Приложение на телефоне остаётся установленным.</string>
     <string name="remove_body_mounted">Размонтирует приложение и удаляет пропатченный APK. Оригинальное приложение остаётся установленным.</string>
@@ -238,6 +263,13 @@
     <string name="patches_uncombinable">Эти патчи нельзя совмещать</string>
     <string name="patches_uncombinable_note">Эти патчи нельзя совмещать: %1$s</string>
     <string name="patches_use_recommended">Использовать рекомендуемые</string>
+    <string name="patches_sources_all">Все</string>
+    <string name="patches_source_off">%1$s · Выкл.</string>
+    <string name="patches_source_key">%1$s · %2$s</string>
+    <string name="patches_source_use">Использовать для %1$s</string>
+    <string name="patches_source_use_body">Другие приложения не затрагиваются</string>
+    <string name="patches_sources_unused">Нет активных источников патчей</string>
+    <string name="patches_sources_unused_body">Включите источник патчей, чтобы выбрать его патчи.</string>
     <plurals name="patches_required_by_more">
         <item quantity="one">Требуется для %2$s и ещё %1$d</item>
         <item quantity="few">Требуется для %2$s и ещё %1$d</item>
@@ -254,6 +286,7 @@
     <string name="option_not_whole">Введите целое число</string>
     <string name="option_not_a_number">Введите число</string>
     <string name="option_not_allowed">Выберите одно из: %1$s</string>
+    <string name="option_custom_value">Другое значение</string>
     <string name="option_outdated">Этот патч больше не принимает это значение</string>
     <string name="notify_patching_title">Применение патчей: %1$s</string>
     <string name="notify_updating_title">Обновление %1$s</string>
@@ -278,6 +311,8 @@
         <item quantity="other">Можно обновить %1$d пропатченного приложения</item>
     </plurals>
     <string name="notify_manager_update_body">Откройте Reseam Manager, чтобы обновить</string>
+    <string name="notify_crash_title">%1$s завершился сбоем</string>
+    <string name="notify_crash_body">Нажмите, чтобы посмотреть отчёт о сбое</string>
     <plurals name="notify_updates_ready_title">
         <item quantity="one">%1$d пропатченное приложение готово к обновлению</item>
         <item quantity="few">%1$d пропатченных приложения готовы к обновлению</item>
@@ -363,6 +398,8 @@
     <string name="play_protect_open">Открыть Play Защиту</string>
     <string name="settings_other_versions">Разрешить непроверенные версии</string>
     <string name="settings_other_versions_supporting">Патчи могут не работать</string>
+    <string name="settings_install_after_patching">Автоустановка после патчинга</string>
+    <string name="settings_install_after_patching_supporting">Устанавливает или монтирует приложение, когда оно готово, если ни один патч не дал сбой</string>
     <string name="settings_signing">Ключ подписи</string>
     <string name="settings_signing_none">Создаётся при первом применении патчей</string>
     <string name="settings_signing_set">Подписывает каждое приложение, которое вы патчите</string>
@@ -382,6 +419,8 @@
     <string name="permission_notifications_supporting">Сообщает, когда патчи применены</string>
     <string name="permission_background">Работа в фоне</string>
     <string name="permission_background_supporting">Для телефонов, которые останавливают приложения в фоне</string>
+    <string name="permission_shizuku">Shizuku</string>
+    <string name="permission_shizuku_supporting">Устанавливает приложения без запроса</string>
     <string name="permission_allowed">Разрешено</string>
     <string name="permission_allow">Разрешить</string>
     <string name="settings_root">Монтирование с root</string>
@@ -390,6 +429,13 @@
     <string name="settings_server_body">Откуда берутся официальные патчи и обновления приложения. Меняйте, только если у вас свой сервер.</string>
     <string name="settings_server_label">Адрес сервера</string>
     <string name="settings_server_default">По умолчанию</string>
+    <string name="settings_installer">Установщик</string>
+    <string name="settings_installer_android">Android</string>
+    <string name="settings_installer_android_supporting">Диалог установки Android</string>
+    <string name="settings_installer_shizuku">Shizuku</string>
+    <string name="settings_installer_shizuku_supporting">Устанавливает без запроса, пока работает Shizuku</string>
+    <string name="settings_installer_other">Другое приложение</string>
+    <string name="settings_installer_other_supporting">Открывает одиночные APK в вашем приложении-установщике</string>
     <string name="settings_updates">Обновления</string>
     <string name="settings_requests">Запросить патч</string>
     <string name="settings_manager_prereleases">Предварительные версии Reseam Manager</string>

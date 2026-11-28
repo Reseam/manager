@@ -39,6 +39,8 @@
     <string name="error_output_missing">패치된 APK가 없습니다. 다시 패치하세요.</string>
     <string name="error_install_failed">설치하지 못했습니다.</string>
     <string name="error_install_failed_detail">설치하지 못했습니다: %1$s</string>
+    <string name="error_shizuku_not_running">Shizuku가 실행되고 있지 않습니다. 시작한 후 다시 시도하세요.</string>
+    <string name="error_shizuku_not_allowed">Reseam Manager가 Shizuku를 사용할 권한이 없습니다. 설정에서 허용한 후 다시 시도하세요.</string>
     <string name="install_conflict">이름은 같지만 서명이 다른 앱이 설치되어 있습니다. 제거한 후 다시 시도하세요.</string>
     <string name="install_incompatible">이 앱은 내 기기에서 실행되지 않습니다.</string>
     <string name="install_downgrade">이 앱의 최신 버전이 설치되어 있습니다. 제거한 후 다시 시도하세요.</string>
@@ -171,6 +173,26 @@
     <string name="patched_remove">삭제</string>
     <string name="patched_debug">디버그 정보 저장</string>
     <string name="patched_debug_supporting">버그 신고용 버전, 소스, 패치, 기기 정보</string>
+    <string name="patched_crashes">비정상 종료 보고서</string>
+    <plurals name="patched_crashes_supporting">
+        <item quantity="other">보고서 %1$d개, 최신 %2$s</item>
+    </plurals>
+    <string name="crashes_empty_title">비정상 종료 보고서 없음</string>
+    <string name="crashes_empty_body">%1$s이(가) 비정상 종료되면 보고서가 여기에 표시됩니다.</string>
+    <string name="crashes_delete">모든 보고서 삭제</string>
+    <string name="crash_kind_java">비정상 종료</string>
+    <string name="crash_kind_native">네이티브 비정상 종료</string>
+    <string name="crash_kind_anr">응답 없음</string>
+    <string name="crash_meta">%1$s · %2$s</string>
+    <string name="crash_process">프로세스 %1$s, PID %2$d</string>
+    <string name="crash_trace">추적</string>
+    <string name="crash_log">최근 로그</string>
+    <string name="crash_share">보고서 공유</string>
+    <string name="crash_save">보고서 저장</string>
+    <string name="crash_copy">보고서 복사</string>
+    <string name="crash_gone_title">보고서가 삭제됨</string>
+    <string name="crash_failed_title">보고서를 읽을 수 없음</string>
+    <string name="crash_gone_body">이 비정상 종료 보고서는 더 이상 이 기기에 없습니다.</string>
     <string name="remove_title">%1$s을(를) 삭제할까요?</string>
     <string name="remove_body">패치된 APK를 삭제합니다. 휴대전화의 앱은 그대로 설치되어 있습니다.</string>
     <string name="remove_body_mounted">마운트를 해제하고 패치된 APK를 삭제합니다. 원래 앱은 그대로 설치되어 있습니다.</string>
@@ -208,6 +230,13 @@
     <string name="patches_uncombinable">이 패치들은 함께 사용할 수 없습니다</string>
     <string name="patches_uncombinable_note">이 패치들은 함께 사용할 수 없습니다: %1$s</string>
     <string name="patches_use_recommended">권장 설정 사용</string>
+    <string name="patches_sources_all">전체</string>
+    <string name="patches_source_off">%1$s · 꺼짐</string>
+    <string name="patches_source_key">%1$s · %2$s</string>
+    <string name="patches_source_use">%1$s에 사용</string>
+    <string name="patches_source_use_body">다른 앱에는 영향이 없습니다</string>
+    <string name="patches_sources_unused">사용 중인 패치 소스 없음</string>
+    <string name="patches_sources_unused_body">패치 소스를 켜면 해당 패치를 선택할 수 있습니다.</string>
     <plurals name="patches_required_by_more">
         <item quantity="other">%2$s 외 %1$d개에 필요함</item>
     </plurals>
@@ -221,6 +250,7 @@
     <string name="option_not_whole">정수를 입력하세요</string>
     <string name="option_not_a_number">숫자를 입력하세요</string>
     <string name="option_not_allowed">%1$s 중 하나를 선택하세요</string>
+    <string name="option_custom_value">다른 값</string>
     <string name="option_outdated">이 패치는 더 이상 이 값을 사용하지 않습니다</string>
     <string name="notify_patching_title">%1$s 패치 중</string>
     <string name="notify_updating_title">%1$s 업데이트 중</string>
@@ -236,6 +266,8 @@
         <item quantity="other">패치된 앱 %1$d개를 업데이트할 수 있습니다</item>
     </plurals>
     <string name="notify_manager_update_body">업데이트하려면 Reseam Manager를 여세요</string>
+    <string name="notify_crash_title">%1$s이(가) 비정상 종료됨</string>
+    <string name="notify_crash_body">탭하여 비정상 종료 보고서 보기</string>
     <plurals name="notify_updates_ready_title">
         <item quantity="other">패치된 앱 %1$d개의 업데이트가 준비되었습니다</item>
     </plurals>
@@ -306,6 +338,8 @@
     <string name="play_protect_open">Play 프로텍트 열기</string>
     <string name="settings_other_versions">테스트되지 않은 버전 허용</string>
     <string name="settings_other_versions_supporting">패치가 작동하지 않을 수 있습니다</string>
+    <string name="settings_install_after_patching">패치 후 자동 설치</string>
+    <string name="settings_install_after_patching_supporting">패치가 실패하지 않는 한 준비되는 대로 앱을 설치하거나 마운트합니다</string>
     <string name="settings_signing">서명 키</string>
     <string name="settings_signing_none">처음 패치할 때 만들어집니다</string>
     <string name="settings_signing_set">패치하는 모든 앱에 서명합니다</string>
@@ -325,6 +359,8 @@
     <string name="permission_notifications_supporting">패치가 끝나면 알려 줍니다</string>
     <string name="permission_background">백그라운드에서 실행</string>
     <string name="permission_background_supporting">백그라운드에서 앱을 중지하는 휴대전화용</string>
+    <string name="permission_shizuku">Shizuku</string>
+    <string name="permission_shizuku_supporting">묻지 않고 앱을 설치합니다</string>
     <string name="permission_allowed">허용됨</string>
     <string name="permission_allow">허용</string>
     <string name="settings_root">루트로 마운트</string>
@@ -333,6 +369,13 @@
     <string name="settings_server_body">공식 패치와 앱 업데이트를 받아오는 곳입니다. 직접 서버를 운영할 때만 변경하세요.</string>
     <string name="settings_server_label">서버 주소</string>
     <string name="settings_server_default">기본값 사용</string>
+    <string name="settings_installer">설치 프로그램</string>
+    <string name="settings_installer_android">Android</string>
+    <string name="settings_installer_android_supporting">Android의 설치 대화상자</string>
+    <string name="settings_installer_shizuku">Shizuku</string>
+    <string name="settings_installer_shizuku_supporting">Shizuku가 실행 중일 때 묻지 않고 설치합니다</string>
+    <string name="settings_installer_other">다른 앱</string>
+    <string name="settings_installer_other_supporting">단일 APK를 설치 프로그램 앱에서 엽니다</string>
     <string name="settings_updates">업데이트</string>
     <string name="settings_requests">패치 요청</string>
     <string name="settings_manager_prereleases">Reseam Manager 사전 출시 버전</string>

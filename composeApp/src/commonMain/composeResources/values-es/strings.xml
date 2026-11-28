@@ -39,6 +39,8 @@
     <string name="error_output_missing">Falta el APK parcheado. Vuelve a parchear.</string>
     <string name="error_install_failed">Falló la instalación.</string>
     <string name="error_install_failed_detail">Falló la instalación: %1$s</string>
+    <string name="error_shizuku_not_running">Shizuku no está activo. Inícialo y vuelve a intentarlo.</string>
+    <string name="error_shizuku_not_allowed">Reseam Manager no tiene permiso para usar Shizuku. Permítelo en Ajustes y vuelve a intentarlo.</string>
     <string name="install_conflict">Hay instalada una app con el mismo nombre pero con otra firma. Desinstálala e inténtalo de nuevo.</string>
     <string name="install_incompatible">Esta app no funciona en tu dispositivo.</string>
     <string name="install_downgrade">Hay instalada una versión más reciente de esta app. Desinstálala e inténtalo de nuevo.</string>
@@ -180,6 +182,27 @@
     <string name="patched_remove">Quitar</string>
     <string name="patched_debug">Guardar información de depuración</string>
     <string name="patched_debug_supporting">Versiones, fuentes, parches y dispositivo, para informes de errores</string>
+    <string name="patched_crashes">Informes de fallos</string>
+    <plurals name="patched_crashes_supporting">
+        <item quantity="one">%1$d informe, el más reciente %2$s</item>
+        <item quantity="other">%1$d informes, el más reciente %2$s</item>
+    </plurals>
+    <string name="crashes_empty_title">Sin informes de fallos</string>
+    <string name="crashes_empty_body">Cuando %1$s falle, su informe aparecerá aquí.</string>
+    <string name="crashes_delete">Eliminar todos los informes</string>
+    <string name="crash_kind_java">Fallo</string>
+    <string name="crash_kind_native">Fallo nativo</string>
+    <string name="crash_kind_anr">No responde</string>
+    <string name="crash_meta">%1$s · %2$s</string>
+    <string name="crash_process">Proceso %1$s, PID %2$d</string>
+    <string name="crash_trace">Traza</string>
+    <string name="crash_log">Registro reciente</string>
+    <string name="crash_share">Compartir informe</string>
+    <string name="crash_save">Guardar informe</string>
+    <string name="crash_copy">Copiar informe</string>
+    <string name="crash_gone_title">Informe eliminado</string>
+    <string name="crash_failed_title">No se pudo leer el informe</string>
+    <string name="crash_gone_body">Este informe de fallo ya no está en este dispositivo.</string>
     <string name="remove_title">¿Quitar %1$s?</string>
     <string name="remove_body">Elimina el APK parcheado. La app de tu teléfono sigue instalada.</string>
     <string name="remove_body_mounted">La desmonta y elimina el APK parcheado. La app original sigue instalada.</string>
@@ -218,6 +241,13 @@
     <string name="patches_uncombinable">Estos parches no se pueden combinar</string>
     <string name="patches_uncombinable_note">Estos parches no se pueden combinar: %1$s</string>
     <string name="patches_use_recommended">Usar recomendados</string>
+    <string name="patches_sources_all">Todos</string>
+    <string name="patches_source_off">%1$s · Desactivada</string>
+    <string name="patches_source_key">%1$s · %2$s</string>
+    <string name="patches_source_use">Usar para %1$s</string>
+    <string name="patches_source_use_body">Otras apps no se ven afectadas</string>
+    <string name="patches_sources_unused">No hay fuentes de parches en uso</string>
+    <string name="patches_sources_unused_body">Activa una fuente de parches para elegir sus parches.</string>
     <plurals name="patches_required_by_more">
         <item quantity="one">Lo requieren %2$s y %1$d más</item>
         <item quantity="other">Lo requieren %2$s y %1$d más</item>
@@ -232,6 +262,7 @@
     <string name="option_not_whole">Escribe un número entero</string>
     <string name="option_not_a_number">Escribe un número</string>
     <string name="option_not_allowed">Elige uno de %1$s</string>
+    <string name="option_custom_value">Otro valor</string>
     <string name="option_outdated">Este parche ya no acepta este valor</string>
     <string name="notify_patching_title">Parcheando %1$s</string>
     <string name="notify_updating_title">Actualizando %1$s</string>
@@ -250,6 +281,8 @@
         <item quantity="other">%1$d apps parcheadas se pueden actualizar</item>
     </plurals>
     <string name="notify_manager_update_body">Abre Reseam Manager para actualizar</string>
+    <string name="notify_crash_title">%1$s falló</string>
+    <string name="notify_crash_body">Toca para ver el informe de fallo</string>
     <plurals name="notify_updates_ready_title">
         <item quantity="one">%1$d app parcheada está lista para actualizarse</item>
         <item quantity="other">%1$d apps parcheadas están listas para actualizarse</item>
@@ -325,6 +358,8 @@
     <string name="play_protect_open">Abrir Play Protect</string>
     <string name="settings_other_versions">Permitir versiones sin probar</string>
     <string name="settings_other_versions_supporting">Los parches pueden fallar</string>
+    <string name="settings_install_after_patching">Instalar automáticamente tras aplicar parches</string>
+    <string name="settings_install_after_patching_supporting">Instala o monta la app cuando esté lista, salvo que falle un parche</string>
     <string name="settings_signing">Clave de firma</string>
     <string name="settings_signing_none">Se crea con tu primer parche</string>
     <string name="settings_signing_set">Firma todas las apps que parcheas</string>
@@ -344,6 +379,8 @@
     <string name="permission_notifications_supporting">Te avisa cuando terminan los parches</string>
     <string name="permission_background">Ejecutar en segundo plano</string>
     <string name="permission_background_supporting">Para teléfonos que detienen las apps en segundo plano</string>
+    <string name="permission_shizuku">Shizuku</string>
+    <string name="permission_shizuku_supporting">Instala apps sin preguntar</string>
     <string name="permission_allowed">Permitido</string>
     <string name="permission_allow">Permitir</string>
     <string name="settings_root">Montar con root</string>
@@ -352,6 +389,13 @@
     <string name="settings_server_body">De dónde vienen los parches oficiales y las actualizaciones de la app. Cámbialo solo si tienes tu propio servidor.</string>
     <string name="settings_server_label">Dirección del servidor</string>
     <string name="settings_server_default">Usar la predeterminada</string>
+    <string name="settings_installer">Instalador</string>
+    <string name="settings_installer_android">Android</string>
+    <string name="settings_installer_android_supporting">El diálogo de instalación de Android</string>
+    <string name="settings_installer_shizuku">Shizuku</string>
+    <string name="settings_installer_shizuku_supporting">Instala sin preguntar mientras Shizuku esté activo</string>
+    <string name="settings_installer_other">Otra app</string>
+    <string name="settings_installer_other_supporting">Abre APKs individuales en tu app de instalación</string>
     <string name="settings_updates">Actualizaciones</string>
     <string name="settings_requests">Pedir un parche</string>
     <string name="settings_manager_prereleases">Versiones preliminares de Reseam Manager</string>

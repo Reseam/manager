@@ -2,4 +2,5 @@
     <string name="notification_channel_progress">패치 중</string>
     <string name="notification_channel_runs">패치 결과</string>
     <string name="notification_channel_updates">업데이트</string>
+    <string name="notification_channel_crashes">비정상 종료 보고서</string>
 </resources>

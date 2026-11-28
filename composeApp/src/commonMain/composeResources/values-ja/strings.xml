@@ -39,6 +39,8 @@
     <string name="error_output_missing">パッチ適用済みの APK が見つかりません。もう一度パッチを適用してください。</string>
     <string name="error_install_failed">インストールできませんでした。</string>
     <string name="error_install_failed_detail">インストールできませんでした: %1$s</string>
+    <string name="error_shizuku_not_running">Shizuku が実行されていません。起動してからもう一度お試しください。</string>
+    <string name="error_shizuku_not_allowed">Reseam Manager は Shizuku の使用を許可されていません。設定で許可してからもう一度お試しください。</string>
     <string name="install_conflict">同じ名前で署名の異なるアプリがインストールされています。アンインストールしてから、もう一度お試しください。</string>
     <string name="install_incompatible">このアプリはお使いのデバイスでは動作しません。</string>
     <string name="install_downgrade">このアプリのより新しいバージョンがインストールされています。アンインストールしてから、もう一度お試しください。</string>
@@ -171,6 +173,26 @@
     <string name="patched_remove">削除</string>
     <string name="patched_debug">デバッグ情報を保存</string>
     <string name="patched_debug_supporting">バグ報告用のバージョン、ソース、パッチ、デバイスの情報</string>
+    <string name="patched_crashes">クラッシュレポート</string>
+    <plurals name="patched_crashes_supporting">
+        <item quantity="other">%1$d 件のレポート、最新は %2$s</item>
+    </plurals>
+    <string name="crashes_empty_title">クラッシュレポートはありません</string>
+    <string name="crashes_empty_body">%1$s がクラッシュすると、そのレポートがここに表示されます。</string>
+    <string name="crashes_delete">すべてのレポートを削除</string>
+    <string name="crash_kind_java">クラッシュ</string>
+    <string name="crash_kind_native">ネイティブクラッシュ</string>
+    <string name="crash_kind_anr">応答なし</string>
+    <string name="crash_meta">%1$s · %2$s</string>
+    <string name="crash_process">プロセス %1$s、PID %2$d</string>
+    <string name="crash_trace">トレース</string>
+    <string name="crash_log">最近のログ</string>
+    <string name="crash_share">レポートを共有</string>
+    <string name="crash_save">レポートを保存</string>
+    <string name="crash_copy">レポートをコピー</string>
+    <string name="crash_gone_title">レポートを削除しました</string>
+    <string name="crash_failed_title">レポートを読み取れませんでした</string>
+    <string name="crash_gone_body">このクラッシュレポートはこの端末にはもうありません。</string>
     <string name="remove_title">%1$s を削除しますか?</string>
     <string name="remove_body">パッチ適用済みの APK を削除します。スマートフォンのアプリはインストールされたままです。</string>
     <string name="remove_body_mounted">マウントを解除し、パッチ適用済みの APK を削除します。元のアプリはインストールされたままです。</string>
@@ -208,6 +230,13 @@
     <string name="patches_uncombinable">これらのパッチは併用できません</string>
     <string name="patches_uncombinable_note">これらのパッチは併用できません: %1$s</string>
     <string name="patches_use_recommended">推奨を使う</string>
+    <string name="patches_sources_all">すべて</string>
+    <string name="patches_source_off">%1$s · オフ</string>
+    <string name="patches_source_key">%1$s · %2$s</string>
+    <string name="patches_source_use">%1$s に使用</string>
+    <string name="patches_source_use_body">他のアプリには影響しません</string>
+    <string name="patches_sources_unused">使用中のパッチソースはありません</string>
+    <string name="patches_sources_unused_body">パッチソースを有効にすると、そのパッチを選べます。</string>
     <plurals name="patches_required_by_more">
         <item quantity="other">%2$s とほか %1$d 件に必要</item>
     </plurals>
@@ -221,6 +250,7 @@
     <string name="option_not_whole">整数を入力してください</string>
     <string name="option_not_a_number">数値を入力してください</string>
     <string name="option_not_allowed">%1$s のいずれかを選んでください</string>
+    <string name="option_custom_value">その他の値</string>
     <string name="option_outdated">このパッチはこの値に対応しなくなりました</string>
     <string name="notify_patching_title">%1$s にパッチを適用中</string>
     <string name="notify_updating_title">%1$s をアップデート中</string>
@@ -236,6 +266,8 @@
         <item quantity="other">%1$d 件のパッチ適用済みアプリをアップデートできます</item>
     </plurals>
     <string name="notify_manager_update_body">アップデートするには Reseam Manager を開いてください</string>
+    <string name="notify_crash_title">%1$s がクラッシュしました</string>
+    <string name="notify_crash_body">タップしてクラッシュレポートを表示</string>
     <plurals name="notify_updates_ready_title">
         <item quantity="other">%1$d 件のパッチ適用済みアプリのアップデート準備ができました</item>
     </plurals>
@@ -306,6 +338,8 @@
     <string name="play_protect_open">Play プロテクトを開く</string>
     <string name="settings_other_versions">未テストのバージョンを許可</string>
     <string name="settings_other_versions_supporting">パッチが動作しないことがあります</string>
+    <string name="settings_install_after_patching">パッチ後に自動インストール</string>
+    <string name="settings_install_after_patching_supporting">準備ができ次第アプリをインストールまたはマウントします（パッチが失敗した場合を除く）</string>
     <string name="settings_signing">署名鍵</string>
     <string name="settings_signing_none">最初のパッチ適用時に作成されます</string>
     <string name="settings_signing_set">パッチを適用するすべてのアプリに署名します</string>
@@ -325,6 +359,8 @@
     <string name="permission_notifications_supporting">パッチの適用が終わると知らせます</string>
     <string name="permission_background">バックグラウンドで実行</string>
     <string name="permission_background_supporting">バックグラウンドのアプリを停止するスマートフォン向け</string>
+    <string name="permission_shizuku">Shizuku</string>
+    <string name="permission_shizuku_supporting">確認なしでアプリをインストールします</string>
     <string name="permission_allowed">許可済み</string>
     <string name="permission_allow">許可</string>
     <string name="settings_root">root でマウント</string>
@@ -333,6 +369,13 @@
     <string name="settings_server_body">公式パッチとアプリのアップデートの入手元。独自のサーバーを運用している場合だけ変更してください。</string>
     <string name="settings_server_label">サーバーのアドレス</string>
     <string name="settings_server_default">デフォルトを使う</string>
+    <string name="settings_installer">インストーラー</string>
+    <string name="settings_installer_android">Android</string>
+    <string name="settings_installer_android_supporting">Android のインストール画面</string>
+    <string name="settings_installer_shizuku">Shizuku</string>
+    <string name="settings_installer_shizuku_supporting">Shizuku の実行中は確認なしでインストールします</string>
+    <string name="settings_installer_other">別のアプリ</string>
+    <string name="settings_installer_other_supporting">単体の APK を既定のインストーラーアプリで開きます</string>
     <string name="settings_updates">アップデート</string>
     <string name="settings_requests">パッチをリクエスト</string>
     <string name="settings_manager_prereleases">Reseam Manager のプレリリース</string>

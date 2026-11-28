@@ -39,6 +39,8 @@
     <string name="error_output_missing">找不到修補後的 APK。請重新修補。</string>
     <string name="error_install_failed">安裝失敗。</string>
     <string name="error_install_failed_detail">安裝失敗：%1$s</string>
+    <string name="error_shizuku_not_running">Shizuku 未在執行。啟動後再試一次。</string>
+    <string name="error_shizuku_not_allowed">Reseam Manager 未獲准使用 Shizuku。請在設定中允許後再試一次。</string>
     <string name="install_conflict">已安裝名稱相同但簽章不同的應用程式。請將它解除安裝，然後再試一次。</string>
     <string name="install_incompatible">這個應用程式無法在你的裝置上執行。</string>
     <string name="install_downgrade">已安裝這個應用程式的較新版本。請將它解除安裝，然後再試一次。</string>
@@ -171,6 +173,26 @@
     <string name="patched_remove">移除</string>
     <string name="patched_debug">儲存偵錯資訊</string>
     <string name="patched_debug_supporting">版本、來源、修補程式和裝置資訊，用於回報錯誤</string>
+    <string name="patched_crashes">當機報告</string>
+    <plurals name="patched_crashes_supporting">
+        <item quantity="other">%1$d 份報告，最新 %2$s</item>
+    </plurals>
+    <string name="crashes_empty_title">沒有當機報告</string>
+    <string name="crashes_empty_body">%1$s 當機時，其報告會顯示在這裡。</string>
+    <string name="crashes_delete">刪除所有報告</string>
+    <string name="crash_kind_java">當機</string>
+    <string name="crash_kind_native">原生當機</string>
+    <string name="crash_kind_anr">無回應</string>
+    <string name="crash_meta">%1$s · %2$s</string>
+    <string name="crash_process">處理程序 %1$s，PID %2$d</string>
+    <string name="crash_trace">追蹤</string>
+    <string name="crash_log">最近日誌</string>
+    <string name="crash_share">分享報告</string>
+    <string name="crash_save">儲存報告</string>
+    <string name="crash_copy">複製報告</string>
+    <string name="crash_gone_title">報告已刪除</string>
+    <string name="crash_failed_title">無法讀取報告</string>
+    <string name="crash_gone_body">此當機報告已不在此裝置上。</string>
     <string name="remove_title">要移除 %1$s 嗎？</string>
     <string name="remove_body">刪除修補後的 APK。手機上的應用程式仍會保留。</string>
     <string name="remove_body_mounted">取消掛載並刪除修補後的 APK。原版應用程式仍會保留。</string>
@@ -208,6 +230,13 @@
     <string name="patches_uncombinable">這些修補程式無法同時使用</string>
     <string name="patches_uncombinable_note">這些修補程式無法同時使用：%1$s</string>
     <string name="patches_use_recommended">使用建議設定</string>
+    <string name="patches_sources_all">全部</string>
+    <string name="patches_source_off">%1$s · 已關閉</string>
+    <string name="patches_source_key">%1$s · %2$s</string>
+    <string name="patches_source_use">用於 %1$s</string>
+    <string name="patches_source_use_body">不影響其他應用程式</string>
+    <string name="patches_sources_unused">沒有使用中的修補來源</string>
+    <string name="patches_sources_unused_body">開啟一個修補來源即可選擇它的修補。</string>
     <plurals name="patches_required_by_more">
         <item quantity="other">%2$s 和另外 %1$d 個修補程式需要這個修補程式</item>
     </plurals>
@@ -221,6 +250,7 @@
     <string name="option_not_whole">請輸入整數</string>
     <string name="option_not_a_number">請輸入數字</string>
     <string name="option_not_allowed">請從 %1$s 中選擇一個</string>
+    <string name="option_custom_value">其他值</string>
     <string name="option_outdated">這個修補程式已不再接受這個值</string>
     <string name="notify_patching_title">正在修補 %1$s</string>
     <string name="notify_updating_title">正在更新 %1$s</string>
@@ -236,6 +266,8 @@
         <item quantity="other">%1$d 個已修補的應用程式可以更新</item>
     </plurals>
     <string name="notify_manager_update_body">開啟 Reseam Manager 進行更新</string>
+    <string name="notify_crash_title">%1$s 已當機</string>
+    <string name="notify_crash_body">輕觸以查看當機報告</string>
     <plurals name="notify_updates_ready_title">
         <item quantity="other">%1$d 個已修補的應用程式已可更新</item>
     </plurals>
@@ -306,6 +338,8 @@
     <string name="play_protect_open">開啟 Play 安全防護</string>
     <string name="settings_other_versions">允許未測試的版本</string>
     <string name="settings_other_versions_supporting">修補程式可能無法正常運作</string>
+    <string name="settings_install_after_patching">修補後自動安裝</string>
+    <string name="settings_install_after_patching_supporting">應用程式就緒後自動安裝或掛載，除非有修補失敗</string>
     <string name="settings_signing">簽署金鑰</string>
     <string name="settings_signing_none">在你第一次修補時建立</string>
     <string name="settings_signing_set">簽署你修補的每個應用程式</string>
@@ -325,6 +359,8 @@
     <string name="permission_notifications_supporting">修補完成時通知你</string>
     <string name="permission_background">在背景執行</string>
     <string name="permission_background_supporting">適用於會在背景停止應用程式的手機</string>
+    <string name="permission_shizuku">Shizuku</string>
+    <string name="permission_shizuku_supporting">無需詢問即可安裝應用程式</string>
     <string name="permission_allowed">已允許</string>
     <string name="permission_allow">允許</string>
     <string name="settings_root">使用 root 掛載</string>
@@ -333,6 +369,13 @@
     <string name="settings_server_body">官方修補程式和應用程式更新的來源。只有在你自行架設伺服器時才需要變更。</string>
     <string name="settings_server_label">伺服器位址</string>
     <string name="settings_server_default">使用預設值</string>
+    <string name="settings_installer">安裝程式</string>
+    <string name="settings_installer_android">Android</string>
+    <string name="settings_installer_android_supporting">Android 的安裝提示</string>
+    <string name="settings_installer_shizuku">Shizuku</string>
+    <string name="settings_installer_shizuku_supporting">Shizuku 執行時無需詢問即可安裝</string>
+    <string name="settings_installer_other">其他應用程式</string>
+    <string name="settings_installer_other_supporting">在你的安裝程式應用中開啟單一 APK</string>
     <string name="settings_updates">更新</string>
     <string name="settings_requests">申請修補程式</string>
     <string name="settings_manager_prereleases">Reseam Manager 搶先版</string>

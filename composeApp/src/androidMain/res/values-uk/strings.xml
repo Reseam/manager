@@ -2,4 +2,5 @@
     <string name="notification_channel_progress">Патчування</string>
     <string name="notification_channel_runs">Результати патчування</string>
     <string name="notification_channel_updates">Оновлення</string>
+    <string name="notification_channel_crashes">Звіти про збої</string>
 </resources>

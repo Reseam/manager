@@ -39,6 +39,8 @@
     <string name="error_output_missing">पैच किया गया APK नहीं मिला। दोबारा पैच करें।</string>
     <string name="error_install_failed">इंस्टॉल नहीं हो सका।</string>
     <string name="error_install_failed_detail">इंस्टॉल नहीं हो सका: %1$s</string>
+    <string name="error_shizuku_not_running">Shizuku नहीं चल रहा। इसे शुरू करें, फिर दोबारा कोशिश करें।</string>
+    <string name="error_shizuku_not_allowed">Reseam Manager को Shizuku इस्तेमाल करने की अनुमति नहीं है। इसे सेटिंग में अनुमति दें, फिर दोबारा कोशिश करें।</string>
     <string name="install_conflict">इसी नाम का लेकिन अलग सिग्नेचर वाला ऐप इंस्टॉल है। उसे अनइंस्टॉल करें, फिर कोशिश करें।</string>
     <string name="install_incompatible">यह ऐप आपके डिवाइस पर नहीं चलता।</string>
     <string name="install_downgrade">इस ऐप का नया वर्शन इंस्टॉल है। उसे अनइंस्टॉल करें, फिर कोशिश करें।</string>
@@ -180,6 +182,27 @@
     <string name="patched_remove">हटाएँ</string>
     <string name="patched_debug">डीबग जानकारी सेव करें</string>
     <string name="patched_debug_supporting">वर्शन, सोर्स, पैच और डिवाइस की जानकारी, बग रिपोर्ट के लिए</string>
+    <string name="patched_crashes">क्रैश रिपोर्ट</string>
+    <plurals name="patched_crashes_supporting">
+        <item quantity="one">%1$d रिपोर्ट, नवीनतम %2$s</item>
+        <item quantity="other">%1$d रिपोर्ट, नवीनतम %2$s</item>
+    </plurals>
+    <string name="crashes_empty_title">कोई क्रैश रिपोर्ट नहीं</string>
+    <string name="crashes_empty_body">जब %1$s क्रैश होगा, तो उसकी रिपोर्ट यहाँ दिखेगी।</string>
+    <string name="crashes_delete">सभी रिपोर्ट हटाएँ</string>
+    <string name="crash_kind_java">क्रैश</string>
+    <string name="crash_kind_native">नेटिव क्रैश</string>
+    <string name="crash_kind_anr">जवाब नहीं दे रहा</string>
+    <string name="crash_meta">%1$s · %2$s</string>
+    <string name="crash_process">प्रोसेस %1$s, PID %2$d</string>
+    <string name="crash_trace">ट्रेस</string>
+    <string name="crash_log">हाल का लॉग</string>
+    <string name="crash_share">रिपोर्ट शेयर करें</string>
+    <string name="crash_save">रिपोर्ट सहेजें</string>
+    <string name="crash_copy">रिपोर्ट कॉपी करें</string>
+    <string name="crash_gone_title">रिपोर्ट हटाई गई</string>
+    <string name="crash_failed_title">रिपोर्ट नहीं पढ़ी जा सकी</string>
+    <string name="crash_gone_body">यह क्रैश रिपोर्ट अब इस डिवाइस पर नहीं है।</string>
     <string name="remove_title">%1$s हटाएँ?</string>
     <string name="remove_body">पैच किया गया APK मिटा देता है। आपके फ़ोन का ऐप इंस्टॉल रहता है।</string>
     <string name="remove_body_mounted">इसे अनमाउंट करता है और पैच किया गया APK मिटा देता है। मूल ऐप इंस्टॉल रहता है।</string>
@@ -218,6 +241,13 @@
     <string name="patches_uncombinable">ये पैच एक साथ नहीं लगाए जा सकते</string>
     <string name="patches_uncombinable_note">ये पैच एक साथ नहीं लगाए जा सकते: %1$s</string>
     <string name="patches_use_recommended">सुझाए गए इस्तेमाल करें</string>
+    <string name="patches_sources_all">सभी</string>
+    <string name="patches_source_off">%1$s · बंद</string>
+    <string name="patches_source_key">%1$s · %2$s</string>
+    <string name="patches_source_use">%1$s के लिए उपयोग करें</string>
+    <string name="patches_source_use_body">अन्य ऐप्स पर असर नहीं पड़ता</string>
+    <string name="patches_sources_unused">कोई पैच सोर्स उपयोग में नहीं</string>
+    <string name="patches_sources_unused_body">इसके पैच चुनने के लिए कोई पैच सोर्स चालू करें।</string>
     <plurals name="patches_required_by_more">
         <item quantity="one">%2$s और %1$d और के लिए ज़रूरी</item>
         <item quantity="other">%2$s और %1$d और के लिए ज़रूरी</item>
@@ -232,6 +262,7 @@
     <string name="option_not_whole">कोई पूर्ण संख्या डालें</string>
     <string name="option_not_a_number">कोई संख्या डालें</string>
     <string name="option_not_allowed">%1$s में से कोई एक चुनें</string>
+    <string name="option_custom_value">अन्य मान</string>
     <string name="option_outdated">यह पैच अब यह मान नहीं लेता</string>
     <string name="notify_patching_title">%1$s पैच हो रहा है</string>
     <string name="notify_updating_title">%1$s अपडेट हो रहा है</string>
@@ -250,6 +281,8 @@
         <item quantity="other">%1$d पैच किए गए ऐप अपडेट हो सकते हैं</item>
     </plurals>
     <string name="notify_manager_update_body">अपडेट करने के लिए Reseam Manager खोलें</string>
+    <string name="notify_crash_title">%1$s क्रैश हो गया</string>
+    <string name="notify_crash_body">क्रैश रिपोर्ट देखने के लिए टैप करें</string>
     <plurals name="notify_updates_ready_title">
         <item quantity="one">%1$d पैच किया गया ऐप अपडेट के लिए तैयार है</item>
         <item quantity="other">%1$d पैच किए गए ऐप अपडेट के लिए तैयार हैं</item>
@@ -325,6 +358,8 @@
     <string name="play_protect_open">Play Protect खोलें</string>
     <string name="settings_other_versions">बिना टेस्ट वाले वर्शन की अनुमति दें</string>
     <string name="settings_other_versions_supporting">पैच टूट सकते हैं</string>
+    <string name="settings_install_after_patching">पैच के बाद अपने आप इंस्टॉल करें</string>
+    <string name="settings_install_after_patching_supporting">ऐप तैयार होते ही इंस्टॉल या माउंट करता है, बशर्ते कोई पैच विफल न हो</string>
     <string name="settings_signing">साइनिंग कुंजी</string>
     <string name="settings_signing_none">आपके पहले पैच पर बनती है</string>
     <string name="settings_signing_set">आपके पैच किए हर ऐप को साइन करती है</string>
@@ -344,6 +379,8 @@
     <string name="permission_notifications_supporting">पैचिंग पूरी होने पर आपको बताता है</string>
     <string name="permission_background">बैकग्राउंड में चलना</string>
     <string name="permission_background_supporting">उन फ़ोन के लिए जो बैकग्राउंड में ऐप बंद कर देते हैं</string>
+    <string name="permission_shizuku">Shizuku</string>
+    <string name="permission_shizuku_supporting">बिना पूछे ऐप्स इंस्टॉल करता है</string>
     <string name="permission_allowed">अनुमति है</string>
     <string name="permission_allow">अनुमति दें</string>
     <string name="settings_root">रूट से माउंट करें</string>
@@ -352,6 +389,13 @@
     <string name="settings_server_body">आधिकारिक पैच और ऐप अपडेट यहाँ से आते हैं। इसे तभी बदलें जब आप अपना सर्वर चलाते हों।</string>
     <string name="settings_server_label">सर्वर का पता</string>
     <string name="settings_server_default">डिफ़ॉल्ट इस्तेमाल करें</string>
+    <string name="settings_installer">इंस्टॉलर</string>
+    <string name="settings_installer_android">Android</string>
+    <string name="settings_installer_android_supporting">Android का इंस्टॉल प्रॉम्प्ट</string>
+    <string name="settings_installer_shizuku">Shizuku</string>
+    <string name="settings_installer_shizuku_supporting">Shizuku चलने के दौरान बिना पूछे इंस्टॉल करता है</string>
+    <string name="settings_installer_other">कोई और ऐप</string>
+    <string name="settings_installer_other_supporting">एकल APK को आपके इंस्टॉलर ऐप में खोलता है</string>
     <string name="settings_updates">अपडेट</string>
     <string name="settings_requests">पैच का अनुरोध करें</string>
     <string name="settings_manager_prereleases">Reseam Manager के प्री-रिलीज़</string>

@@ -39,6 +39,8 @@
     <string name="error_output_missing">APK وصله‌شده پیدا نشد. دوباره وصله کنید.</string>
     <string name="error_install_failed">نصب ناموفق بود.</string>
     <string name="error_install_failed_detail">نصب ناموفق بود: %1$s</string>
+    <string name="error_shizuku_not_running">Shizuku در حال اجرا نیست. آن را اجرا کنید و دوباره تلاش کنید.</string>
+    <string name="error_shizuku_not_allowed">Reseam Manager اجازهٔ استفاده از Shizuku را ندارد. آن را در تنظیمات مجاز کنید و دوباره تلاش کنید.</string>
     <string name="install_conflict">برنامه‌ای با همین نام ولی امضای متفاوت نصب است. آن را حذف نصب کنید و دوباره امتحان کنید.</string>
     <string name="install_incompatible">این برنامه روی دستگاه شما اجرا نمی‌شود.</string>
     <string name="install_downgrade">نسخهٔ جدیدتری از این برنامه نصب است. آن را حذف نصب کنید و دوباره امتحان کنید.</string>
@@ -180,6 +182,27 @@
     <string name="patched_remove">حذف</string>
     <string name="patched_debug">ذخیرهٔ اطلاعات اشکال‌زدایی</string>
     <string name="patched_debug_supporting">نسخه‌ها، منابع، وصله‌ها و دستگاه، برای گزارش اشکال</string>
+    <string name="patched_crashes">گزارش‌های خرابی</string>
+    <plurals name="patched_crashes_supporting">
+        <item quantity="one">%1$d گزارش، آخرین %2$s</item>
+        <item quantity="other">%1$d گزارش، آخرین %2$s</item>
+    </plurals>
+    <string name="crashes_empty_title">گزارش خرابی‌ای نیست</string>
+    <string name="crashes_empty_body">وقتی %1$s خراب شود، گزارشش اینجا نمایش داده می‌شود.</string>
+    <string name="crashes_delete">حذف همهٔ گزارش‌ها</string>
+    <string name="crash_kind_java">خرابی</string>
+    <string name="crash_kind_native">خرابی بومی</string>
+    <string name="crash_kind_anr">پاسخ نمی‌دهد</string>
+    <string name="crash_meta">%1$s · %2$s</string>
+    <string name="crash_process">فرآیند %1$s، PID %2$d</string>
+    <string name="crash_trace">ردیابی</string>
+    <string name="crash_log">گزارش اخیر</string>
+    <string name="crash_share">اشتراک گزارش</string>
+    <string name="crash_save">ذخیرهٔ گزارش</string>
+    <string name="crash_copy">کپی گزارش</string>
+    <string name="crash_gone_title">گزارش حذف شد</string>
+    <string name="crash_failed_title">گزارش خوانده نشد</string>
+    <string name="crash_gone_body">این گزارش خرابی دیگر روی این دستگاه نیست.</string>
     <string name="remove_title">%1$s حذف شود؟</string>
     <string name="remove_body">APK وصله‌شده را حذف می‌کند. برنامهٔ روی تلفن شما نصب‌شده باقی می‌ماند.</string>
     <string name="remove_body_mounted">آن را پیاده می‌کند و APK وصله‌شده را حذف می‌کند. برنامهٔ اصلی نصب‌شده باقی می‌ماند.</string>
@@ -218,6 +241,13 @@
     <string name="patches_uncombinable">این وصله‌ها را نمی‌توان با هم به کار برد</string>
     <string name="patches_uncombinable_note">این وصله‌ها را نمی‌توان با هم به کار برد: %1$s</string>
     <string name="patches_use_recommended">استفاده از پیشنهادی‌ها</string>
+    <string name="patches_sources_all">همه</string>
+    <string name="patches_source_off">%1$s · خاموش</string>
+    <string name="patches_source_key">%1$s · %2$s</string>
+    <string name="patches_source_use">استفاده برای %1$s</string>
+    <string name="patches_source_use_body">برنامه‌های دیگر تأثیری نمی‌پذیرند</string>
+    <string name="patches_sources_unused">هیچ منبع وصله‌ای فعال نیست</string>
+    <string name="patches_sources_unused_body">برای انتخاب وصله‌هایش یک منبع وصله را روشن کنید.</string>
     <plurals name="patches_required_by_more">
         <item quantity="one">موردنیاز %2$s و %1$d مورد دیگر</item>
         <item quantity="other">موردنیاز %2$s و %1$d مورد دیگر</item>
@@ -232,6 +262,7 @@
     <string name="option_not_whole">یک عدد صحیح وارد کنید</string>
     <string name="option_not_a_number">یک عدد وارد کنید</string>
     <string name="option_not_allowed">یکی از %1$s را انتخاب کنید</string>
+    <string name="option_custom_value">مقدار دیگر</string>
     <string name="option_outdated">این وصله دیگر این مقدار را نمی‌پذیرد</string>
     <string name="notify_patching_title">در حال وصله کردن %1$s</string>
     <string name="notify_updating_title">در حال به‌روزرسانی %1$s</string>
@@ -250,6 +281,8 @@
         <item quantity="other">به‌روزرسانی برای %1$d برنامهٔ وصله‌شده در دسترس است</item>
     </plurals>
     <string name="notify_manager_update_body">برای به‌روزرسانی، Reseam Manager را باز کنید</string>
+    <string name="notify_crash_title">%1$s خراب شد</string>
+    <string name="notify_crash_body">برای دیدن گزارش خرابی بزنید</string>
     <plurals name="notify_updates_ready_title">
         <item quantity="one">%1$d برنامهٔ وصله‌شده آمادهٔ به‌روزرسانی است</item>
         <item quantity="other">%1$d برنامهٔ وصله‌شده آمادهٔ به‌روزرسانی است</item>
@@ -325,6 +358,8 @@
     <string name="play_protect_open">باز کردن Play Protect</string>
     <string name="settings_other_versions">مجاز کردن نسخه‌های آزمایش‌نشده</string>
     <string name="settings_other_versions_supporting">ممکن است وصله‌ها خراب شوند</string>
+    <string name="settings_install_after_patching">نصب خودکار پس از وصله کردن</string>
+    <string name="settings_install_after_patching_supporting">برنامه را به‌محض آماده‌شدن نصب یا سوار می‌کند، مگر اینکه وصله‌ای ناموفق شود</string>
     <string name="settings_signing">کلید امضا</string>
     <string name="settings_signing_none">در اولین وصله کردن ساخته می‌شود</string>
     <string name="settings_signing_set">همهٔ برنامه‌هایی را که وصله می‌کنید امضا می‌کند</string>
@@ -344,6 +379,8 @@
     <string name="permission_notifications_supporting">پایان وصله کردن را به شما اطلاع می‌دهد</string>
     <string name="permission_background">اجرا در پس‌زمینه</string>
     <string name="permission_background_supporting">برای تلفن‌هایی که برنامه‌ها را در پس‌زمینه متوقف می‌کنند</string>
+    <string name="permission_shizuku">Shizuku</string>
+    <string name="permission_shizuku_supporting">برنامه‌ها را بدون پرسش نصب می‌کند</string>
     <string name="permission_allowed">مجاز</string>
     <string name="permission_allow">اجازه دادن</string>
     <string name="settings_root">سوار کردن با روت</string>
@@ -352,6 +389,13 @@
     <string name="settings_server_body">وصله‌های رسمی و به‌روزرسانی‌های برنامه از اینجا می‌آیند. فقط اگر سرور خودتان را دارید، این را تغییر دهید.</string>
     <string name="settings_server_label">نشانی سرور</string>
     <string name="settings_server_default">استفاده از پیش‌فرض</string>
+    <string name="settings_installer">نصب‌کننده</string>
+    <string name="settings_installer_android">Android</string>
+    <string name="settings_installer_android_supporting">پنجرهٔ نصب Android</string>
+    <string name="settings_installer_shizuku">Shizuku</string>
+    <string name="settings_installer_shizuku_supporting">تا زمانی که Shizuku اجرا باشد بدون پرسش نصب می‌کند</string>
+    <string name="settings_installer_other">برنامهٔ دیگر</string>
+    <string name="settings_installer_other_supporting">APKهای تکی را در برنامهٔ نصب‌کنندهٔ شما باز می‌کند</string>
     <string name="settings_updates">به‌روزرسانی‌ها</string>
     <string name="settings_requests">درخواست وصله</string>
     <string name="settings_manager_prereleases">نسخه‌های پیش‌انتشار Reseam Manager</string>

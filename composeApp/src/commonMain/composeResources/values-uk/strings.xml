@@ -39,6 +39,8 @@
     <string name="error_output_missing">Пропатченого APK немає. Пропатчте знову.</string>
     <string name="error_install_failed">Не вдалося встановити.</string>
     <string name="error_install_failed_detail">Не вдалося встановити: %1$s</string>
+    <string name="error_shizuku_not_running">Shizuku не запущено. Запустіть його й повторіть спробу.</string>
+    <string name="error_shizuku_not_allowed">Reseam Manager не має дозволу використовувати Shizuku. Дозвольте це в налаштуваннях і повторіть спробу.</string>
     <string name="install_conflict">Встановлено застосунок із тією самою назвою, але іншим підписом. Видаліть його й спробуйте ще раз.</string>
     <string name="install_incompatible">Цей застосунок не працює на вашому пристрої.</string>
     <string name="install_downgrade">Встановлено новішу версію цього застосунку. Видаліть її й спробуйте ще раз.</string>
@@ -198,6 +200,29 @@
     <string name="patched_remove">Видалити</string>
     <string name="patched_debug">Зберегти дані налагодження</string>
     <string name="patched_debug_supporting">Версії, джерела, патчі й пристрій для звітів про помилки</string>
+    <string name="patched_crashes">Звіти про збої</string>
+    <plurals name="patched_crashes_supporting">
+        <item quantity="one">%1$d звіт, останній %2$s</item>
+        <item quantity="few">%1$d звіти, останній %2$s</item>
+        <item quantity="many">%1$d звітів, останній %2$s</item>
+        <item quantity="other">%1$d звіту, останній %2$s</item>
+    </plurals>
+    <string name="crashes_empty_title">Немає звітів про збої</string>
+    <string name="crashes_empty_body">Коли %1$s аварійно завершиться, звіт з'явиться тут.</string>
+    <string name="crashes_delete">Видалити всі звіти</string>
+    <string name="crash_kind_java">Збій</string>
+    <string name="crash_kind_native">Нативний збій</string>
+    <string name="crash_kind_anr">Не відповідає</string>
+    <string name="crash_meta">%1$s · %2$s</string>
+    <string name="crash_process">Процес %1$s, PID %2$d</string>
+    <string name="crash_trace">Трасування</string>
+    <string name="crash_log">Нещодавній журнал</string>
+    <string name="crash_share">Поділитися звітом</string>
+    <string name="crash_save">Зберегти звіт</string>
+    <string name="crash_copy">Копіювати звіт</string>
+    <string name="crash_gone_title">Звіт видалено</string>
+    <string name="crash_failed_title">Не вдалося прочитати звіт</string>
+    <string name="crash_gone_body">Цього звіту про збій більше немає на цьому пристрої.</string>
     <string name="remove_title">Видалити %1$s?</string>
     <string name="remove_body">Видаляє пропатчений APK. Застосунок на телефоні залишається встановленим.</string>
     <string name="remove_body_mounted">Відмонтовує його й видаляє пропатчений APK. Оригінальний застосунок залишається встановленим.</string>
@@ -238,6 +263,13 @@
     <string name="patches_uncombinable">Ці патчі не можна поєднувати</string>
     <string name="patches_uncombinable_note">Ці патчі не можна поєднувати: %1$s</string>
     <string name="patches_use_recommended">Використати рекомендовані</string>
+    <string name="patches_sources_all">Усі</string>
+    <string name="patches_source_off">%1$s · Вимкнено</string>
+    <string name="patches_source_key">%1$s · %2$s</string>
+    <string name="patches_source_use">Використовувати для %1$s</string>
+    <string name="patches_source_use_body">Інші застосунки не зачіпаються</string>
+    <string name="patches_sources_unused">Немає активних джерел патчів</string>
+    <string name="patches_sources_unused_body">Увімкніть джерело патчів, щоб вибрати його патчі.</string>
     <plurals name="patches_required_by_more">
         <item quantity="one">Потрібен для: %2$s і ще %1$d</item>
         <item quantity="few">Потрібен для: %2$s і ще %1$d</item>
@@ -254,6 +286,7 @@
     <string name="option_not_whole">Введіть ціле число</string>
     <string name="option_not_a_number">Введіть число</string>
     <string name="option_not_allowed">Виберіть одне зі значень: %1$s</string>
+    <string name="option_custom_value">Інше значення</string>
     <string name="option_outdated">Цей патч більше не приймає це значення</string>
     <string name="notify_patching_title">Патчування: %1$s</string>
     <string name="notify_updating_title">Оновлення: %1$s</string>
@@ -278,6 +311,8 @@
         <item quantity="other">%1$d пропатченого застосунку можна оновити</item>
     </plurals>
     <string name="notify_manager_update_body">Відкрийте Reseam Manager, щоб оновити</string>
+    <string name="notify_crash_title">%1$s аварійно завершився</string>
+    <string name="notify_crash_body">Торкніться, щоб переглянути звіт про збій</string>
     <plurals name="notify_updates_ready_title">
         <item quantity="one">%1$d пропатчений застосунок готовий до оновлення</item>
         <item quantity="few">%1$d пропатчені застосунки готові до оновлення</item>
@@ -363,6 +398,8 @@
     <string name="play_protect_open">Відкрити Play Захист</string>
     <string name="settings_other_versions">Дозволити неперевірені версії</string>
     <string name="settings_other_versions_supporting">Патчі можуть не працювати</string>
+    <string name="settings_install_after_patching">Автоматично встановлювати після патчингу</string>
+    <string name="settings_install_after_patching_supporting">Встановлює або монтує застосунок, щойно він готовий, якщо жоден патч не схибив</string>
     <string name="settings_signing">Ключ підпису</string>
     <string name="settings_signing_none">Створюється під час першого патчування</string>
     <string name="settings_signing_set">Підписує кожен застосунок, який ви патчите</string>
@@ -382,6 +419,8 @@
     <string name="permission_notifications_supporting">Повідомляє про завершення патчування</string>
     <string name="permission_background">Робота у фоні</string>
     <string name="permission_background_supporting">Для телефонів, що зупиняють застосунки у фоні</string>
+    <string name="permission_shizuku">Shizuku</string>
+    <string name="permission_shizuku_supporting">Встановлює застосунки без запиту</string>
     <string name="permission_allowed">Дозволено</string>
     <string name="permission_allow">Дозволити</string>
     <string name="settings_root">Монтувати з root</string>
@@ -390,6 +429,13 @@
     <string name="settings_server_body">Звідки беруться офіційні патчі й оновлення застосунку. Змінюйте, лише якщо маєте власний сервер.</string>
     <string name="settings_server_label">Адреса сервера</string>
     <string name="settings_server_default">Використати стандартну</string>
+    <string name="settings_installer">Інсталятор</string>
+    <string name="settings_installer_android">Android</string>
+    <string name="settings_installer_android_supporting">Діалог встановлення Android</string>
+    <string name="settings_installer_shizuku">Shizuku</string>
+    <string name="settings_installer_shizuku_supporting">Встановлює без запиту, поки працює Shizuku</string>
+    <string name="settings_installer_other">Інший застосунок</string>
+    <string name="settings_installer_other_supporting">Відкриває поодинокі APK у вашому застосунку-інсталяторі</string>
     <string name="settings_updates">Оновлення</string>
     <string name="settings_requests">Запропонувати патч</string>
     <string name="settings_manager_prereleases">Попередні версії Reseam Manager</string>

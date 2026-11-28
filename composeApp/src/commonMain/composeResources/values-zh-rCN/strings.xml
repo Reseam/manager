@@ -39,6 +39,8 @@
     <string name="error_output_missing">打好补丁的 APK 不见了。请重新打补丁。</string>
     <string name="error_install_failed">安装失败。</string>
     <string name="error_install_failed_detail">安装失败：%1$s</string>
+    <string name="error_shizuku_not_running">Shizuku 未在运行。启动后重试。</string>
+    <string name="error_shizuku_not_allowed">Reseam Manager 未获准使用 Shizuku。请在设置中允许后重试。</string>
     <string name="install_conflict">已安装一个同名但签名不同的应用。请卸载它，然后重试。</string>
     <string name="install_incompatible">此应用无法在你的设备上运行。</string>
     <string name="install_downgrade">已安装此应用的更新版本。请卸载它，然后重试。</string>
@@ -171,6 +173,26 @@
     <string name="patched_remove">移除</string>
     <string name="patched_debug">保存调试信息</string>
     <string name="patched_debug_supporting">版本、来源、补丁和设备信息，用于报告问题</string>
+    <string name="patched_crashes">崩溃报告</string>
+    <plurals name="patched_crashes_supporting">
+        <item quantity="other">%1$d 份报告，最新 %2$s</item>
+    </plurals>
+    <string name="crashes_empty_title">没有崩溃报告</string>
+    <string name="crashes_empty_body">%1$s 崩溃时，其报告会显示在这里。</string>
+    <string name="crashes_delete">删除所有报告</string>
+    <string name="crash_kind_java">崩溃</string>
+    <string name="crash_kind_native">原生崩溃</string>
+    <string name="crash_kind_anr">无响应</string>
+    <string name="crash_meta">%1$s · %2$s</string>
+    <string name="crash_process">进程 %1$s，PID %2$d</string>
+    <string name="crash_trace">跟踪</string>
+    <string name="crash_log">最近日志</string>
+    <string name="crash_share">分享报告</string>
+    <string name="crash_save">保存报告</string>
+    <string name="crash_copy">复制报告</string>
+    <string name="crash_gone_title">报告已删除</string>
+    <string name="crash_failed_title">无法读取报告</string>
+    <string name="crash_gone_body">此崩溃报告已不在此设备上。</string>
     <string name="remove_title">要移除 %1$s 吗？</string>
     <string name="remove_body">删除打好补丁的 APK。手机上的应用仍保持安装。</string>
     <string name="remove_body_mounted">取消挂载并删除打好补丁的 APK。原版应用仍保持安装。</string>
@@ -208,6 +230,13 @@
     <string name="patches_uncombinable">这些补丁不能同时使用</string>
     <string name="patches_uncombinable_note">这些补丁不能同时使用：%1$s</string>
     <string name="patches_use_recommended">使用推荐设置</string>
+    <string name="patches_sources_all">全部</string>
+    <string name="patches_source_off">%1$s · 已关闭</string>
+    <string name="patches_source_key">%1$s · %2$s</string>
+    <string name="patches_source_use">用于 %1$s</string>
+    <string name="patches_source_use_body">不影响其他应用</string>
+    <string name="patches_sources_unused">没有正在使用的补丁源</string>
+    <string name="patches_sources_unused_body">开启一个补丁源即可选择它的补丁。</string>
     <plurals name="patches_required_by_more">
         <item quantity="other">%2$s 及另外 %1$d 个补丁需要此补丁</item>
     </plurals>
@@ -221,6 +250,7 @@
     <string name="option_not_whole">请输入整数</string>
     <string name="option_not_a_number">请输入数字</string>
     <string name="option_not_allowed">请从 %1$s 中选择一个</string>
+    <string name="option_custom_value">其他值</string>
     <string name="option_outdated">此补丁已不再接受此值</string>
     <string name="notify_patching_title">正在为 %1$s 打补丁</string>
     <string name="notify_updating_title">正在更新 %1$s</string>
@@ -236,6 +266,8 @@
         <item quantity="other">%1$d 个打过补丁的应用可以更新</item>
     </plurals>
     <string name="notify_manager_update_body">打开 Reseam Manager 进行更新</string>
+    <string name="notify_crash_title">%1$s 已崩溃</string>
+    <string name="notify_crash_body">点按查看崩溃报告</string>
     <plurals name="notify_updates_ready_title">
         <item quantity="other">%1$d 个打过补丁的应用已准备好更新</item>
     </plurals>
@@ -306,6 +338,8 @@
     <string name="play_protect_open">打开 Play 保护机制</string>
     <string name="settings_other_versions">允许未测试的版本</string>
     <string name="settings_other_versions_supporting">补丁可能无法正常工作</string>
+    <string name="settings_install_after_patching">打补丁后自动安装</string>
+    <string name="settings_install_after_patching_supporting">应用就绪后自动安装或挂载，除非有补丁失败</string>
     <string name="settings_signing">签名密钥</string>
     <string name="settings_signing_none">在你第一次打补丁时创建</string>
     <string name="settings_signing_set">为你打补丁的每个应用签名</string>
@@ -325,6 +359,8 @@
     <string name="permission_notifications_supporting">打补丁完成时通知你</string>
     <string name="permission_background">在后台运行</string>
     <string name="permission_background_supporting">适用于会在后台停止应用的手机</string>
+    <string name="permission_shizuku">Shizuku</string>
+    <string name="permission_shizuku_supporting">无需询问即可安装应用</string>
     <string name="permission_allowed">已允许</string>
     <string name="permission_allow">允许</string>
     <string name="settings_root">使用 root 挂载</string>
@@ -333,6 +369,13 @@
     <string name="settings_server_body">官方补丁和应用更新的来源。只有在你自己运行服务器时才需要更改。</string>
     <string name="settings_server_label">服务器地址</string>
     <string name="settings_server_default">使用默认值</string>
+    <string name="settings_installer">安装程序</string>
+    <string name="settings_installer_android">Android</string>
+    <string name="settings_installer_android_supporting">Android 的安装提示</string>
+    <string name="settings_installer_shizuku">Shizuku</string>
+    <string name="settings_installer_shizuku_supporting">Shizuku 运行时无需询问即可安装</string>
+    <string name="settings_installer_other">其他应用</string>
+    <string name="settings_installer_other_supporting">在你的安装器应用中打开单个 APK</string>
     <string name="settings_updates">更新</string>
     <string name="settings_requests">申请补丁</string>
     <string name="settings_manager_prereleases">Reseam Manager 预发布版</string>

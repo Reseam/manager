@@ -9,7 +9,6 @@
     <string name="try_again">Tentar de novo</string>
     <string name="more_options">Mais opções</string>
     <string name="close">Fechar</string>
-
     <string name="error_official_signer">Os patches oficiais estão assinados com uma chave desconhecida. Reinstale o Reseam Manager pelo reseam.app.</string>
     <string name="error_not_signed_by_publisher">%1$s não está assinado com a chave de quem o publicou, por isso não foi adicionado.</string>
     <string name="error_no_stable_release">%1$s ainda não tem uma versão estável.</string>
@@ -40,6 +39,8 @@
     <string name="error_output_missing">O APK com patches não foi encontrado. Aplique os patches de novo.</string>
     <string name="error_install_failed">Falha na instalação.</string>
     <string name="error_install_failed_detail">Falha na instalação: %1$s</string>
+    <string name="error_shizuku_not_running">O Shizuku não está em execução. Inicie-o e tente de novo.</string>
+    <string name="error_shizuku_not_allowed">O Reseam Manager não tem permissão para usar o Shizuku. Permita nas Configurações e tente de novo.</string>
     <string name="install_conflict">Há um app instalado com o mesmo nome, mas com outra assinatura. Desinstale-o e tente de novo.</string>
     <string name="install_incompatible">Este app não funciona no seu dispositivo.</string>
     <string name="install_downgrade">Há uma versão mais recente deste app instalada. Desinstale-a e tente de novo.</string>
@@ -51,7 +52,6 @@
     <string name="error_no_space">Armazenamento insuficiente. Libere espaço e tente de novo.</string>
     <string name="error_file">Não foi possível ler ou gravar um arquivo: %1$s</string>
     <string name="error_unknown">Algo deu errado. Tente de novo.</string>
-
     <string name="problem_bundle_too_old">%1$s está desatualizada. Atualize-a para continuar usando os patches dela.</string>
     <string name="problem_engine_too_old">%1$s precisa de um Reseam Manager mais recente. Atualize para usá-la.</string>
     <string name="problem_untrusted">%1$s está assinada com uma chave em que você ainda não confiou.</string>
@@ -64,7 +64,6 @@
     <string name="problem_single_file">Este app vem em %1$d partes, por isso só pode ser salvo como APK dividido.</string>
     <string name="problem_unknown_preset">A predefinição %1$s não está disponível.</string>
     <string name="this_source">Esta fonte de patches</string>
-
     <string name="notice_install_cancelled">Instalação cancelada</string>
     <string name="notice_install_unconfirmed">Aberto no seu instalador. Não foi possível confirmar a instalação.</string>
     <string name="notice_install_timed_out">O instalador não respondeu. Confira se o app foi instalado.</string>
@@ -91,7 +90,6 @@
     <string name="duration_minutes">%1$d min %2$d s</string>
     <string name="version">Versão %1$s</string>
     <string name="version_unknown">Versão desconhecida</string>
-
     <string name="settings">Configurações</string>
     <string name="home_ready_title">Aplique patches nos seus apps</string>
     <string name="home_ready_supporting">Toque em um para começar</string>
@@ -184,10 +182,30 @@
     <string name="patched_remove">Remover</string>
     <string name="patched_debug">Salvar informações de depuração</string>
     <string name="patched_debug_supporting">Versões, fontes, patches e dispositivo, para relatos de bugs</string>
+    <string name="patched_crashes">Relatórios de falhas</string>
+    <plurals name="patched_crashes_supporting">
+        <item quantity="one">%1$d relatório, mais recente %2$s</item>
+        <item quantity="other">%1$d relatórios, mais recente %2$s</item>
+    </plurals>
+    <string name="crashes_empty_title">Nenhum relatório de falha</string>
+    <string name="crashes_empty_body">Quando o %1$s falhar, o relatório aparece aqui.</string>
+    <string name="crashes_delete">Excluir todos os relatórios</string>
+    <string name="crash_kind_java">Falha</string>
+    <string name="crash_kind_native">Falha nativa</string>
+    <string name="crash_kind_anr">Não responde</string>
+    <string name="crash_meta">%1$s · %2$s</string>
+    <string name="crash_process">Processo %1$s, PID %2$d</string>
+    <string name="crash_trace">Trace</string>
+    <string name="crash_log">Log recente</string>
+    <string name="crash_share">Compartilhar relatório</string>
+    <string name="crash_save">Salvar relatório</string>
+    <string name="crash_copy">Copiar relatório</string>
+    <string name="crash_gone_title">Relatório excluído</string>
+    <string name="crash_failed_title">Não foi possível ler o relatório</string>
+    <string name="crash_gone_body">Este relatório de falha não está mais neste dispositivo.</string>
     <string name="remove_title">Remover %1$s?</string>
     <string name="remove_body">Exclui o APK com patches. O app no seu celular continua instalado.</string>
     <string name="remove_body_mounted">Desmonta o app e exclui o APK com patches. O app original continua instalado.</string>
-
     <string name="source_download">Baixar %1$s</string>
     <string name="source_download_newest">Baixar a versão mais recente</string>
     <string name="source_newest">Versão mais recente</string>
@@ -223,6 +241,13 @@
     <string name="patches_uncombinable">Estes patches não podem ser combinados</string>
     <string name="patches_uncombinable_note">Estes patches não podem ser combinados: %1$s</string>
     <string name="patches_use_recommended">Usar Recomendados</string>
+    <string name="patches_sources_all">Todos</string>
+    <string name="patches_source_off">%1$s · Desativada</string>
+    <string name="patches_source_key">%1$s · %2$s</string>
+    <string name="patches_source_use">Usar para %1$s</string>
+    <string name="patches_source_use_body">Outros apps não são afetados</string>
+    <string name="patches_sources_unused">Nenhuma fonte de patches em uso</string>
+    <string name="patches_sources_unused_body">Ative uma fonte de patches para escolher seus patches.</string>
     <plurals name="patches_required_by_more">
         <item quantity="one">Exigido por %2$s e mais %1$d</item>
         <item quantity="other">Exigido por %2$s e mais %1$d</item>
@@ -237,6 +262,7 @@
     <string name="option_not_whole">Digite um número inteiro</string>
     <string name="option_not_a_number">Digite um número</string>
     <string name="option_not_allowed">Escolha um destes: %1$s</string>
+    <string name="option_custom_value">Outro valor</string>
     <string name="option_outdated">Este patch não aceita mais este valor</string>
     <string name="notify_patching_title">Aplicando patches em %1$s</string>
     <string name="notify_updating_title">Atualizando %1$s</string>
@@ -255,6 +281,8 @@
         <item quantity="other">%1$d apps com patches podem ser atualizados</item>
     </plurals>
     <string name="notify_manager_update_body">Abra o Reseam Manager para atualizar</string>
+    <string name="notify_crash_title">O %1$s falhou</string>
+    <string name="notify_crash_body">Toque para ver o relatório de falha</string>
     <plurals name="notify_updates_ready_title">
         <item quantity="one">%1$d app com patches está pronto para atualizar</item>
         <item quantity="other">%1$d apps com patches estão prontos para atualizar</item>
@@ -330,6 +358,8 @@
     <string name="play_protect_open">Abrir o Play Protect</string>
     <string name="settings_other_versions">Permitir versões não testadas</string>
     <string name="settings_other_versions_supporting">Os patches podem não funcionar</string>
+    <string name="settings_install_after_patching">Instalar automaticamente após aplicar patches</string>
+    <string name="settings_install_after_patching_supporting">Instala ou monta o app quando estiver pronto, a menos que um patch falhe</string>
     <string name="settings_signing">Chave de assinatura</string>
     <string name="settings_signing_none">Criada na primeira vez que você aplica patches</string>
     <string name="settings_signing_set">Assina todos os apps em que você aplica patches</string>
@@ -349,6 +379,8 @@
     <string name="permission_notifications_supporting">Avisam quando a aplicação dos patches termina</string>
     <string name="permission_background">Rodar em segundo plano</string>
     <string name="permission_background_supporting">Para celulares que encerram apps em segundo plano</string>
+    <string name="permission_shizuku">Shizuku</string>
+    <string name="permission_shizuku_supporting">Instala apps sem perguntar</string>
     <string name="permission_allowed">Permitida</string>
     <string name="permission_allow">Permitir</string>
     <string name="settings_root">Montar com root</string>
@@ -357,6 +389,13 @@
     <string name="settings_server_body">De onde vêm os patches oficiais e as atualizações do app. Só altere se você tiver o seu próprio servidor.</string>
     <string name="settings_server_label">Endereço do servidor</string>
     <string name="settings_server_default">Usar o padrão</string>
+    <string name="settings_installer">Instalador</string>
+    <string name="settings_installer_android">Android</string>
+    <string name="settings_installer_android_supporting">O aviso de instalação do Android</string>
+    <string name="settings_installer_shizuku">Shizuku</string>
+    <string name="settings_installer_shizuku_supporting">Instala sem perguntar enquanto o Shizuku estiver em execução</string>
+    <string name="settings_installer_other">Outro app</string>
+    <string name="settings_installer_other_supporting">Abre APKs únicos no seu app instalador</string>
     <string name="settings_updates">Atualizações</string>
     <string name="settings_requests">Solicitar um patch</string>
     <string name="settings_manager_prereleases">Pré-lançamentos do Reseam Manager</string>

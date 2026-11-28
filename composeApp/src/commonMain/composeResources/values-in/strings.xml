@@ -39,6 +39,8 @@
     <string name="error_output_missing">APK yang di-patch tidak ada. Patch lagi.</string>
     <string name="error_install_failed">Pemasangan gagal.</string>
     <string name="error_install_failed_detail">Pemasangan gagal: %1$s</string>
+    <string name="error_shizuku_not_running">Shizuku tidak berjalan. Jalankan, lalu coba lagi.</string>
+    <string name="error_shizuku_not_allowed">Reseam Manager tidak diizinkan memakai Shizuku. Izinkan di Setelan, lalu coba lagi.</string>
     <string name="install_conflict">Aplikasi dengan nama yang sama tetapi tanda tangan berbeda sudah terpasang. Uninstal, lalu coba lagi.</string>
     <string name="install_incompatible">Aplikasi ini tidak dapat berjalan di perangkat Anda.</string>
     <string name="install_downgrade">Versi yang lebih baru dari aplikasi ini sudah terpasang. Uninstal, lalu coba lagi.</string>
@@ -171,6 +173,26 @@
     <string name="patched_remove">Hapus</string>
     <string name="patched_debug">Simpan info debug</string>
     <string name="patched_debug_supporting">Versi, sumber, patch, dan perangkat, untuk laporan bug</string>
+    <string name="patched_crashes">Laporan kerusakan</string>
+    <plurals name="patched_crashes_supporting">
+        <item quantity="other">%1$d laporan, terbaru %2$s</item>
+    </plurals>
+    <string name="crashes_empty_title">Tidak ada laporan kerusakan</string>
+    <string name="crashes_empty_body">Saat %1$s mengalami kerusakan, laporannya muncul di sini.</string>
+    <string name="crashes_delete">Hapus semua laporan</string>
+    <string name="crash_kind_java">Crash</string>
+    <string name="crash_kind_native">Crash native</string>
+    <string name="crash_kind_anr">Tidak merespons</string>
+    <string name="crash_meta">%1$s · %2$s</string>
+    <string name="crash_process">Proses %1$s, PID %2$d</string>
+    <string name="crash_trace">Trace</string>
+    <string name="crash_log">Log terbaru</string>
+    <string name="crash_share">Bagikan laporan</string>
+    <string name="crash_save">Simpan laporan</string>
+    <string name="crash_copy">Salin laporan</string>
+    <string name="crash_gone_title">Laporan dihapus</string>
+    <string name="crash_failed_title">Tidak dapat membaca laporan</string>
+    <string name="crash_gone_body">Laporan kerusakan ini tidak ada lagi di perangkat ini.</string>
     <string name="remove_title">Hapus %1$s?</string>
     <string name="remove_body">Menghapus APK yang di-patch. Aplikasi di ponsel Anda tetap terpasang.</string>
     <string name="remove_body_mounted">Melepas mount dan menghapus APK yang di-patch. Aplikasi asli tetap terpasang.</string>
@@ -208,6 +230,13 @@
     <string name="patches_uncombinable">Patch ini tidak dapat digabungkan</string>
     <string name="patches_uncombinable_note">Patch ini tidak dapat digabungkan: %1$s</string>
     <string name="patches_use_recommended">Gunakan Rekomendasi</string>
+    <string name="patches_sources_all">Semua</string>
+    <string name="patches_source_off">%1$s · Nonaktif</string>
+    <string name="patches_source_key">%1$s · %2$s</string>
+    <string name="patches_source_use">Gunakan untuk %1$s</string>
+    <string name="patches_source_use_body">Aplikasi lain tidak terpengaruh</string>
+    <string name="patches_sources_unused">Tidak ada sumber patch yang digunakan</string>
+    <string name="patches_sources_unused_body">Aktifkan sumber patch untuk memilih patch-nya.</string>
     <plurals name="patches_required_by_more">
         <item quantity="other">Diperlukan oleh %2$s dan %1$d lainnya</item>
     </plurals>
@@ -221,6 +250,7 @@
     <string name="option_not_whole">Masukkan bilangan bulat</string>
     <string name="option_not_a_number">Masukkan angka</string>
     <string name="option_not_allowed">Pilih salah satu dari %1$s</string>
+    <string name="option_custom_value">Nilai lain</string>
     <string name="option_outdated">Patch ini tidak lagi menerima nilai ini</string>
     <string name="notify_patching_title">Mem-patch %1$s</string>
     <string name="notify_updating_title">Mengupdate %1$s</string>
@@ -236,6 +266,8 @@
         <item quantity="other">%1$d aplikasi yang di-patch dapat diupdate</item>
     </plurals>
     <string name="notify_manager_update_body">Buka Reseam Manager untuk mengupdate</string>
+    <string name="notify_crash_title">%1$s mengalami kerusakan</string>
+    <string name="notify_crash_body">Ketuk untuk melihat laporan kerusakan</string>
     <plurals name="notify_updates_ready_title">
         <item quantity="other">%1$d aplikasi yang di-patch siap diupdate</item>
     </plurals>
@@ -306,6 +338,8 @@
     <string name="play_protect_open">Buka Play Protect</string>
     <string name="settings_other_versions">Izinkan versi yang belum diuji</string>
     <string name="settings_other_versions_supporting">Patch mungkin tidak berfungsi</string>
+    <string name="settings_install_after_patching">Pasang otomatis setelah menambal</string>
+    <string name="settings_install_after_patching_supporting">Memasang atau memount aplikasi begitu siap, kecuali ada patch yang gagal</string>
     <string name="settings_signing">Kunci penandatanganan</string>
     <string name="settings_signing_none">Dibuat saat patch pertama Anda</string>
     <string name="settings_signing_set">Menandatangani setiap aplikasi yang Anda patch</string>
@@ -325,6 +359,8 @@
     <string name="permission_notifications_supporting">Memberi tahu saat proses patch selesai</string>
     <string name="permission_background">Jalankan di latar belakang</string>
     <string name="permission_background_supporting">Untuk ponsel yang menghentikan aplikasi di latar belakang</string>
+    <string name="permission_shizuku">Shizuku</string>
+    <string name="permission_shizuku_supporting">Memasang aplikasi tanpa bertanya</string>
     <string name="permission_allowed">Diizinkan</string>
     <string name="permission_allow">Izinkan</string>
     <string name="settings_root">Mount dengan root</string>
@@ -333,6 +369,13 @@
     <string name="settings_server_body">Asal patch resmi dan update aplikasi. Ubah hanya jika Anda menjalankan server sendiri.</string>
     <string name="settings_server_label">Alamat server</string>
     <string name="settings_server_default">Gunakan default</string>
+    <string name="settings_installer">Pemasang</string>
+    <string name="settings_installer_android">Android</string>
+    <string name="settings_installer_android_supporting">Dialog pemasangan Android</string>
+    <string name="settings_installer_shizuku">Shizuku</string>
+    <string name="settings_installer_shizuku_supporting">Memasang tanpa bertanya selama Shizuku berjalan</string>
+    <string name="settings_installer_other">Aplikasi lain</string>
+    <string name="settings_installer_other_supporting">Membuka APK tunggal di aplikasi pemasang Anda</string>
     <string name="settings_updates">Update</string>
     <string name="settings_requests">Minta patch</string>
     <string name="settings_manager_prereleases">Pra-rilis Reseam Manager</string>

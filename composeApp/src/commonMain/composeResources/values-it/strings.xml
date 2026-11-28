@@ -39,6 +39,8 @@
     <string name="error_output_missing">L’APK con patch non si trova. Applica di nuovo le patch.</string>
     <string name="error_install_failed">Installazione non riuscita.</string>
     <string name="error_install_failed_detail">Installazione non riuscita: %1$s</string>
+    <string name="error_shizuku_not_running">Shizuku non è in esecuzione. Avvialo e riprova.</string>
+    <string name="error_shizuku_not_allowed">Reseam Manager non è autorizzato a usare Shizuku. Consentilo nelle Impostazioni e riprova.</string>
     <string name="install_conflict">È installata un’app con lo stesso nome ma con una firma diversa. Disinstallala, poi riprova.</string>
     <string name="install_incompatible">Questa app non funziona sul tuo dispositivo.</string>
     <string name="install_downgrade">È installata una versione più recente di questa app. Disinstallala, poi riprova.</string>
@@ -180,6 +182,27 @@
     <string name="patched_remove">Rimuovi</string>
     <string name="patched_debug">Salva le informazioni di debug</string>
     <string name="patched_debug_supporting">Versioni, sorgenti, patch e dispositivo, per le segnalazioni di bug</string>
+    <string name="patched_crashes">Rapporti di arresto anomalo</string>
+    <plurals name="patched_crashes_supporting">
+        <item quantity="one">%1$d rapporto, ultimo %2$s</item>
+        <item quantity="other">%1$d rapporti, ultimo %2$s</item>
+    </plurals>
+    <string name="crashes_empty_title">Nessun rapporto di arresto anomalo</string>
+    <string name="crashes_empty_body">Quando %1$s si arresta, il suo rapporto appare qui.</string>
+    <string name="crashes_delete">Elimina tutti i rapporti</string>
+    <string name="crash_kind_java">Arresto anomalo</string>
+    <string name="crash_kind_native">Arresto anomalo nativo</string>
+    <string name="crash_kind_anr">Non risponde</string>
+    <string name="crash_meta">%1$s · %2$s</string>
+    <string name="crash_process">Processo %1$s, PID %2$d</string>
+    <string name="crash_trace">Traccia</string>
+    <string name="crash_log">Log recente</string>
+    <string name="crash_share">Condividi rapporto</string>
+    <string name="crash_save">Salva rapporto</string>
+    <string name="crash_copy">Copia rapporto</string>
+    <string name="crash_gone_title">Rapporto eliminato</string>
+    <string name="crash_failed_title">Impossibile leggere il rapporto</string>
+    <string name="crash_gone_body">Questo rapporto di arresto anomalo non è più su questo dispositivo.</string>
     <string name="remove_title">Rimuovere %1$s?</string>
     <string name="remove_body">Elimina l’APK con patch. L’app sul telefono resta installata.</string>
     <string name="remove_body_mounted">La smonta ed elimina l’APK con patch. L’app originale resta installata.</string>
@@ -218,6 +241,13 @@
     <string name="patches_uncombinable">Queste patch non si possono combinare</string>
     <string name="patches_uncombinable_note">Queste patch non si possono combinare: %1$s</string>
     <string name="patches_use_recommended">Usa le consigliate</string>
+    <string name="patches_sources_all">Tutte</string>
+    <string name="patches_source_off">%1$s · Disattivata</string>
+    <string name="patches_source_key">%1$s · %2$s</string>
+    <string name="patches_source_use">Usa per %1$s</string>
+    <string name="patches_source_use_body">Le altre app non sono interessate</string>
+    <string name="patches_sources_unused">Nessuna origine di patch in uso</string>
+    <string name="patches_sources_unused_body">Attiva un'origine di patch per sceglierne le patch.</string>
     <plurals name="patches_required_by_more">
         <item quantity="one">Richiesta da %2$s e da un’altra (%1$d)</item>
         <item quantity="other">Richiesta da %2$s e da altre %1$d</item>
@@ -232,6 +262,7 @@
     <string name="option_not_whole">Inserisci un numero intero</string>
     <string name="option_not_a_number">Inserisci un numero</string>
     <string name="option_not_allowed">Scegli uno tra %1$s</string>
+    <string name="option_custom_value">Altro valore</string>
     <string name="option_outdated">Questa patch non accetta più questo valore</string>
     <string name="notify_patching_title">Applicazione delle patch a %1$s</string>
     <string name="notify_updating_title">Aggiornamento di %1$s</string>
@@ -250,6 +281,8 @@
         <item quantity="other">%1$d app con patch possono essere aggiornate</item>
     </plurals>
     <string name="notify_manager_update_body">Apri Reseam Manager per aggiornare</string>
+    <string name="notify_crash_title">%1$s si è arrestato</string>
+    <string name="notify_crash_body">Tocca per vedere il rapporto di arresto</string>
     <plurals name="notify_updates_ready_title">
         <item quantity="one">%1$d app con patch è pronta per l’aggiornamento</item>
         <item quantity="other">%1$d app con patch sono pronte per l’aggiornamento</item>
@@ -325,6 +358,8 @@
     <string name="play_protect_open">Apri Play Protect</string>
     <string name="settings_other_versions">Consenti le versioni non testate</string>
     <string name="settings_other_versions_supporting">Le patch potrebbero non funzionare</string>
+    <string name="settings_install_after_patching">Installa automaticamente dopo la patch</string>
+    <string name="settings_install_after_patching_supporting">Installa o monta l'app quando è pronta, a meno che una patch non fallisca</string>
     <string name="settings_signing">Chiave di firma</string>
     <string name="settings_signing_none">Creata alla tua prima patch</string>
     <string name="settings_signing_set">Firma ogni app a cui applichi le patch</string>
@@ -344,6 +379,8 @@
     <string name="permission_notifications_supporting">Ti avvisa quando l’applicazione delle patch è finita</string>
     <string name="permission_background">Esecuzione in background</string>
     <string name="permission_background_supporting">Per i telefoni che fermano le app in background</string>
+    <string name="permission_shizuku">Shizuku</string>
+    <string name="permission_shizuku_supporting">Installa le app senza chiedere</string>
     <string name="permission_allowed">Consentito</string>
     <string name="permission_allow">Consenti</string>
     <string name="settings_root">Monta con root</string>
@@ -352,6 +389,13 @@
     <string name="settings_server_body">Da dove arrivano le patch ufficiali e gli aggiornamenti dell’app. Cambialo solo se hai un tuo server.</string>
     <string name="settings_server_label">Indirizzo del server</string>
     <string name="settings_server_default">Usa quello predefinito</string>
+    <string name="settings_installer">Programma di installazione</string>
+    <string name="settings_installer_android">Android</string>
+    <string name="settings_installer_android_supporting">La richiesta di installazione di Android</string>
+    <string name="settings_installer_shizuku">Shizuku</string>
+    <string name="settings_installer_shizuku_supporting">Installa senza chiedere mentre Shizuku è in esecuzione</string>
+    <string name="settings_installer_other">Un'altra app</string>
+    <string name="settings_installer_other_supporting">Apre singoli APK nella tua app di installazione</string>
     <string name="settings_updates">Aggiornamenti</string>
     <string name="settings_requests">Richiedi una patch</string>
     <string name="settings_manager_prereleases">Versioni preliminari di Reseam Manager</string>

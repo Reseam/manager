@@ -2,4 +2,5 @@
     <string name="notification_channel_progress">Mem-patch</string>
     <string name="notification_channel_runs">Hasil patch</string>
     <string name="notification_channel_updates">Update</string>
+    <string name="notification_channel_crashes">Laporan kerusakan</string>
 </resources>

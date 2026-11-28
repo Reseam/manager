@@ -39,6 +39,8 @@
     <string name="error_output_missing">ไม่พบ APK ที่แพตช์แล้ว แพตช์อีกครั้ง</string>
     <string name="error_install_failed">ติดตั้งไม่สำเร็จ</string>
     <string name="error_install_failed_detail">ติดตั้งไม่สำเร็จ: %1$s</string>
+    <string name="error_shizuku_not_running">Shizuku ไม่ได้ทำงาน เริ่ม Shizuku แล้วลองอีกครั้ง</string>
+    <string name="error_shizuku_not_allowed">Reseam Manager ไม่ได้รับอนุญาตให้ใช้ Shizuku อนุญาตในการตั้งค่า แล้วลองอีกครั้ง</string>
     <string name="install_conflict">มีแอปชื่อเดียวกันแต่ลายเซ็นต่างกันติดตั้งอยู่ ถอนการติดตั้งแล้วลองอีกครั้ง</string>
     <string name="install_incompatible">แอปนี้ทำงานบนอุปกรณ์ของคุณไม่ได้</string>
     <string name="install_downgrade">มีแอปนี้เวอร์ชันที่ใหม่กว่าติดตั้งอยู่ ถอนการติดตั้งแล้วลองอีกครั้ง</string>
@@ -171,6 +173,26 @@
     <string name="patched_remove">นำออก</string>
     <string name="patched_debug">บันทึกข้อมูลดีบัก</string>
     <string name="patched_debug_supporting">เวอร์ชัน แหล่งที่มา แพตช์ และอุปกรณ์ สำหรับรายงานข้อบกพร่อง</string>
+    <string name="patched_crashes">รายงานข้อขัดข้อง</string>
+    <plurals name="patched_crashes_supporting">
+        <item quantity="other">%1$d รายงาน ล่าสุด %2$s</item>
+    </plurals>
+    <string name="crashes_empty_title">ไม่มีรายงานข้อขัดข้อง</string>
+    <string name="crashes_empty_body">เมื่อ %1$s ขัดข้อง รายงานจะแสดงที่นี่</string>
+    <string name="crashes_delete">ลบรายงานทั้งหมด</string>
+    <string name="crash_kind_java">ข้อขัดข้อง</string>
+    <string name="crash_kind_native">ข้อขัดข้องเนทีฟ</string>
+    <string name="crash_kind_anr">ไม่ตอบสนอง</string>
+    <string name="crash_meta">%1$s · %2$s</string>
+    <string name="crash_process">กระบวนการ %1$s, PID %2$d</string>
+    <string name="crash_trace">การติดตาม</string>
+    <string name="crash_log">บันทึกล่าสุด</string>
+    <string name="crash_share">แชร์รายงาน</string>
+    <string name="crash_save">บันทึกรายงาน</string>
+    <string name="crash_copy">คัดลอกรายงาน</string>
+    <string name="crash_gone_title">ลบรายงานแล้ว</string>
+    <string name="crash_failed_title">อ่านรายงานไม่ได้</string>
+    <string name="crash_gone_body">รายงานข้อขัดข้องนี้ไม่อยู่บนอุปกรณ์นี้แล้ว</string>
     <string name="remove_title">นำ %1$s ออกไหม</string>
     <string name="remove_body">ลบ APK ที่แพตช์แล้ว แอปบนโทรศัพท์ของคุณยังติดตั้งอยู่</string>
     <string name="remove_body_mounted">ยกเลิกการเมานต์และลบ APK ที่แพตช์แล้ว แอปต้นฉบับยังติดตั้งอยู่</string>
@@ -208,6 +230,13 @@
     <string name="patches_uncombinable">ใช้แพตช์เหล่านี้ร่วมกันไม่ได้</string>
     <string name="patches_uncombinable_note">ใช้แพตช์เหล่านี้ร่วมกันไม่ได้: %1$s</string>
     <string name="patches_use_recommended">ใช้ค่าที่แนะนำ</string>
+    <string name="patches_sources_all">ทั้งหมด</string>
+    <string name="patches_source_off">%1$s · ปิด</string>
+    <string name="patches_source_key">%1$s · %2$s</string>
+    <string name="patches_source_use">ใช้กับ %1$s</string>
+    <string name="patches_source_use_body">แอปอื่นไม่ได้รับผลกระทบ</string>
+    <string name="patches_sources_unused">ไม่มีแหล่งแพตช์ที่ใช้งาน</string>
+    <string name="patches_sources_unused_body">เปิดแหล่งแพตช์เพื่อเลือกแพตช์ของแหล่งนั้น</string>
     <plurals name="patches_required_by_more">
         <item quantity="other">%2$s และอีก %1$d รายการต้องใช้แพตช์นี้</item>
     </plurals>
@@ -221,6 +250,7 @@
     <string name="option_not_whole">ป้อนจำนวนเต็ม</string>
     <string name="option_not_a_number">ป้อนตัวเลข</string>
     <string name="option_not_allowed">เลือกหนึ่งค่าจาก %1$s</string>
+    <string name="option_custom_value">ค่าอื่น</string>
     <string name="option_outdated">แพตช์นี้ไม่รับค่านี้แล้ว</string>
     <string name="notify_patching_title">กำลังแพตช์ %1$s</string>
     <string name="notify_updating_title">กำลังอัปเดต %1$s</string>
@@ -236,6 +266,8 @@
         <item quantity="other">แอปที่แพตช์แล้ว %1$d แอปอัปเดตได้</item>
     </plurals>
     <string name="notify_manager_update_body">เปิด Reseam Manager เพื่ออัปเดต</string>
+    <string name="notify_crash_title">%1$s ขัดข้อง</string>
+    <string name="notify_crash_body">แตะเพื่อดูรายงานข้อขัดข้อง</string>
     <plurals name="notify_updates_ready_title">
         <item quantity="other">แอปที่แพตช์แล้ว %1$d แอปพร้อมอัปเดต</item>
     </plurals>
@@ -306,6 +338,8 @@
     <string name="play_protect_open">เปิด Play Protect</string>
     <string name="settings_other_versions">อนุญาตเวอร์ชันที่ยังไม่ได้ทดสอบ</string>
     <string name="settings_other_versions_supporting">แพตช์อาจใช้งานไม่ได้</string>
+    <string name="settings_install_after_patching">ติดตั้งอัตโนมัติหลังแพตช์</string>
+    <string name="settings_install_after_patching_supporting">ติดตั้งหรือเมานต์แอปเมื่อพร้อม เว้นแต่มีแพตช์ที่ล้มเหลว</string>
     <string name="settings_signing">คีย์การลงนาม</string>
     <string name="settings_signing_none">สร้างขึ้นในการแพตช์ครั้งแรก</string>
     <string name="settings_signing_set">ลงนามทุกแอปที่คุณแพตช์</string>
@@ -325,6 +359,8 @@
     <string name="permission_notifications_supporting">แจ้งให้ทราบเมื่อแพตช์เสร็จ</string>
     <string name="permission_background">ทำงานในเบื้องหลัง</string>
     <string name="permission_background_supporting">สำหรับโทรศัพท์ที่หยุดแอปในเบื้องหลัง</string>
+    <string name="permission_shizuku">Shizuku</string>
+    <string name="permission_shizuku_supporting">ติดตั้งแอปโดยไม่ต้องถาม</string>
     <string name="permission_allowed">อนุญาตแล้ว</string>
     <string name="permission_allow">อนุญาต</string>
     <string name="settings_root">เมานต์ด้วยรูท</string>
@@ -333,6 +369,13 @@
     <string name="settings_server_body">ที่มาของแพตช์ทางการและอัปเดตแอป เปลี่ยนเฉพาะเมื่อคุณใช้เซิร์ฟเวอร์ของคุณเอง</string>
     <string name="settings_server_label">ที่อยู่เซิร์ฟเวอร์</string>
     <string name="settings_server_default">ใช้ค่าเริ่มต้น</string>
+    <string name="settings_installer">ตัวติดตั้ง</string>
+    <string name="settings_installer_android">Android</string>
+    <string name="settings_installer_android_supporting">กล่องติดตั้งของ Android</string>
+    <string name="settings_installer_shizuku">Shizuku</string>
+    <string name="settings_installer_shizuku_supporting">ติดตั้งโดยไม่ต้องถามขณะที่ Shizuku ทำงาน</string>
+    <string name="settings_installer_other">แอปอื่น</string>
+    <string name="settings_installer_other_supporting">เปิด APK ไฟล์เดี่ยวในแอปติดตั้งของคุณ</string>
     <string name="settings_updates">การอัปเดต</string>
     <string name="settings_requests">ขอแพตช์</string>
     <string name="settings_manager_prereleases">รุ่นก่อนเผยแพร่ของ Reseam Manager</string>

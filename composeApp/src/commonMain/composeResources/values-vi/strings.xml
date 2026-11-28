@@ -39,6 +39,8 @@
     <string name="error_output_missing">Không tìm thấy APK đã vá. Hãy vá lại.</string>
     <string name="error_install_failed">Cài đặt không thành công.</string>
     <string name="error_install_failed_detail">Cài đặt không thành công: %1$s</string>
+    <string name="error_shizuku_not_running">Shizuku chưa chạy. Hãy khởi động rồi thử lại.</string>
+    <string name="error_shizuku_not_allowed">Reseam Manager không được phép dùng Shizuku. Hãy cho phép trong Cài đặt rồi thử lại.</string>
     <string name="install_conflict">Đã có ứng dụng cùng tên nhưng khác chữ ký. Hãy gỡ cài đặt rồi thử lại.</string>
     <string name="install_incompatible">Ứng dụng này không chạy được trên thiết bị của bạn.</string>
     <string name="install_downgrade">Đã cài phiên bản mới hơn của ứng dụng này. Hãy gỡ cài đặt rồi thử lại.</string>
@@ -171,6 +173,26 @@
     <string name="patched_remove">Xóa</string>
     <string name="patched_debug">Lưu thông tin gỡ lỗi</string>
     <string name="patched_debug_supporting">Phiên bản, nguồn, bản vá và thiết bị, dùng để báo lỗi</string>
+    <string name="patched_crashes">Báo cáo sự cố</string>
+    <plurals name="patched_crashes_supporting">
+        <item quantity="other">%1$d báo cáo, mới nhất %2$s</item>
+    </plurals>
+    <string name="crashes_empty_title">Không có báo cáo sự cố</string>
+    <string name="crashes_empty_body">Khi %1$s gặp sự cố, báo cáo sẽ hiện ở đây.</string>
+    <string name="crashes_delete">Xóa tất cả báo cáo</string>
+    <string name="crash_kind_java">Sự cố</string>
+    <string name="crash_kind_native">Sự cố native</string>
+    <string name="crash_kind_anr">Không phản hồi</string>
+    <string name="crash_meta">%1$s · %2$s</string>
+    <string name="crash_process">Tiến trình %1$s, PID %2$d</string>
+    <string name="crash_trace">Dấu vết</string>
+    <string name="crash_log">Nhật ký gần đây</string>
+    <string name="crash_share">Chia sẻ báo cáo</string>
+    <string name="crash_save">Lưu báo cáo</string>
+    <string name="crash_copy">Sao chép báo cáo</string>
+    <string name="crash_gone_title">Đã xóa báo cáo</string>
+    <string name="crash_failed_title">Không đọc được báo cáo</string>
+    <string name="crash_gone_body">Báo cáo sự cố này không còn trên thiết bị này.</string>
     <string name="remove_title">Xóa %1$s?</string>
     <string name="remove_body">Xóa APK đã vá. Ứng dụng trên điện thoại của bạn vẫn được giữ lại.</string>
     <string name="remove_body_mounted">Gỡ gắn và xóa APK đã vá. Ứng dụng gốc vẫn được giữ lại.</string>
@@ -208,6 +230,13 @@
     <string name="patches_uncombinable">Không thể dùng chung các bản vá này</string>
     <string name="patches_uncombinable_note">Không thể dùng chung các bản vá này: %1$s</string>
     <string name="patches_use_recommended">Dùng cấu hình đề xuất</string>
+    <string name="patches_sources_all">Tất cả</string>
+    <string name="patches_source_off">%1$s · Đã tắt</string>
+    <string name="patches_source_key">%1$s · %2$s</string>
+    <string name="patches_source_use">Dùng cho %1$s</string>
+    <string name="patches_source_use_body">Các ứng dụng khác không bị ảnh hưởng</string>
+    <string name="patches_sources_unused">Không có nguồn bản vá nào đang dùng</string>
+    <string name="patches_sources_unused_body">Bật một nguồn bản vá để chọn các bản vá của nó.</string>
     <plurals name="patches_required_by_more">
         <item quantity="other">Cần cho %2$s và %1$d bản vá khác</item>
     </plurals>
@@ -221,6 +250,7 @@
     <string name="option_not_whole">Nhập số nguyên</string>
     <string name="option_not_a_number">Nhập một số</string>
     <string name="option_not_allowed">Chọn một trong %1$s</string>
+    <string name="option_custom_value">Giá trị khác</string>
     <string name="option_outdated">Bản vá này không còn nhận giá trị này</string>
     <string name="notify_patching_title">Đang vá %1$s</string>
     <string name="notify_updating_title">Đang cập nhật %1$s</string>
@@ -236,6 +266,8 @@
         <item quantity="other">%1$d ứng dụng đã vá có thể cập nhật</item>
     </plurals>
     <string name="notify_manager_update_body">Mở Reseam Manager để cập nhật</string>
+    <string name="notify_crash_title">%1$s đã gặp sự cố</string>
+    <string name="notify_crash_body">Chạm để xem báo cáo sự cố</string>
     <plurals name="notify_updates_ready_title">
         <item quantity="other">%1$d ứng dụng đã vá đã sẵn sàng cập nhật</item>
     </plurals>
@@ -306,6 +338,8 @@
     <string name="play_protect_open">Mở Play Protect</string>
     <string name="settings_other_versions">Cho phép phiên bản chưa thử nghiệm</string>
     <string name="settings_other_versions_supporting">Bản vá có thể không hoạt động</string>
+    <string name="settings_install_after_patching">Tự động cài đặt sau khi vá</string>
+    <string name="settings_install_after_patching_supporting">Cài đặt hoặc mount ứng dụng khi sẵn sàng, trừ khi một bản vá thất bại</string>
     <string name="settings_signing">Khóa ký</string>
     <string name="settings_signing_none">Được tạo trong lần vá đầu tiên</string>
     <string name="settings_signing_set">Ký mọi ứng dụng bạn vá</string>
@@ -325,6 +359,8 @@
     <string name="permission_notifications_supporting">Thông báo cho bạn khi vá xong</string>
     <string name="permission_background">Chạy trong nền</string>
     <string name="permission_background_supporting">Dành cho điện thoại dừng ứng dụng chạy nền</string>
+    <string name="permission_shizuku">Shizuku</string>
+    <string name="permission_shizuku_supporting">Cài đặt ứng dụng mà không hỏi</string>
     <string name="permission_allowed">Đã cho phép</string>
     <string name="permission_allow">Cho phép</string>
     <string name="settings_root">Gắn bằng root</string>
@@ -333,6 +369,13 @@
     <string name="settings_server_body">Nơi cung cấp bản vá chính thức và bản cập nhật ứng dụng. Chỉ thay đổi nếu bạn tự vận hành máy chủ.</string>
     <string name="settings_server_label">Địa chỉ máy chủ</string>
     <string name="settings_server_default">Dùng mặc định</string>
+    <string name="settings_installer">Trình cài đặt</string>
+    <string name="settings_installer_android">Android</string>
+    <string name="settings_installer_android_supporting">Hộp thoại cài đặt của Android</string>
+    <string name="settings_installer_shizuku">Shizuku</string>
+    <string name="settings_installer_shizuku_supporting">Cài đặt mà không hỏi khi Shizuku đang chạy</string>
+    <string name="settings_installer_other">Ứng dụng khác</string>
+    <string name="settings_installer_other_supporting">Mở từng tệp APK trong ứng dụng cài đặt của bạn</string>
     <string name="settings_updates">Cập nhật</string>
     <string name="settings_requests">Yêu cầu bản vá</string>
     <string name="settings_manager_prereleases">Bản phát hành trước của Reseam Manager</string>

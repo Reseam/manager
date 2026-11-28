@@ -2,4 +2,5 @@
     <string name="notification_channel_progress">پیچ ہو رہی ہے</string>
     <string name="notification_channel_runs">پیچنگ کے نتائج</string>
     <string name="notification_channel_updates">اپ ڈیٹس</string>
+    <string name="notification_channel_crashes">کریش رپورٹس</string>
 </resources>

@@ -39,6 +39,8 @@
     <string name="error_output_missing">پیچ شدہ APK موجود نہیں۔ دوبارہ پیچ کریں۔</string>
     <string name="error_install_failed">انسٹال ناکام ہو گیا۔</string>
     <string name="error_install_failed_detail">انسٹال ناکام: %1$s</string>
+    <string name="error_shizuku_not_running">Shizuku نہیں چل رہا۔ اسے شروع کریں، پھر دوبارہ کوشش کریں۔</string>
+    <string name="error_shizuku_not_allowed">Reseam Manager کو Shizuku استعمال کرنے کی اجازت نہیں ہے۔ اسے ترتیبات میں اجازت دیں، پھر دوبارہ کوشش کریں۔</string>
     <string name="install_conflict">اسی نام لیکن مختلف دستخط والی ایک ایپ انسٹال ہے۔ اسے ان انسٹال کریں، پھر دوبارہ کوشش کریں۔</string>
     <string name="install_incompatible">یہ ایپ آپ کے آلے پر نہیں چلتی۔</string>
     <string name="install_downgrade">اس ایپ کا نیا ورژن انسٹال ہے۔ اسے ان انسٹال کریں، پھر دوبارہ کوشش کریں۔</string>
@@ -180,6 +182,27 @@
     <string name="patched_remove">ہٹائیں</string>
     <string name="patched_debug">ڈیبگ معلومات محفوظ کریں</string>
     <string name="patched_debug_supporting">بگ رپورٹس کے لیے ورژنز، سورسز، پیچز اور آلہ</string>
+    <string name="patched_crashes">کریش رپورٹس</string>
+    <plurals name="patched_crashes_supporting">
+        <item quantity="one">%1$d رپورٹ، تازہ ترین %2$s</item>
+        <item quantity="other">%1$d رپورٹس، تازہ ترین %2$s</item>
+    </plurals>
+    <string name="crashes_empty_title">کوئی کریش رپورٹ نہیں</string>
+    <string name="crashes_empty_body">جب %1$s کریش ہوگا تو اس کی رپورٹ یہاں دکھے گی۔</string>
+    <string name="crashes_delete">تمام رپورٹس حذف کریں</string>
+    <string name="crash_kind_java">کریش</string>
+    <string name="crash_kind_native">نیٹو کریش</string>
+    <string name="crash_kind_anr">جواب نہیں دے رہا</string>
+    <string name="crash_meta">%1$s · %2$s</string>
+    <string name="crash_process">پروسیس %1$s، PID %2$d</string>
+    <string name="crash_trace">ٹریس</string>
+    <string name="crash_log">حالیہ لاگ</string>
+    <string name="crash_share">رپورٹ شیئر کریں</string>
+    <string name="crash_save">رپورٹ محفوظ کریں</string>
+    <string name="crash_copy">رپورٹ کاپی کریں</string>
+    <string name="crash_gone_title">رپورٹ حذف ہو گئی</string>
+    <string name="crash_failed_title">رپورٹ پڑھی نہ جا سکی</string>
+    <string name="crash_gone_body">یہ کریش رپورٹ اب اس آلے پر موجود نہیں ہے۔</string>
     <string name="remove_title">%1$s ہٹائیں؟</string>
     <string name="remove_body">پیچ شدہ APK حذف کرتا ہے۔ آپ کے فون پر ایپ انسٹال رہے گی۔</string>
     <string name="remove_body_mounted">اسے ان ماؤنٹ کرتا ہے اور پیچ شدہ APK حذف کرتا ہے۔ اصل ایپ انسٹال رہے گی۔</string>
@@ -218,6 +241,13 @@
     <string name="patches_uncombinable">یہ پیچز ایک ساتھ استعمال نہیں ہو سکتے</string>
     <string name="patches_uncombinable_note">یہ پیچز ایک ساتھ استعمال نہیں ہو سکتے: %1$s</string>
     <string name="patches_use_recommended">تجویز کردہ استعمال کریں</string>
+    <string name="patches_sources_all">سبھی</string>
+    <string name="patches_source_off">%1$s · آف</string>
+    <string name="patches_source_key">%1$s · %2$s</string>
+    <string name="patches_source_use">%1$s کے لیے استعمال کریں</string>
+    <string name="patches_source_use_body">دیگر ایپس متاثر نہیں ہوتیں</string>
+    <string name="patches_sources_unused">کوئی پیچ سورس زیر استعمال نہیں</string>
+    <string name="patches_sources_unused_body">اس کے پیچز منتخب کرنے کے لیے کوئی پیچ سورس آن کریں۔</string>
     <plurals name="patches_required_by_more">
         <item quantity="one">%2$s اور %1$d مزید کے لیے ضروری</item>
         <item quantity="other">%2$s اور %1$d مزید کے لیے ضروری</item>
@@ -232,6 +262,7 @@
     <string name="option_not_whole">مکمل عدد درج کریں</string>
     <string name="option_not_a_number">کوئی عدد درج کریں</string>
     <string name="option_not_allowed">%1$s میں سے ایک منتخب کریں</string>
+    <string name="option_custom_value">دوسری ویلیو</string>
     <string name="option_outdated">یہ پیچ اب یہ قدر قبول نہیں کرتا</string>
     <string name="notify_patching_title">%1$s پیچ ہو رہی ہے</string>
     <string name="notify_updating_title">%1$s اپ ڈیٹ ہو رہی ہے</string>
@@ -250,6 +281,8 @@
         <item quantity="other">%1$d پیچ شدہ ایپس اپ ڈیٹ ہو سکتی ہیں</item>
     </plurals>
     <string name="notify_manager_update_body">اپ ڈیٹ کرنے کے لیے Reseam Manager کھولیں</string>
+    <string name="notify_crash_title">%1$s کریش ہو گیا</string>
+    <string name="notify_crash_body">کریش رپورٹ دیکھنے کے لیے تھپتھپائیں</string>
     <plurals name="notify_updates_ready_title">
         <item quantity="one">%1$d پیچ شدہ ایپ اپ ڈیٹ کے لیے تیار ہے</item>
         <item quantity="other">%1$d پیچ شدہ ایپس اپ ڈیٹ کے لیے تیار ہیں</item>
@@ -325,6 +358,8 @@
     <string name="play_protect_open">Play Protect کھولیں</string>
     <string name="settings_other_versions">غیر ٹیسٹ شدہ ورژنز کی اجازت دیں</string>
     <string name="settings_other_versions_supporting">پیچز خراب ہو سکتے ہیں</string>
+    <string name="settings_install_after_patching">پیچ کے بعد خودکار انسٹال</string>
+    <string name="settings_install_after_patching_supporting">ایپ تیار ہوتے ہی انسٹال یا ماؤنٹ کرتا ہے، بشرطیکہ کوئی پیچ ناکام نہ ہو</string>
     <string name="settings_signing">سائننگ کلید</string>
     <string name="settings_signing_none">پہلی بار پیچ کرنے پر بنتی ہے</string>
     <string name="settings_signing_set">آپ کی پیچ کردہ ہر ایپ کو سائن کرتی ہے</string>
@@ -344,6 +379,8 @@
     <string name="permission_notifications_supporting">پیچنگ مکمل ہونے پر آپ کو بتاتا ہے</string>
     <string name="permission_background">پس منظر میں چلائیں</string>
     <string name="permission_background_supporting">ان فونز کے لیے جو پس منظر میں ایپس روک دیتے ہیں</string>
+    <string name="permission_shizuku">Shizuku</string>
+    <string name="permission_shizuku_supporting">بغیر پوچھے ایپس انسٹال کرتا ہے</string>
     <string name="permission_allowed">اجازت ہے</string>
     <string name="permission_allow">اجازت دیں</string>
     <string name="settings_root">روٹ کے ساتھ ماؤنٹ کریں</string>
@@ -352,6 +389,13 @@
     <string name="settings_server_body">آفیشل پیچز اور ایپ اپ ڈیٹس یہاں سے آتے ہیں۔ اسے صرف تب تبدیل کریں جب آپ اپنا سرور چلاتے ہوں۔</string>
     <string name="settings_server_label">سرور کا پتہ</string>
     <string name="settings_server_default">ڈیفالٹ استعمال کریں</string>
+    <string name="settings_installer">انسٹالر</string>
+    <string name="settings_installer_android">Android</string>
+    <string name="settings_installer_android_supporting">Android کا انسٹال پرامپٹ</string>
+    <string name="settings_installer_shizuku">Shizuku</string>
+    <string name="settings_installer_shizuku_supporting">Shizuku کے چلنے کے دوران بغیر پوچھے انسٹال کرتا ہے</string>
+    <string name="settings_installer_other">کوئی اور ایپ</string>
+    <string name="settings_installer_other_supporting">واحد APKs کو آپ کے انسٹالر ایپ میں کھولتا ہے</string>
     <string name="settings_updates">اپ ڈیٹس</string>
     <string name="settings_requests">پیچ کی درخواست کریں</string>
     <string name="settings_manager_prereleases">Reseam Manager کی پری ریلیزز</string>

@@ -2,4 +2,5 @@
     <string name="notification_channel_progress">Yamalanıyor</string>
     <string name="notification_channel_runs">Yama sonuçları</string>
     <string name="notification_channel_updates">Güncellemeler</string>
+    <string name="notification_channel_crashes">Çökme raporları</string>
 </resources>

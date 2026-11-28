@@ -39,6 +39,8 @@
     <string name="error_output_missing">ملف APK المعدَّل مفقود. عدِّل التطبيق مجددًا.</string>
     <string name="error_install_failed">فشل التثبيت.</string>
     <string name="error_install_failed_detail">فشل التثبيت: %1$s</string>
+    <string name="error_shizuku_not_running">Shizuku لا يعمل. شغّله ثم أعد المحاولة.</string>
+    <string name="error_shizuku_not_allowed">غير مسموح لـ Reseam Manager باستخدام Shizuku. اسمح بذلك في الإعدادات ثم أعد المحاولة.</string>
     <string name="install_conflict">يوجد تطبيق مثبَّت بالاسم نفسه ولكن بتوقيع مختلف. ألغِ تثبيته، ثم حاول مجددًا.</string>
     <string name="install_incompatible">لا يعمل هذا التطبيق على جهازك.</string>
     <string name="install_downgrade">يوجد إصدار أحدث من هذا التطبيق مثبَّت. ألغِ تثبيته، ثم حاول مجددًا.</string>
@@ -216,6 +218,31 @@
     <string name="patched_remove">إزالة</string>
     <string name="patched_debug">حفظ معلومات تصحيح الأخطاء</string>
     <string name="patched_debug_supporting">الإصدارات والمصادر والتعديلات والجهاز، لتقارير الأخطاء</string>
+    <string name="patched_crashes">تقارير الأعطال</string>
+    <plurals name="patched_crashes_supporting">
+        <item quantity="zero">%1$d تقرير، الأحدث %2$s</item>
+        <item quantity="one">تقرير واحد، الأحدث %2$s</item>
+        <item quantity="two">تقريران، الأحدث %2$s</item>
+        <item quantity="few">%1$d تقارير، الأحدث %2$s</item>
+        <item quantity="many">%1$d تقريرًا، الأحدث %2$s</item>
+        <item quantity="other">%1$d تقرير، الأحدث %2$s</item>
+    </plurals>
+    <string name="crashes_empty_title">لا توجد تقارير أعطال</string>
+    <string name="crashes_empty_body">عند تعطّل %1$s، يظهر تقريره هنا.</string>
+    <string name="crashes_delete">حذف جميع التقارير</string>
+    <string name="crash_kind_java">عطل</string>
+    <string name="crash_kind_native">عطل أصلي</string>
+    <string name="crash_kind_anr">لا يستجيب</string>
+    <string name="crash_meta">%1$s · %2$s</string>
+    <string name="crash_process">العملية %1$s، المعرّف %2$d</string>
+    <string name="crash_trace">التتبّع</string>
+    <string name="crash_log">السجل الأخير</string>
+    <string name="crash_share">مشاركة التقرير</string>
+    <string name="crash_save">حفظ التقرير</string>
+    <string name="crash_copy">نسخ التقرير</string>
+    <string name="crash_gone_title">تم حذف التقرير</string>
+    <string name="crash_failed_title">تعذّر قراءة التقرير</string>
+    <string name="crash_gone_body">لم يعد تقرير العطل هذا على هذا الجهاز.</string>
     <string name="remove_title">هل تريد إزالة %1$s؟</string>
     <string name="remove_body">يحذف ملف APK المعدَّل. يظل التطبيق مثبَّتًا على هاتفك.</string>
     <string name="remove_body_mounted">يلغي ربطه ويحذف ملف APK المعدَّل. يظل التطبيق الأصلي مثبَّتًا.</string>
@@ -258,6 +285,13 @@
     <string name="patches_uncombinable">لا يمكن الجمع بين هذه التعديلات</string>
     <string name="patches_uncombinable_note">لا يمكن الجمع بين هذه التعديلات: %1$s</string>
     <string name="patches_use_recommended">استخدام المُوصى بها</string>
+    <string name="patches_sources_all">الكل</string>
+    <string name="patches_source_off">%1$s · متوقف</string>
+    <string name="patches_source_key">%1$s · %2$s</string>
+    <string name="patches_source_use">استخدام مع %1$s</string>
+    <string name="patches_source_use_body">لا تتأثر التطبيقات الأخرى</string>
+    <string name="patches_sources_unused">لا توجد مصادر تعديلات قيد الاستخدام</string>
+    <string name="patches_sources_unused_body">فعّل مصدر تعديلات لاختيار تعديلاته.</string>
     <plurals name="patches_required_by_more">
         <item quantity="zero">يتطلبه %2$s</item>
         <item quantity="one">يتطلبه %2$s وتعديل آخر</item>
@@ -276,6 +310,7 @@
     <string name="option_not_whole">أدخل عددًا صحيحًا</string>
     <string name="option_not_a_number">أدخل رقمًا</string>
     <string name="option_not_allowed">اختر واحدًا من %1$s</string>
+    <string name="option_custom_value">قيمة أخرى</string>
     <string name="option_outdated">لم يعد هذا التعديل يقبل هذه القيمة</string>
     <string name="notify_patching_title">جارٍ تعديل %1$s</string>
     <string name="notify_updating_title">جارٍ تحديث %1$s</string>
@@ -306,6 +341,8 @@
         <item quantity="other">تتوفر تحديثات لـ %1$d تطبيق معدَّل</item>
     </plurals>
     <string name="notify_manager_update_body">افتح Reseam Manager للتحديث</string>
+    <string name="notify_crash_title">تعطّل %1$s</string>
+    <string name="notify_crash_body">اضغط لرؤية تقرير العطل</string>
     <plurals name="notify_updates_ready_title">
         <item quantity="zero">لا توجد تحديثات جاهزة</item>
         <item quantity="one">التحديث جاهز لتطبيق معدَّل واحد</item>
@@ -401,6 +438,8 @@
     <string name="play_protect_open">فتح Play Protect</string>
     <string name="settings_other_versions">السماح بالإصدارات غير المختبَرة</string>
     <string name="settings_other_versions_supporting">قد لا تعمل التعديلات بشكل صحيح</string>
+    <string name="settings_install_after_patching">التثبيت التلقائي بعد التعديل</string>
+    <string name="settings_install_after_patching_supporting">يثبّت التطبيق أو يربطه بمجرد جاهزيته، ما لم يفشل أحد التعديلات</string>
     <string name="settings_signing">مفتاح التوقيع</string>
     <string name="settings_signing_none">يُنشأ عند أول تعديل</string>
     <string name="settings_signing_set">يوقّع كل تطبيق تعدّله</string>
@@ -420,6 +459,8 @@
     <string name="permission_notifications_supporting">يُعلمك عند انتهاء التعديل</string>
     <string name="permission_background">التشغيل في الخلفية</string>
     <string name="permission_background_supporting">للهواتف التي توقف التطبيقات في الخلفية</string>
+    <string name="permission_shizuku">Shizuku</string>
+    <string name="permission_shizuku_supporting">يثبّت التطبيقات دون طلب إذن</string>
     <string name="permission_allowed">مسموح</string>
     <string name="permission_allow">سماح</string>
     <string name="settings_root">الربط باستخدام روت</string>
@@ -428,6 +469,13 @@
     <string name="settings_server_body">مصدر التعديلات الرسمية وتحديثات التطبيق. لا تغيّره إلا إذا كنت تشغّل خادمك الخاص.</string>
     <string name="settings_server_label">عنوان الخادم</string>
     <string name="settings_server_default">استخدام الافتراضي</string>
+    <string name="settings_installer">المثبِّت</string>
+    <string name="settings_installer_android">Android</string>
+    <string name="settings_installer_android_supporting">نافذة التثبيت في Android</string>
+    <string name="settings_installer_shizuku">Shizuku</string>
+    <string name="settings_installer_shizuku_supporting">يثبّت دون طلب إذن أثناء تشغيل Shizuku</string>
+    <string name="settings_installer_other">تطبيق آخر</string>
+    <string name="settings_installer_other_supporting">يفتح ملفات APK المفردة في تطبيق التثبيت لديك</string>
     <string name="settings_updates">التحديثات</string>
     <string name="settings_requests">طلب تعديل</string>
     <string name="settings_manager_prereleases">الإصدارات التجريبية من Reseam Manager</string>

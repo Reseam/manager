@@ -39,6 +39,8 @@
     <string name="error_output_missing">Yamalanmış APK eksik. Yeniden yamalayın.</string>
     <string name="error_install_failed">Yükleme başarısız oldu.</string>
     <string name="error_install_failed_detail">Yükleme başarısız oldu: %1$s</string>
+    <string name="error_shizuku_not_running">Shizuku çalışmıyor. Başlatıp tekrar deneyin.</string>
+    <string name="error_shizuku_not_allowed">Reseam Manager'ın Shizuku'yu kullanmasına izin verilmiyor. Ayarlar'dan izin verip tekrar deneyin.</string>
     <string name="install_conflict">Aynı adlı ancak farklı imzalı bir uygulama yüklü. Onu kaldırın, ardından yeniden deneyin.</string>
     <string name="install_incompatible">Bu uygulama cihazınızda çalışmıyor.</string>
     <string name="install_downgrade">Bu uygulamanın daha yeni bir sürümü yüklü. Onu kaldırın, ardından yeniden deneyin.</string>
@@ -180,6 +182,27 @@
     <string name="patched_remove">Kaldır</string>
     <string name="patched_debug">Hata ayıklama bilgilerini kaydet</string>
     <string name="patched_debug_supporting">Hata raporları için sürümler, kaynaklar, yamalar ve cihaz</string>
+    <string name="patched_crashes">Çökme raporları</string>
+    <plurals name="patched_crashes_supporting">
+        <item quantity="one">%1$d rapor, en yenisi %2$s</item>
+        <item quantity="other">%1$d rapor, en yenisi %2$s</item>
+    </plurals>
+    <string name="crashes_empty_title">Çökme raporu yok</string>
+    <string name="crashes_empty_body">%1$s çöktüğünde raporu burada görünür.</string>
+    <string name="crashes_delete">Tüm raporları sil</string>
+    <string name="crash_kind_java">Çökme</string>
+    <string name="crash_kind_native">Yerel çökme</string>
+    <string name="crash_kind_anr">Yanıt vermiyor</string>
+    <string name="crash_meta">%1$s · %2$s</string>
+    <string name="crash_process">İşlem %1$s, PID %2$d</string>
+    <string name="crash_trace">İz</string>
+    <string name="crash_log">Son günlük</string>
+    <string name="crash_share">Raporu paylaş</string>
+    <string name="crash_save">Raporu kaydet</string>
+    <string name="crash_copy">Raporu kopyala</string>
+    <string name="crash_gone_title">Rapor silindi</string>
+    <string name="crash_failed_title">Rapor okunamadı</string>
+    <string name="crash_gone_body">Bu çökme raporu artık bu cihazda değil.</string>
     <string name="remove_title">%1$s kaldırılsın mı?</string>
     <string name="remove_body">Yamalanmış APK'yı siler. Telefonunuzdaki uygulama yüklü kalır.</string>
     <string name="remove_body_mounted">Bağlantıyı kaldırır ve yamalanmış APK'yı siler. Orijinal uygulama yüklü kalır.</string>
@@ -218,6 +241,13 @@
     <string name="patches_uncombinable">Bu yamalar birlikte kullanılamaz</string>
     <string name="patches_uncombinable_note">Bu yamalar birlikte kullanılamaz: %1$s</string>
     <string name="patches_use_recommended">Önerileni kullan</string>
+    <string name="patches_sources_all">Tümü</string>
+    <string name="patches_source_off">%1$s · Kapalı</string>
+    <string name="patches_source_key">%1$s · %2$s</string>
+    <string name="patches_source_use">%1$s için kullan</string>
+    <string name="patches_source_use_body">Diğer uygulamalar etkilenmez</string>
+    <string name="patches_sources_unused">Kullanımda yama kaynağı yok</string>
+    <string name="patches_sources_unused_body">Yamalarını seçmek için bir yama kaynağını aç.</string>
     <plurals name="patches_required_by_more">
         <item quantity="one">Gerektiren: %2$s ve %1$d tane daha</item>
         <item quantity="other">Gerektiren: %2$s ve %1$d tane daha</item>
@@ -232,6 +262,7 @@
     <string name="option_not_whole">Bir tam sayı girin</string>
     <string name="option_not_a_number">Bir sayı girin</string>
     <string name="option_not_allowed">%1$s seçeneklerinden birini seçin</string>
+    <string name="option_custom_value">Başka değer</string>
     <string name="option_outdated">Bu yama artık bu değeri kabul etmiyor</string>
     <string name="notify_patching_title">%1$s yamalanıyor</string>
     <string name="notify_updating_title">%1$s güncelleniyor</string>
@@ -250,6 +281,8 @@
         <item quantity="other">%1$d yamalanmış uygulama güncellenebilir</item>
     </plurals>
     <string name="notify_manager_update_body">Güncellemek için Reseam Manager'ı açın</string>
+    <string name="notify_crash_title">%1$s çöktü</string>
+    <string name="notify_crash_body">Çökme raporunu görmek için dokun</string>
     <plurals name="notify_updates_ready_title">
         <item quantity="one">%1$d yamalanmış uygulama güncellenmeye hazır</item>
         <item quantity="other">%1$d yamalanmış uygulama güncellenmeye hazır</item>
@@ -325,6 +358,8 @@
     <string name="play_protect_open">Play Protect'i aç</string>
     <string name="settings_other_versions">Test edilmemiş sürümlere izin ver</string>
     <string name="settings_other_versions_supporting">Yamalar bozulabilir</string>
+    <string name="settings_install_after_patching">Yamadan sonra otomatik yükle</string>
+    <string name="settings_install_after_patching_supporting">Bir yama başarısız olmadıkça, uygulamayı hazır olunca yükler veya bağlar</string>
     <string name="settings_signing">İmzalama anahtarı</string>
     <string name="settings_signing_none">İlk yamalamanızda oluşturulur</string>
     <string name="settings_signing_set">Yamaladığınız her uygulamayı imzalar</string>
@@ -344,6 +379,8 @@
     <string name="permission_notifications_supporting">Yamalama bittiğinde size haber verir</string>
     <string name="permission_background">Arka planda çalış</string>
     <string name="permission_background_supporting">Uygulamaları arka planda durduran telefonlar için</string>
+    <string name="permission_shizuku">Shizuku</string>
+    <string name="permission_shizuku_supporting">Uygulamaları sormadan yükler</string>
     <string name="permission_allowed">İzin verildi</string>
     <string name="permission_allow">İzin ver</string>
     <string name="settings_root">Root ile bağla</string>
@@ -352,6 +389,13 @@
     <string name="settings_server_body">Resmi yamaların ve uygulama güncellemelerinin geldiği yer. Yalnızca kendi sunucunuzu çalıştırıyorsanız değiştirin.</string>
     <string name="settings_server_label">Sunucu adresi</string>
     <string name="settings_server_default">Varsayılanı kullan</string>
+    <string name="settings_installer">Yükleyici</string>
+    <string name="settings_installer_android">Android</string>
+    <string name="settings_installer_android_supporting">Android'in yükleme istemi</string>
+    <string name="settings_installer_shizuku">Shizuku</string>
+    <string name="settings_installer_shizuku_supporting">Shizuku çalışırken sormadan yükler</string>
+    <string name="settings_installer_other">Başka uygulama</string>
+    <string name="settings_installer_other_supporting">Tek APK'leri yükleyici uygulamanızda açar</string>
     <string name="settings_updates">Güncellemeler</string>
     <string name="settings_requests">Yama iste</string>
     <string name="settings_manager_prereleases">Reseam Manager ön sürümleri</string>

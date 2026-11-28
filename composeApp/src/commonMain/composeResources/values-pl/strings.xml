@@ -39,6 +39,8 @@
     <string name="error_output_missing">Brakuje załatanego pliku APK. Załataj ponownie.</string>
     <string name="error_install_failed">Instalacja nie powiodła się.</string>
     <string name="error_install_failed_detail">Instalacja nie powiodła się: %1$s</string>
+    <string name="error_shizuku_not_running">Shizuku nie działa. Uruchom je i spróbuj ponownie.</string>
+    <string name="error_shizuku_not_allowed">Reseam Manager nie ma uprawnień do korzystania z Shizuku. Zezwól na to w Ustawieniach i spróbuj ponownie.</string>
     <string name="install_conflict">Zainstalowana jest aplikacja o tej samej nazwie, ale z innym podpisem. Odinstaluj ją i spróbuj ponownie.</string>
     <string name="install_incompatible">Ta aplikacja nie działa na twoim urządzeniu.</string>
     <string name="install_downgrade">Zainstalowana jest nowsza wersja tej aplikacji. Odinstaluj ją i spróbuj ponownie.</string>
@@ -198,6 +200,29 @@
     <string name="patched_remove">Usuń</string>
     <string name="patched_debug">Zapisz informacje debugowania</string>
     <string name="patched_debug_supporting">Wersje, źródła, łatki i urządzenie, do zgłoszeń błędów</string>
+    <string name="patched_crashes">Raporty awarii</string>
+    <plurals name="patched_crashes_supporting">
+        <item quantity="one">%1$d raport, najnowszy %2$s</item>
+        <item quantity="few">%1$d raporty, najnowszy %2$s</item>
+        <item quantity="many">%1$d raportów, najnowszy %2$s</item>
+        <item quantity="other">%1$d raportu, najnowszy %2$s</item>
+    </plurals>
+    <string name="crashes_empty_title">Brak raportów awarii</string>
+    <string name="crashes_empty_body">Gdy %1$s ulegnie awarii, jego raport pojawi się tutaj.</string>
+    <string name="crashes_delete">Usuń wszystkie raporty</string>
+    <string name="crash_kind_java">Awaria</string>
+    <string name="crash_kind_native">Awaria natywna</string>
+    <string name="crash_kind_anr">Nie odpowiada</string>
+    <string name="crash_meta">%1$s · %2$s</string>
+    <string name="crash_process">Proces %1$s, PID %2$d</string>
+    <string name="crash_trace">Ślad</string>
+    <string name="crash_log">Ostatni dziennik</string>
+    <string name="crash_share">Udostępnij raport</string>
+    <string name="crash_save">Zapisz raport</string>
+    <string name="crash_copy">Kopiuj raport</string>
+    <string name="crash_gone_title">Raport usunięty</string>
+    <string name="crash_failed_title">Nie można odczytać raportu</string>
+    <string name="crash_gone_body">Tego raportu awarii nie ma już na tym urządzeniu.</string>
     <string name="remove_title">Usunąć %1$s?</string>
     <string name="remove_body">Usuwa załatany plik APK. Aplikacja na telefonie pozostaje zainstalowana.</string>
     <string name="remove_body_mounted">Odmontowuje ją i usuwa załatany plik APK. Oryginalna aplikacja pozostaje zainstalowana.</string>
@@ -238,6 +263,13 @@
     <string name="patches_uncombinable">Tych łatek nie można łączyć</string>
     <string name="patches_uncombinable_note">Tych łatek nie można łączyć: %1$s</string>
     <string name="patches_use_recommended">Użyj zalecanych</string>
+    <string name="patches_sources_all">Wszystkie</string>
+    <string name="patches_source_off">%1$s · Wyłączone</string>
+    <string name="patches_source_key">%1$s · %2$s</string>
+    <string name="patches_source_use">Użyj do %1$s</string>
+    <string name="patches_source_use_body">Inne aplikacje nie są naruszone</string>
+    <string name="patches_sources_unused">Brak używanych źródeł łatek</string>
+    <string name="patches_sources_unused_body">Włącz źródło łatek, aby wybrać jego łatki.</string>
     <plurals name="patches_required_by_more">
         <item quantity="one">Wymagana przez: %2$s i %1$d inną</item>
         <item quantity="few">Wymagana przez: %2$s i %1$d inne</item>
@@ -254,6 +286,7 @@
     <string name="option_not_whole">Wpisz liczbę całkowitą</string>
     <string name="option_not_a_number">Wpisz liczbę</string>
     <string name="option_not_allowed">Wybierz jedną z wartości: %1$s</string>
+    <string name="option_custom_value">Inna wartość</string>
     <string name="option_outdated">Ta łatka nie przyjmuje już tej wartości</string>
     <string name="notify_patching_title">Łatanie: %1$s</string>
     <string name="notify_updating_title">Aktualizowanie: %1$s</string>
@@ -278,6 +311,8 @@
         <item quantity="other">%1$d załatanej aplikacji może zostać zaktualizowane</item>
     </plurals>
     <string name="notify_manager_update_body">Otwórz Reseam Manager, aby zaktualizować</string>
+    <string name="notify_crash_title">%1$s uległ awarii</string>
+    <string name="notify_crash_body">Dotknij, aby zobaczyć raport awarii</string>
     <plurals name="notify_updates_ready_title">
         <item quantity="one">%1$d załatana aplikacja jest gotowa do aktualizacji</item>
         <item quantity="few">%1$d załatane aplikacje są gotowe do aktualizacji</item>
@@ -363,6 +398,8 @@
     <string name="play_protect_open">Otwórz Play Protect</string>
     <string name="settings_other_versions">Zezwalaj na nieprzetestowane wersje</string>
     <string name="settings_other_versions_supporting">Łatki mogą nie działać</string>
+    <string name="settings_install_after_patching">Instaluj automatycznie po załataniu</string>
+    <string name="settings_install_after_patching_supporting">Instaluje lub montuje aplikację, gdy jest gotowa, chyba że łatka się nie powiedzie</string>
     <string name="settings_signing">Klucz podpisywania</string>
     <string name="settings_signing_none">Tworzony przy pierwszym łataniu</string>
     <string name="settings_signing_set">Podpisuje każdą łataną aplikację</string>
@@ -382,6 +419,8 @@
     <string name="permission_notifications_supporting">Informuje o zakończeniu łatania</string>
     <string name="permission_background">Działanie w tle</string>
     <string name="permission_background_supporting">Dla telefonów, które zatrzymują aplikacje w tle</string>
+    <string name="permission_shizuku">Shizuku</string>
+    <string name="permission_shizuku_supporting">Instaluje aplikacje bez pytania</string>
     <string name="permission_allowed">Dozwolone</string>
     <string name="permission_allow">Zezwól</string>
     <string name="settings_root">Montuj z rootem</string>
@@ -390,6 +429,13 @@
     <string name="settings_server_body">Skąd pochodzą oficjalne łatki i aktualizacje aplikacji. Zmień tylko, jeśli prowadzisz własny serwer.</string>
     <string name="settings_server_label">Adres serwera</string>
     <string name="settings_server_default">Użyj domyślnego</string>
+    <string name="settings_installer">Instalator</string>
+    <string name="settings_installer_android">Android</string>
+    <string name="settings_installer_android_supporting">Okno instalacji Androida</string>
+    <string name="settings_installer_shizuku">Shizuku</string>
+    <string name="settings_installer_shizuku_supporting">Instaluje bez pytania, gdy działa Shizuku</string>
+    <string name="settings_installer_other">Inna aplikacja</string>
+    <string name="settings_installer_other_supporting">Otwiera pojedyncze pliki APK w twojej aplikacji instalatora</string>
     <string name="settings_updates">Aktualizacje</string>
     <string name="settings_requests">Zaproponuj łatkę</string>
     <string name="settings_manager_prereleases">Wersje przedpremierowe Reseam Manager</string>

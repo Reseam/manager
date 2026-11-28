@@ -2,4 +2,5 @@
     <string name="notification_channel_progress">Wird gepatcht</string>
     <string name="notification_channel_runs">Patch-Ergebnisse</string>
     <string name="notification_channel_updates">Updates</string>
+    <string name="notification_channel_crashes">Absturzberichte</string>
 </resources>
