@@ -132,7 +132,9 @@ class BundleRepository(
     val active: Flow<Map<String, List<PatchMetadata>>?> get() = combine(patchesState, library) { patches, library ->
         patches?.filterKeys { id -> library.bundles.any { it.id == id && it.enabled } }
     }
-    val catalog: Flow<Catalog?> get() = active.map { it?.let(Catalog::of) }
+    val catalog: Flow<Catalog?> get() = active.map { it?.let { patches -> Catalog.of(patches, official?.id) } }
+
+    val official: Bundle? get() = installed().firstOrNull { it.official }
 
     val updating: StateFlow<BundleUpdate?> get() = updatingState
 
@@ -189,7 +191,6 @@ class BundleRepository(
                 null
             }
             fun wanted(bundle: Bundle?) = if (only == null) bundle?.enabled != false else bundle?.id == only
-            val official = installed().firstOrNull { it.official }
             if (wanted(official)) {
                 attempt(official?.name ?: OfficialBundleName, { checkOfficial(serverUrl, official) }, installNow = install || official?.id !in loaded)
                     ?.let { return@withLock BundleSync(it, failures, updated) }

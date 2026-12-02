@@ -115,7 +115,7 @@ class AppUpdatePlanner(
     }
 
     private suspend fun plan(apps: List<PatchedApp>, patches: Map<String, List<PatchMetadata>>, newest: Map<String, String>, known: AndroidRequirementLibrary): List<AppUpdate> {
-        val catalog = Catalog.of(patches)
+        val catalog = Catalog.of(patches, bundles.official?.id)
         val saved = savedApks.apks.first()
         val installed = installedApps?.query(apps.flatMap { listOfNotNull(it.packageName, it.installedAs) }.distinct())?.associateBy { it.packageName }
         return apps.filter { installed == null || it.installedAs in installed }

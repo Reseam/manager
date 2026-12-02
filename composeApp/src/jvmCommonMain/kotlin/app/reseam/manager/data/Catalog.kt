@@ -12,10 +12,11 @@ data class Catalog(val sources: Int, val apps: List<CatalogApp>, val universal: 
     fun versions(packageName: String): List<VersionOption> = find(packageName)?.versions ?: versionOptions(emptyList(), universal > 0)
 
     companion object {
-        fun of(patches: Map<String, List<PatchMetadata>>): Catalog {
+        /** [official] is the id of the official source. */
+        fun of(patches: Map<String, List<PatchMetadata>>, official: String?): Catalog {
             val visible = patches.values.flatten().filter { !it.spec.hidden }
             val universal = visible.count { it.universal }
-            val apps = patches.flatMap { (id, own) -> own.filter { !it.spec.hidden }.flatMap { patch -> patch.declared.map { VersionSource(id, patch.spec.bundle) to it } } }
+            val apps = patches.flatMap { (id, own) -> own.filter { !it.spec.hidden }.flatMap { patch -> patch.declared.map { VersionSource(id, patch.spec.bundle, id == official) to it } } }
                 .groupBy { (_, app) -> app.`package` }
                 .map { (packageName, entries) -> CatalogApp(packageName, entries.size, versionOptions(entries, universal > 0)) }
                 .sortedByDescending { it.patchCount }
