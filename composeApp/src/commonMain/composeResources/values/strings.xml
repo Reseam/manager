@@ -239,6 +239,7 @@
     <string name="patches_no_match">No patches match “%1$s”</string>
     <string name="patches_for_app">For %1$s</string>
     <string name="patches_for_any">Universal</string>
+    <string name="patches_other_version">Not made for %1$s. Pick another version to use it.</string>
     <string name="patches_untested">Untested on %1$s. Allow untested versions in Settings to use it.</string>
     <string name="patches_untested_newest">Untested on the latest version. Pick a supported version, or allow untested versions in Settings.</string>
     <string name="patches_untested_allowed">Untested on %1$s. It may break.</string>

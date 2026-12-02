@@ -44,15 +44,16 @@ private fun neededOptionsNote(row: PatchRow): RowNote =
 
 @Composable
 fun rowNotes(row: PatchRow, editor: PatchEditor, versionName: String?): List<RowNote> = listOfNotNull(
-    untestedNote(row, editor.allowIncompatible, versionName),
+    untestedNote(row, editor, versionName),
     requiredNote(editor.requiredBy(row)),
     if (row.enabled && row.neededOptions.isNotEmpty()) neededOptionsNote(row) else null,
 )
 
 @Composable
-private fun untestedNote(row: PatchRow, allowed: Boolean, versionName: String?): RowNote? = when {
+private fun untestedNote(row: PatchRow, editor: PatchEditor, versionName: String?): RowNote? = when {
     row.compatible -> null
-    allowed -> RowNote(versionName?.let { stringResource(Res.string.patches_untested_allowed, it) } ?: stringResource(Res.string.patches_untested_newest_allowed), NoteTone.Caution)
+    editor.versionTested && versionName != null -> RowNote(stringResource(Res.string.patches_other_version, versionName), NoteTone.Error)
+    editor.allowIncompatible -> RowNote(versionName?.let { stringResource(Res.string.patches_untested_allowed, it) } ?: stringResource(Res.string.patches_untested_newest_allowed), NoteTone.Caution)
     else -> RowNote(versionName?.let { stringResource(Res.string.patches_untested, it) } ?: stringResource(Res.string.patches_untested_newest), NoteTone.Error)
 }
 

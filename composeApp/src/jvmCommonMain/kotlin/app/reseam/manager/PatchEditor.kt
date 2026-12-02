@@ -65,6 +65,12 @@ class PatchEditor private constructor(
     /** The patches of the sources the app's builds use. */
     val patches: List<PatchMetadata> = bundles.filterKeys { it !in unused }.values.flatten()
 
+    /** A patch of the sources in use is made for the app's version. */
+    val versionTested: Boolean = patches.any { patch -> patch.declared.any { it.`package` == app.packageName && app.versionName in it.versions } }
+
+    /** Patches run on a version they aren't made for only when no other patch is made for it either. */
+    val allowIncompatible: Boolean = choice.ignoreVersions && !versionTested
+
     private val planned: SelectionPlan?
 
     /** Why the SDK cannot plan the choice, such as two sources declaring one patch. The editor then has no rows. */
@@ -72,7 +78,7 @@ class PatchEditor private constructor(
 
     init {
         // The SDK ignores the values of patches the choice leaves off, so they stay set while the user turns a patch off.
-        val request = PlanRequest(patches, app, choice.copy(options = values.mapKeys { it.key.text }), installMethod)
+        val request = PlanRequest(patches, app, choice.copy(options = values.mapKeys { it.key.text }, ignoreVersions = allowIncompatible), installMethod)
         val (planned, failure) = try {
             plan(request) to null
         } catch (error: SdkError) {
@@ -104,8 +110,6 @@ class PatchEditor private constructor(
 
     /** The choice without entries that name no patch here, such as those of sources the app leaves out, which a run fails on. */
     private val known: PatchSelection = planned?.unknown.orEmpty().toSet().let { unknown -> choice.copy(enable = choice.enable - unknown, disable = choice.disable - unknown) }
-
-    val allowIncompatible: Boolean get() = choice.ignoreVersions
 
     val enabled: List<PatchRow> get() = rows.filter { it.enabled }
 
@@ -177,7 +181,7 @@ class PatchEditor private constructor(
     /** What a run takes: the choice, with the options the user set on the patches it takes up. */
     fun selection(): PatchSelection {
         val taken = planned?.patches.orEmpty().filter { it.run != PlannedRun.Off }.map { it.patch }.toSet()
-        return known.copy(options = values.filterKeys { it in taken }.mapKeys { it.key.text })
+        return known.copy(ignoreVersions = allowIncompatible, options = values.filterKeys { it in taken }.mapKeys { it.key.text })
     }
 
     private fun choose(choice: PatchSelection) = PatchEditor(bundles, unused, app, installMethod, choice, values)
