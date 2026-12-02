@@ -6,7 +6,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import io.github.vinceglb.filekit.PlatformFile
 
-private val ApkTypes = arrayOf("application/vnd.android.package-archive", "application/octet-stream")
+/** Containers have no registered type, so each app that saves one picks its own; the engine checks what was picked. */
+private val AnyFile = arrayOf("*/*")
 
 @Composable
 actual fun rememberApkPicker(onResult: (Result<PlatformFile?>) -> Unit): () -> Unit {
@@ -15,7 +16,7 @@ actual fun rememberApkPicker(onResult: (Result<PlatformFile?>) -> Unit): () -> U
     }
     return remember(launcher) {
         {
-            launcher.launch(ApkTypes)
+            launcher.launch(AnyFile)
         }
     }
 }

@@ -15,7 +15,7 @@ actual fun rememberApkPicker(onResult: (Result<PlatformFile?>) -> Unit): () -> U
     return {
         scope.launch {
             val result = try {
-                Result.success(FileKit.openFilePicker(type = FileKitType.File(listOf("apk", "apkm", "xapk"))))
+                Result.success(FileKit.openFilePicker(type = FileKitType.File(listOf("apk", "apkm", "apks", "xapk"))))
             } catch (cancelled: CancellationException) {
                 onResult(Result.success(null))
                 throw cancelled
