@@ -15,7 +15,8 @@ data class Catalog(val sources: Int, val apps: List<CatalogApp>, val universal: 
         fun of(patches: Map<String, List<PatchMetadata>>): Catalog {
             val visible = patches.values.flatten().filter { !it.spec.hidden }
             val universal = visible.count { it.universal }
-            val apps = visible.flatMap { it.declared }.groupBy { it.`package` }
+            val apps = patches.flatMap { (id, own) -> own.filter { !it.spec.hidden }.flatMap { patch -> patch.declared.map { VersionSource(id, patch.spec.bundle) to it } } }
+                .groupBy { (_, app) -> app.`package` }
                 .map { (packageName, entries) -> CatalogApp(packageName, entries.size, versionOptions(entries, universal > 0)) }
                 .sortedByDescending { it.patchCount }
             return Catalog(patches.size, apps, universal)

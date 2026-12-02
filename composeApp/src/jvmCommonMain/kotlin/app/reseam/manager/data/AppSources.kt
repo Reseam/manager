@@ -51,17 +51,25 @@ sealed interface AndroidFit {
     data class Needs(val android: String) : AndroidFit
 }
 
-data class VersionOption(val versionName: String?, val patchCount: Int, val android: AndroidFit = AndroidFit.Unknown)
+data class VersionSource(val id: String, val name: String)
+
+/** A version the patches of [sources] take. */
+data class VersionOption(val versionName: String?, val patchCount: Int, val sources: List<VersionSource>, val android: AndroidFit = AndroidFit.Unknown)
+
+/** The versions to recommend: the first overall, and the first of each source. */
+fun List<VersionOption>.recommended(): Set<String?> =
+    (take(1) + flatMap { it.sources }.distinct().map { source -> first { source in it.sources } }).map { it.versionName }.toSet()
 
 private val NewestFirst = Comparator<String> { a, b -> if (isNewerVersion(a, b)) -1 else if (isNewerVersion(b, a)) 1 else 0 }
 
 /** Patches for any app take every version, so they decide whether the newest is offered but are not counted. */
-fun versionOptions(entries: List<CompatiblePackage>, universal: Boolean): List<VersionOption> {
-    val anyVersion = entries.count { it.versions.isEmpty() }
-    val pinned = entries.flatMap { it.versions }.groupingBy { it }.eachCount().entries
-        .sortedWith(compareByDescending<Map.Entry<String, Int>> { it.value }.thenBy(NewestFirst) { it.key })
-        .map { (version, count) -> VersionOption(version, count + anyVersion) }
-    return pinned + listOfNotNull(VersionOption(null, anyVersion).takeIf { anyVersion > 0 || universal || pinned.isEmpty() })
+fun versionOptions(entries: List<Pair<VersionSource, CompatiblePackage>>, universal: Boolean): List<VersionOption> {
+    fun option(version: String?, taking: List<Pair<VersionSource, CompatiblePackage>>) = VersionOption(version, taking.size, taking.map { it.first }.distinct())
+    val anyVersion = entries.filter { (_, app) -> app.versions.isEmpty() }
+    val pinned = entries.flatMap { entry -> entry.second.versions.map { it to entry } }.groupBy({ it.first }, { it.second }).entries
+        .map { (version, taking) -> option(version, taking + anyVersion) }
+        .sortedWith(compareByDescending<VersionOption> { it.patchCount }.thenBy(NewestFirst) { it.versionName.orEmpty() })
+    return pinned + listOfNotNull(option(null, anyVersion).takeIf { anyVersion.isNotEmpty() || universal || pinned.isEmpty() })
 }
 
 data class PickedApp(val packageName: String, val source: AppSource)

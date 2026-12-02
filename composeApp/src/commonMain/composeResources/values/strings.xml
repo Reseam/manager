@@ -222,6 +222,7 @@
         <item quantity="one">Supported by %1$d patch</item>
         <item quantity="other">Supported by %1$d patches</item>
     </plurals>
+    <string name="source_version_from">%1$s · %2$s</string>
     <string name="source_any_app_only">Only universal patches</string>
     <string name="source_installed">Installed version</string>
     <string name="source_installed_supporting">%1$s · on your phone</string>

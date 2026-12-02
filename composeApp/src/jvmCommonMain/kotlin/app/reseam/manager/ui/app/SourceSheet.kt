@@ -8,6 +8,7 @@ import app.reseam.manager.data.AppSource
 import app.reseam.manager.data.Fit
 import app.reseam.manager.data.SavedApk
 import app.reseam.manager.data.VersionOption
+import app.reseam.manager.data.recommended
 import app.reseam.manager.resources.*
 import app.reseam.manager.ui.byteSize
 import app.reseam.manager.ui.components.CheckboxItem
@@ -46,7 +47,7 @@ private fun AppSource.version(): String =
 fun AppSource.supporting(versions: List<VersionOption>): String = when (this) {
     is AppSource.Download -> when (val android = versions.firstOrNull { it.versionName == versionName }?.android) {
         is AndroidFit.Needs -> stringResource(Res.string.source_needs_android, android.android)
-        else -> if (versions.firstOrNull()?.versionName == versionName) stringResource(Res.string.source_recommended) else version()
+        else -> if (versionName in versions.recommended()) stringResource(Res.string.source_recommended) else version()
     }
     is AppSource.Installed -> stringResource(Res.string.source_installed_supporting, version())
     is AppSource.Saved, is AppSource.File -> version()
@@ -65,18 +66,21 @@ fun SourceSheet(
 ) {
     Sheet(stringResource(Res.string.app_file), onDismiss) {
         SectionLabel(stringResource(Res.string.source_section_download))
+        val recommended = versions.recommended()
+        val mixed = versions.flatMap { it.sources }.distinct().size > 1
         ItemGroup {
-            versions.forEachIndexed { index, option ->
+            versions.forEach { option ->
                 val source = AppSource.Download(option.versionName)
                 item { shape ->
                     val count = if (option.patchCount == 0) stringResource(Res.string.source_any_app_only) else pluralStringResource(Res.plurals.source_supported, option.patchCount, option.patchCount)
                     val android = option.android
+                    val version = option.versionName ?: stringResource(Res.string.source_newest)
                     SourceItem(
                         source = source,
-                        title = option.versionName ?: stringResource(Res.string.source_newest),
+                        title = if (mixed && option.sources.isNotEmpty()) stringResource(Res.string.source_version_from, version, option.sources.joinToString { it.name }) else version,
                         supporting = when {
                             android is AndroidFit.Needs -> stringResource(Res.string.source_needs_android_count, android.android, count)
-                            index == 0 -> stringResource(Res.string.source_recommended_count, count)
+                            option.versionName in recommended -> stringResource(Res.string.source_recommended_count, count)
                             else -> count
                         },
                         shape = shape,
