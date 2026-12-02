@@ -30,8 +30,8 @@ data class BundleOffer(
 
 fun PublishedRelease.note(): ReleaseNote = ReleaseNote(version, createdAt, description)
 
-fun List<PublishedRelease>.notesSince(installed: String?, prereleases: Boolean): List<ReleaseNote> =
-    if (installed == null) emptyList() else filter { (prereleases || !it.prerelease) && isNewerVersion(it.version, installed) }.map { it.note() }
+fun List<PublishedRelease>.notesSince(installed: String?): List<ReleaseNote> =
+    if (installed == null) emptyList() else filter { isNewerVersion(it.version, installed) }.map { it.note() }
 
 private val MediaLine = Regex("""^\s*!\[([^\]]*)]\((https://[^\s()]+)\)\s*$""")
 private val VideoExtensions = setOf("mp4", "webm")

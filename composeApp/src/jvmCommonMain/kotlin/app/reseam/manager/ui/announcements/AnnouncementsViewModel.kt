@@ -11,6 +11,7 @@ import app.reseam.manager.data.fetchBundleIndex
 import app.reseam.manager.data.fetchManagerReleases
 import app.reseam.manager.data.media
 import app.reseam.manager.data.note
+import app.reseam.manager.data.offered
 import app.reseam.manager.data.officialIndexUrl
 import app.reseam.manager.data.withoutMedia
 import app.reseam.manager.ui.settings.ReleaseEntry
@@ -97,7 +98,7 @@ class UpdatesViewModel(private val graph: AppGraph) : ViewModel() {
             val official = graph.bundles.installed().firstOrNull { it.official }
             releases.value = try {
                 val patches = official?.let { bundle ->
-                    fetchBundleIndex(officialIndexUrl(settings.serverUrl)).releases.filter { bundle.prereleases || !it.prerelease }.items(bundle)
+                    fetchBundleIndex(officialIndexUrl(settings.serverUrl)).offered(bundle.prereleases).items(bundle)
                 }.orEmpty()
                 val manager = fetchManagerReleases(settings.serverUrl).filter { settings.managerPrereleases || !it.prerelease }.items(null)
                 Result.success(patches + manager)

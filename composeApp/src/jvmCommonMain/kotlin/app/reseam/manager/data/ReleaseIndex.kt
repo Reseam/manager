@@ -2,11 +2,9 @@ package app.reseam.manager.data
 
 import app.reseam.manager.platform.httpGetText
 import app.reseam.sdk.PublishedRelease
-import app.reseam.sdk.ReleaseChannel
 import app.reseam.sdk.ReleaseIndex
 import app.reseam.sdk.SdkError
 import app.reseam.sdk.decodeReleaseIndex
-import app.reseam.sdk.latestRelease
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonNamingStrategy
@@ -23,9 +21,12 @@ internal val ApiJson = Json {
 /** The bundle signer a patches index names, which [parseBundleIndex] requires. */
 val ReleaseIndex.signer: String get() = checkNotNull(bundle.publicKey) { "parseBundleIndex accepts only indexes that name their signer" }
 
-/** The newest release on the chosen channel. */
+/** The releases on the chosen channel, newest first. A source with no stable release yet offers its prereleases. */
+fun ReleaseIndex.offered(prereleases: Boolean): List<PublishedRelease> =
+    if (prereleases) releases else releases.filterNot { it.prerelease }.ifEmpty { releases }
+
 fun ReleaseIndex.latest(prereleases: Boolean): PublishedRelease =
-    latestRelease(this, if (prereleases) ReleaseChannel.PRERELEASE else ReleaseChannel.STABLE) ?: throw Failure.NoStableRelease(bundle.name)
+    offered(prereleases).firstOrNull() ?: throw Failure.NoStableRelease(bundle.name)
 
 fun officialIndexUrl(serverUrl: String): String = "${serverUrl.trimEnd('/')}/$IndexFileName"
 
