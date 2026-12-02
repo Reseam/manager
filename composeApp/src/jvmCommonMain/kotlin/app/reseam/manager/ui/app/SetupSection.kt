@@ -27,7 +27,7 @@ internal fun ColumnScope.SetupSection(session: PatchSession, canMount: Boolean, 
     val mount by session.mount.collectAsStateWithLifecycle()
     SectionLabel(stringResource(Res.string.app_patches))
     editor?.let { editor ->
-        val enabled = editor.enabled
+        val enabled = editor.listed.filter { it.enabled }
         PatchesCard(
             title = patchCounts(editor),
             supporting = presetLabel(editor.preset),

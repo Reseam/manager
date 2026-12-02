@@ -19,6 +19,7 @@ import app.reseam.manager.AppGraph
 import app.reseam.manager.resources.*
 import app.reseam.manager.sdk.LocalizedPatch
 import app.reseam.manager.sdk.declared
+import app.reseam.manager.sdk.sortedByName
 import app.reseam.manager.sdk.text
 import app.reseam.manager.sdk.universal
 import app.reseam.manager.ui.components.AppIcon
@@ -42,9 +43,9 @@ import org.jetbrains.compose.resources.stringResource
 
 data class PatchGroup(val app: AppLook?, val patches: List<LocalizedPatch>)
 
-/** The shown patches by app, most patches first, then the ones for any app. */
+/** The shown patches by app, most patches first, then the ones for any app, each A to Z. */
 suspend fun AppGraph.patchGroups(patches: List<PatchMetadata>): List<PatchGroup> {
-    val shown = patches.filterNot { it.spec.hidden }.map { LocalizedPatch(it, it.text()) }
+    val shown = patches.filterNot { it.spec.hidden }.map { LocalizedPatch(it, it.text()) }.sortedByName { it.text }
     val byApp = shown.flatMap { patch -> patch.meta.declared.map { it.`package` to patch } }
         .groupBy({ it.first }, { it.second })
         .map { (packageName, list) -> PatchGroup(lookOf(packageName), list.distinct()) }

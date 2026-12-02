@@ -8,6 +8,7 @@ import app.reseam.sdk.PatchMetadata
 import app.reseam.sdk.PatchRef
 import app.reseam.sdk.PatchText
 import app.reseam.sdk.patchText
+import java.text.Collator
 
 val PatchMetadata.reference: PatchRef get() = PatchRef(spec.bundle, spec.id)
 
@@ -24,6 +25,9 @@ fun PatchMetadata.text(): PatchText = patchText(spec, LocaleList.current.localeL
 
 /** A patch with its text resolved once, for lists the user searches. */
 data class LocalizedPatch(val meta: PatchMetadata, val text: PatchText)
+
+/** A to Z in the user's language. */
+fun <T> List<T>.sortedByName(text: (T) -> PatchText): List<T> = sortedWith(compareBy(Collator.getInstance()) { text(it).name })
 
 fun PatchText.option(key: String): OptionText = options.first { it.key == key }
 

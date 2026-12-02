@@ -4,6 +4,7 @@ import app.reseam.manager.data.PatchedApp
 import app.reseam.manager.sdk.declared
 import app.reseam.manager.sdk.parse
 import app.reseam.manager.sdk.reference
+import app.reseam.manager.sdk.sortedByName
 import app.reseam.manager.sdk.text
 import app.reseam.manager.sdk.universal
 import app.reseam.sdk.AppIdentity
@@ -90,6 +91,9 @@ class PatchEditor private constructor(
             PatchRow(meta, patch, defaults + values[patch.patch].orEmpty())
         }.sortedBy { it.meta.universal }
     }
+
+    /** The rows in the order the user reads them. */
+    val listed: List<PatchRow> by lazy { rows.sortedByName { it.text }.sortedBy { it.meta.universal } }
 
     val sources: List<PatchSource> = bundles.mapNotNull { (id, patches) ->
         patches.firstOrNull { !it.spec.hidden && (it.universal || it.declared.any { declared -> declared.`package` == app.packageName }) }

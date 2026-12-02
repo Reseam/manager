@@ -148,7 +148,7 @@ private fun LazyListScope.patchList(
         }
         return
     }
-    val rows = editor.rows.filter { (shown == null || it.reference.bundle == shown.name) && it.text.matches(query) }
+    val rows = editor.listed.filter { (shown == null || it.reference.bundle == shown.name) && it.text.matches(query) }
     if (rows.isEmpty()) {
         item(key = "empty") {
             if (editor.allSourcesOff) {
