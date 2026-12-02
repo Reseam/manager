@@ -7,6 +7,7 @@ import app.reseam.manager.platform.AndroidApkPresentationReader
 import app.reseam.manager.platform.AndroidBackgroundRun
 import app.reseam.manager.platform.AndroidInstalledApps
 import app.reseam.manager.platform.AndroidInstaller
+import app.reseam.manager.platform.AndroidPatchDevice
 import app.reseam.manager.platform.AndroidReportShare
 import app.reseam.manager.platform.AndroidSourceSession
 import app.reseam.manager.platform.ApkManagerInstaller
@@ -36,6 +37,7 @@ class ReseamApplication : Application() {
         // The engine writes scratch files through the C temp dir, which Android leaves unset.
         Os.setenv("TMPDIR", cacheDir.absolutePath, true)
         ReseamAndroidHost.setClassLoader(classLoader)
+        ReseamAndroidHost.setDevice(AndroidPatchDevice(this))
         val installer = AndroidInstaller(this)
         graph = AppGraph(
             dataDirectory = PlatformFile(filesDir),
