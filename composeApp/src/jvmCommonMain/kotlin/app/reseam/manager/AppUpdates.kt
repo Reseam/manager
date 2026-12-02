@@ -145,7 +145,7 @@ class AppUpdatePlanner(
         return patchUpdate(app, versionName, patches, saved) ?: newer
     }
 
-    /** Patching the version the patches recommend, downloaded, when it is newer than [than] and runs on the device. */
+    /** Patching the version the sources of the app's patches recommend, downloaded, when it is newer than [than] and runs on the device. */
     private fun newer(
         app: PatchedApp,
         than: String,
@@ -154,7 +154,9 @@ class AppUpdatePlanner(
         newest: Map<String, String>,
         known: AndroidRequirementLibrary,
     ): AppUpdate? {
-        val option = requirements.fit(app.packageName, options, known).first()
+        val fitting = requirements.fit(app.packageName, options, known)
+        val bundles = app.patches.map { it.bundle }.toSet()
+        val option = fitting.firstOrNull { option -> option.sources.any { it.name in bundles } } ?: fitting.first()
         val target = (if (option.android is AndroidFit.Needs) null else option.versionName ?: newest[app.packageName])?.takeIf { isNewerVersion(it, than) } ?: return null
         return offer(AppUpdate(app, AppSource.Download(target), UpdateReason.Version(target)), editor(app, target, patches))
     }
