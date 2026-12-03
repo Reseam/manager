@@ -23,6 +23,7 @@
     <string name="error_wrong_download">Got a different app instead of %1$s. Pick another version.</string>
     <string name="error_no_package_name">This APK has no package name. Pick another file.</string>
     <string name="error_source_missing">The APK is gone. Pick another one.</string>
+    <string name="error_folder_too_big">This folder is too big. Pick one with only the files the patch needs.</string>
     <string name="error_keystore_locked">Couldn't open the keystore. Check the password.</string>
     <string name="error_keystore_empty">The keystore has no private key.</string>
     <string name="error_unsupported_key">Unsupported key type. Use an ECDSA P-256 key.</string>
@@ -270,6 +271,8 @@
     <string name="option_not_a_number">Enter a number</string>
     <string name="option_not_allowed">Choose one of %1$s</string>
     <string name="option_custom_value">Other value</string>
+    <string name="option_choose_folder">Choose folder</string>
+    <string name="option_clear_folder">Remove folder</string>
     <string name="option_outdated">This patch no longer takes this value</string>
     <string name="notify_patching_title">Patching %1$s</string>
     <string name="notify_updating_title">Updating %1$s</string>

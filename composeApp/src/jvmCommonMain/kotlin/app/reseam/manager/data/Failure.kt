@@ -31,6 +31,8 @@ sealed class Failure(val detail: String? = null) : Exception(detail) {
 
     class SourceMissing : Failure()
 
+    class FolderTooBig : Failure()
+
     class NotInstalled(val packageName: String) : Failure()
 
     class OriginalSignedDifferently : Failure()

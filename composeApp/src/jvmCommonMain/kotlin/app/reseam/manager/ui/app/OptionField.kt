@@ -6,7 +6,9 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -16,10 +18,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.KeyboardType
+import app.reseam.manager.platform.rememberFolderPicker
 import app.reseam.manager.resources.*
+import app.reseam.manager.ui.components.Button
+import app.reseam.manager.ui.components.ButtonSize
+import app.reseam.manager.ui.components.ButtonStyle
 import app.reseam.manager.ui.components.Chip
+import app.reseam.manager.ui.components.Icons
 import app.reseam.manager.ui.components.ItemText
 import app.reseam.manager.ui.components.TextField
+import app.reseam.manager.ui.describe
 import app.reseam.manager.ui.theme.Space
 import app.reseam.sdk.OptionDeclaration
 import app.reseam.sdk.OptionProblem
@@ -28,6 +36,7 @@ import app.reseam.sdk.OptionType
 import app.reseam.sdk.OptionValue
 import app.reseam.sdk.optionText
 import app.reseam.sdk.parseOption
+import java.io.File
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -42,6 +51,7 @@ fun OptionField(option: OptionDeclaration, text: OptionText, value: OptionValue?
             ItemText(text.title, text.description.ifEmpty { null }, Modifier.weight(1f))
             Switch(checked = (value as? OptionValue.Bool)?.field0 == true, onCheckedChange = null)
         }
+        option.optionType == OptionType.PATH -> FolderField(text, (value as? OptionValue.Path)?.field0, onChange)
         text.presets.isNotEmpty() -> Column(verticalArrangement = Arrangement.spacedBy(Space.sm)) {
             ItemText(text.title, text.description.ifEmpty { null })
             var entered by remember(option.key) { mutableStateOf(value?.let(::optionText).orEmpty()) }
@@ -69,6 +79,32 @@ fun OptionField(option: OptionDeclaration, text: OptionText, value: OptionValue?
             var entered by remember(option.key) { mutableStateOf(value?.let(::optionText).orEmpty()) }
             ValueField(option, entered, { entered = it }, text.title, text.description.ifEmpty { null }, onChange)
         }
+    }
+}
+
+@Composable
+private fun FolderField(text: OptionText, path: String?, onChange: (OptionValue?) -> Unit) {
+    var problem by remember { mutableStateOf<Throwable?>(null) }
+    val picker = rememberFolderPicker { picked ->
+        problem = picked.exceptionOrNull()
+        picked.onSuccess { onChange(OptionValue.Path(it)) }
+    }
+    Column(verticalArrangement = Arrangement.spacedBy(Space.sm)) {
+        ItemText(text.title, text.description.ifEmpty { null })
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(Space.sm), verticalArrangement = Arrangement.spacedBy(Space.sm)) {
+            Button(
+                label = path?.let { File(it).name } ?: stringResource(Res.string.option_choose_folder),
+                onClick = picker.pick,
+                style = ButtonStyle.Outlined,
+                size = ButtonSize.Medium,
+                icon = Icons.FolderOpen,
+                loading = picker.busy,
+            )
+            if (path != null && !picker.busy) {
+                Button(stringResource(Res.string.option_clear_folder), { onChange(null) }, style = ButtonStyle.Text)
+            }
+        }
+        problem?.let { Text(it.describe(), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
     }
 }
 

@@ -37,6 +37,7 @@ private fun Failure.describe(): String = when (this) {
     is Failure.WrongDownload -> stringResource(Res.string.error_wrong_download, expected)
     is Failure.NoPackageName -> stringResource(Res.string.error_no_package_name)
     is Failure.SourceMissing -> stringResource(Res.string.error_source_missing)
+    is Failure.FolderTooBig -> stringResource(Res.string.error_folder_too_big)
     is Failure.NotInstalled -> stringResource(Res.string.error_not_installed, packageName)
     is Failure.OriginalSignedDifferently -> stringResource(Res.string.error_original_signed_differently)
     is Failure.OriginalNotInstalled -> stringResource(Res.string.error_original_not_installed, detail.orEmpty())
