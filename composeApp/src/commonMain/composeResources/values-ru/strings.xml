@@ -22,6 +22,7 @@
     <string name="error_wrong_download">Вместо %1$s получено другое приложение. Выберите другую версию.</string>
     <string name="error_no_package_name">У этого APK нет имени пакета. Выберите другой файл.</string>
     <string name="error_source_missing">APK больше нет. Выберите другой.</string>
+    <string name="error_folder_too_big">Эта папка слишком большая. Выберите папку, где есть только файлы, нужные патчу.</string>
     <string name="error_keystore_locked">Не удалось открыть хранилище ключей. Проверьте пароль.</string>
     <string name="error_keystore_empty">В хранилище ключей нет закрытого ключа.</string>
     <string name="error_unsupported_key">Неподдерживаемый тип ключа. Используйте ключ ECDSA P-256.</string>
@@ -239,6 +240,7 @@
         <item quantity="many">Поддерживается %1$d патчами</item>
         <item quantity="other">Поддерживается %1$d патча</item>
     </plurals>
+    <string name="source_version_from">%1$s · %2$s</string>
     <string name="source_any_app_only">Только универсальные патчи</string>
     <string name="source_installed">Установленная версия</string>
     <string name="source_installed_supporting">%1$s · на вашем телефоне</string>
@@ -255,6 +257,7 @@
     <string name="patches_no_match">Нет патчей по запросу «%1$s»</string>
     <string name="patches_for_app">Для %1$s</string>
     <string name="patches_for_any">Универсальный</string>
+    <string name="patches_other_version">Не предназначен для %1$s. Чтобы использовать, выберите другую версию.</string>
     <string name="patches_untested">Не проверен на %1$s. Чтобы использовать, разрешите непроверенные версии в настройках.</string>
     <string name="patches_untested_newest">Не проверен на последней версии. Выберите поддерживаемую версию или разрешите непроверенные версии в настройках.</string>
     <string name="patches_untested_allowed">Не проверен на %1$s. Может не работать.</string>
@@ -287,6 +290,8 @@
     <string name="option_not_a_number">Введите число</string>
     <string name="option_not_allowed">Выберите одно из: %1$s</string>
     <string name="option_custom_value">Другое значение</string>
+    <string name="option_choose_folder">Выбрать папку</string>
+    <string name="option_clear_folder">Убрать папку</string>
     <string name="option_outdated">Этот патч больше не принимает это значение</string>
     <string name="notify_patching_title">Применение патчей: %1$s</string>
     <string name="notify_updating_title">Обновление %1$s</string>

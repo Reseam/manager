@@ -22,6 +22,7 @@
     <string name="error_wrong_download">Statt %1$s kam eine andere App. Wähle eine andere Version.</string>
     <string name="error_no_package_name">Diese APK hat keinen Paketnamen. Wähle eine andere Datei.</string>
     <string name="error_source_missing">Die APK ist nicht mehr da. Wähle eine andere.</string>
+    <string name="error_folder_too_big">Dieser Ordner ist zu groß. Wähle einen, der nur die Dateien enthält, die der Patch braucht.</string>
     <string name="error_keystore_locked">Der Keystore konnte nicht geöffnet werden. Prüfe das Passwort.</string>
     <string name="error_keystore_empty">Der Keystore enthält keinen privaten Schlüssel.</string>
     <string name="error_unsupported_key">Nicht unterstützter Schlüsseltyp. Verwende einen ECDSA-P-256-Schlüssel.</string>
@@ -217,6 +218,7 @@
         <item quantity="one">Von %1$d Patch unterstützt</item>
         <item quantity="other">Von %1$d Patches unterstützt</item>
     </plurals>
+    <string name="source_version_from">%1$s · %2$s</string>
     <string name="source_any_app_only">Nur universelle Patches</string>
     <string name="source_installed">Installierte Version</string>
     <string name="source_installed_supporting">%1$s · auf deinem Handy</string>
@@ -233,6 +235,7 @@
     <string name="patches_no_match">Kein Patch passt zu „%1$s“</string>
     <string name="patches_for_app">Für %1$s</string>
     <string name="patches_for_any">Universell</string>
+    <string name="patches_other_version">Nicht für %1$s gemacht. Wähle eine andere Version, um ihn zu nutzen.</string>
     <string name="patches_untested">Auf %1$s nicht getestet. Erlaube ungetestete Versionen in den Einstellungen, um ihn zu nutzen.</string>
     <string name="patches_untested_newest">Auf der neuesten Version nicht getestet. Wähle eine unterstützte Version oder erlaube ungetestete Versionen in den Einstellungen.</string>
     <string name="patches_untested_allowed">Auf %1$s nicht getestet. Er funktioniert vielleicht nicht.</string>
@@ -263,6 +266,8 @@
     <string name="option_not_a_number">Gib eine Zahl ein</string>
     <string name="option_not_allowed">Wähle einen Wert aus %1$s</string>
     <string name="option_custom_value">Anderer Wert</string>
+    <string name="option_choose_folder">Ordner auswählen</string>
+    <string name="option_clear_folder">Ordner entfernen</string>
     <string name="option_outdated">Dieser Patch nimmt diesen Wert nicht mehr an</string>
     <string name="notify_patching_title">%1$s wird gepatcht</string>
     <string name="notify_updating_title">%1$s wird aktualisiert</string>

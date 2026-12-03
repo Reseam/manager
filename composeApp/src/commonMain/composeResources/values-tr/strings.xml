@@ -22,6 +22,7 @@
     <string name="error_wrong_download">%1$s yerine başka bir uygulama geldi. Başka bir sürüm seçin.</string>
     <string name="error_no_package_name">Bu APK'nın paket adı yok. Başka bir dosya seçin.</string>
     <string name="error_source_missing">APK artık yok. Başka bir tane seçin.</string>
+    <string name="error_folder_too_big">Bu klasör çok büyük. Yalnızca yamanın ihtiyaç duyduğu dosyaları içeren bir klasör seçin.</string>
     <string name="error_keystore_locked">Anahtar deposu açılamadı. Şifreyi kontrol edin.</string>
     <string name="error_keystore_empty">Anahtar deposunda özel anahtar yok.</string>
     <string name="error_unsupported_key">Desteklenmeyen anahtar türü. ECDSA P-256 anahtarı kullanın.</string>
@@ -217,6 +218,7 @@
         <item quantity="one">%1$d yama tarafından destekleniyor</item>
         <item quantity="other">%1$d yama tarafından destekleniyor</item>
     </plurals>
+    <string name="source_version_from">%1$s · %2$s</string>
     <string name="source_any_app_only">Yalnızca evrensel yamalar</string>
     <string name="source_installed">Yüklü sürüm</string>
     <string name="source_installed_supporting">%1$s · telefonunuzda</string>
@@ -233,6 +235,7 @@
     <string name="patches_no_match">“%1$s” ile eşleşen yama yok</string>
     <string name="patches_for_app">%1$s için</string>
     <string name="patches_for_any">Evrensel</string>
+    <string name="patches_other_version">%1$s için yapılmadı. Kullanmak için başka bir sürüm seçin.</string>
     <string name="patches_untested">%1$s üzerinde test edilmedi. Kullanmak için Ayarlar'da test edilmemiş sürümlere izin verin.</string>
     <string name="patches_untested_newest">En son sürümde test edilmedi. Desteklenen bir sürüm seçin veya Ayarlar'da test edilmemiş sürümlere izin verin.</string>
     <string name="patches_untested_allowed">%1$s üzerinde test edilmedi. Bozulabilir.</string>
@@ -263,6 +266,8 @@
     <string name="option_not_a_number">Bir sayı girin</string>
     <string name="option_not_allowed">%1$s seçeneklerinden birini seçin</string>
     <string name="option_custom_value">Başka değer</string>
+    <string name="option_choose_folder">Klasör seç</string>
+    <string name="option_clear_folder">Klasörü kaldır</string>
     <string name="option_outdated">Bu yama artık bu değeri kabul etmiyor</string>
     <string name="notify_patching_title">%1$s yamalanıyor</string>
     <string name="notify_updating_title">%1$s güncelleniyor</string>

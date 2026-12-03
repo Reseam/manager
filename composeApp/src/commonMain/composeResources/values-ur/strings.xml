@@ -22,6 +22,7 @@
     <string name="error_wrong_download">%1$s کے بجائے کوئی دوسری ایپ ملی۔ کوئی دوسرا ورژن منتخب کریں۔</string>
     <string name="error_no_package_name">اس APK کا کوئی پیکیج نام نہیں ہے۔ کوئی دوسری فائل منتخب کریں۔</string>
     <string name="error_source_missing">APK اب موجود نہیں۔ کوئی دوسری منتخب کریں۔</string>
+    <string name="error_folder_too_big">یہ فولڈر بہت بڑا ہے۔ ایسا فولڈر منتخب کریں جس میں صرف وہ فائلیں ہوں جو پیچ کو چاہئیں۔</string>
     <string name="error_keystore_locked">کی اسٹور نہیں کھل سکا۔ پاس ورڈ چیک کریں۔</string>
     <string name="error_keystore_empty">کی اسٹور میں کوئی پرائیویٹ کلید نہیں ہے۔</string>
     <string name="error_unsupported_key">اس قسم کی کلید سپورٹ نہیں ہے۔ ECDSA P-256 کلید استعمال کریں۔</string>
@@ -217,6 +218,7 @@
         <item quantity="one">%1$d پیچ سے سپورٹ شدہ</item>
         <item quantity="other">%1$d پیچز سے سپورٹ شدہ</item>
     </plurals>
+    <string name="source_version_from">%1$s · %2$s</string>
     <string name="source_any_app_only">صرف یونیورسل پیچز</string>
     <string name="source_installed">انسٹال شدہ ورژن</string>
     <string name="source_installed_supporting">%1$s · آپ کے فون پر</string>
@@ -233,6 +235,7 @@
     <string name="patches_no_match">“%1$s” سے کوئی پیچ میل نہیں کھاتا</string>
     <string name="patches_for_app">%1$s کے لیے</string>
     <string name="patches_for_any">یونیورسل</string>
+    <string name="patches_other_version">%1$s کے لیے نہیں بنایا گیا۔ اسے استعمال کرنے کے لیے کوئی دوسرا ورژن منتخب کریں۔</string>
     <string name="patches_untested">%1$s پر ٹیسٹ نہیں کیا گیا۔ اسے استعمال کرنے کے لیے ترتیبات میں غیر ٹیسٹ شدہ ورژنز کی اجازت دیں۔</string>
     <string name="patches_untested_newest">تازہ ترین ورژن پر ٹیسٹ نہیں کیا گیا۔ کوئی معاون ورژن منتخب کریں، یا ترتیبات میں غیر ٹیسٹ شدہ ورژنز کی اجازت دیں۔</string>
     <string name="patches_untested_allowed">%1$s پر ٹیسٹ نہیں کیا گیا۔ ہو سکتا ہے یہ کام نہ کرے۔</string>
@@ -263,6 +266,8 @@
     <string name="option_not_a_number">کوئی عدد درج کریں</string>
     <string name="option_not_allowed">%1$s میں سے ایک منتخب کریں</string>
     <string name="option_custom_value">دوسری ویلیو</string>
+    <string name="option_choose_folder">فولڈر منتخب کریں</string>
+    <string name="option_clear_folder">فولڈر ہٹائیں</string>
     <string name="option_outdated">یہ پیچ اب یہ قدر قبول نہیں کرتا</string>
     <string name="notify_patching_title">%1$s پیچ ہو رہی ہے</string>
     <string name="notify_updating_title">%1$s اپ ڈیٹ ہو رہی ہے</string>

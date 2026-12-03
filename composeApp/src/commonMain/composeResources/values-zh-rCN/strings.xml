@@ -22,6 +22,7 @@
     <string name="error_wrong_download">得到的是另一个应用，而不是 %1$s。请选择其他版本。</string>
     <string name="error_no_package_name">此 APK 没有包名。请选择其他文件。</string>
     <string name="error_source_missing">此 APK 已不存在。请选择其他 APK。</string>
+    <string name="error_folder_too_big">此文件夹太大。请选择只包含补丁所需文件的文件夹。</string>
     <string name="error_keystore_locked">无法打开密钥库。请检查密码。</string>
     <string name="error_keystore_empty">密钥库中没有私钥。</string>
     <string name="error_unsupported_key">不支持的密钥类型。请使用 ECDSA P-256 密钥。</string>
@@ -206,6 +207,7 @@
     <plurals name="source_supported">
         <item quantity="other">有 %1$d 个补丁支持</item>
     </plurals>
+    <string name="source_version_from">%1$s · %2$s</string>
     <string name="source_any_app_only">仅限通用补丁</string>
     <string name="source_installed">已安装的版本</string>
     <string name="source_installed_supporting">%1$s · 在你的手机上</string>
@@ -222,6 +224,7 @@
     <string name="patches_no_match">没有与“%1$s”匹配的补丁</string>
     <string name="patches_for_app">适用于 %1$s</string>
     <string name="patches_for_any">通用</string>
+    <string name="patches_other_version">不适用于 %1$s。请选择其他版本后使用。</string>
     <string name="patches_untested">未在 %1$s 上测试。请在设置中允许未测试的版本后使用。</string>
     <string name="patches_untested_newest">未在最新版本上测试。请选择受支持的版本，或在设置中允许未测试的版本。</string>
     <string name="patches_untested_allowed">未在 %1$s 上测试。可能无法正常工作。</string>
@@ -251,6 +254,8 @@
     <string name="option_not_a_number">请输入数字</string>
     <string name="option_not_allowed">请从 %1$s 中选择一个</string>
     <string name="option_custom_value">其他值</string>
+    <string name="option_choose_folder">选择文件夹</string>
+    <string name="option_clear_folder">移除文件夹</string>
     <string name="option_outdated">此补丁已不再接受此值</string>
     <string name="notify_patching_title">正在为 %1$s 打补丁</string>
     <string name="notify_updating_title">正在更新 %1$s</string>

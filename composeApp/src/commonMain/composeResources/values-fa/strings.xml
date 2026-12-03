@@ -22,6 +22,7 @@
     <string name="error_wrong_download">به‌جای %1$s برنامهٔ دیگری دریافت شد. نسخهٔ دیگری انتخاب کنید.</string>
     <string name="error_no_package_name">این APK نام بسته ندارد. فایل دیگری انتخاب کنید.</string>
     <string name="error_source_missing">APK دیگر وجود ندارد. یکی دیگر انتخاب کنید.</string>
+    <string name="error_folder_too_big">این پوشه خیلی بزرگ است. پوشه‌ای انتخاب کنید که فقط فایل‌های مورد نیاز وصله را داشته باشد.</string>
     <string name="error_keystore_locked">مخزن کلید باز نشد. گذرواژه را بررسی کنید.</string>
     <string name="error_keystore_empty">مخزن کلید هیچ کلید خصوصی‌ای ندارد.</string>
     <string name="error_unsupported_key">نوع کلید پشتیبانی نمی‌شود. از کلید ECDSA P-256 استفاده کنید.</string>
@@ -217,6 +218,7 @@
         <item quantity="one">%1$d وصله از آن پشتیبانی می‌کند</item>
         <item quantity="other">%1$d وصله از آن پشتیبانی می‌کند</item>
     </plurals>
+    <string name="source_version_from">%1$s · %2$s</string>
     <string name="source_any_app_only">فقط وصله‌های عمومی</string>
     <string name="source_installed">نسخهٔ نصب‌شده</string>
     <string name="source_installed_supporting">%1$s · روی تلفن شما</string>
@@ -233,6 +235,7 @@
     <string name="patches_no_match">هیچ وصله‌ای با «%1$s» مطابقت ندارد</string>
     <string name="patches_for_app">برای %1$s</string>
     <string name="patches_for_any">عمومی</string>
+    <string name="patches_other_version">برای %1$s ساخته نشده است. برای استفاده از آن، نسخهٔ دیگری انتخاب کنید.</string>
     <string name="patches_untested">روی %1$s آزمایش نشده است. برای استفاده از آن، نسخه‌های آزمایش‌نشده را در تنظیمات مجاز کنید.</string>
     <string name="patches_untested_newest">روی جدیدترین نسخه آزمایش نشده است. یک نسخهٔ پشتیبانی‌شده انتخاب کنید یا نسخه‌های آزمایش‌نشده را در تنظیمات مجاز کنید.</string>
     <string name="patches_untested_allowed">روی %1$s آزمایش نشده است. ممکن است خراب شود.</string>
@@ -263,6 +266,8 @@
     <string name="option_not_a_number">یک عدد وارد کنید</string>
     <string name="option_not_allowed">یکی از %1$s را انتخاب کنید</string>
     <string name="option_custom_value">مقدار دیگر</string>
+    <string name="option_choose_folder">انتخاب پوشه</string>
+    <string name="option_clear_folder">حذف پوشه</string>
     <string name="option_outdated">این وصله دیگر این مقدار را نمی‌پذیرد</string>
     <string name="notify_patching_title">در حال وصله کردن %1$s</string>
     <string name="notify_updating_title">در حال به‌روزرسانی %1$s</string>

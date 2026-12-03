@@ -22,6 +22,7 @@
     <string name="error_wrong_download">ได้แอปอื่นแทน %1$s เลือกเวอร์ชันอื่น</string>
     <string name="error_no_package_name">APK นี้ไม่มีชื่อแพ็กเกจ เลือกไฟล์อื่น</string>
     <string name="error_source_missing">APK ไม่อยู่แล้ว เลือกไฟล์อื่น</string>
+    <string name="error_folder_too_big">โฟลเดอร์นี้ใหญ่เกินไป เลือกโฟลเดอร์ที่มีเฉพาะไฟล์ที่แพตช์ต้องใช้</string>
     <string name="error_keystore_locked">เปิดคีย์สโตร์ไม่ได้ ตรวจสอบรหัสผ่าน</string>
     <string name="error_keystore_empty">คีย์สโตร์ไม่มีคีย์ส่วนตัว</string>
     <string name="error_unsupported_key">ไม่รองรับประเภทคีย์นี้ ใช้คีย์ ECDSA P-256</string>
@@ -206,6 +207,7 @@
     <plurals name="source_supported">
         <item quantity="other">รองรับโดย %1$d แพตช์</item>
     </plurals>
+    <string name="source_version_from">%1$s · %2$s</string>
     <string name="source_any_app_only">เฉพาะแพตช์สากล</string>
     <string name="source_installed">เวอร์ชันที่ติดตั้ง</string>
     <string name="source_installed_supporting">%1$s · ในโทรศัพท์ของคุณ</string>
@@ -222,6 +224,7 @@
     <string name="patches_no_match">ไม่มีแพตช์ที่ตรงกับ “%1$s”</string>
     <string name="patches_for_app">สำหรับ %1$s</string>
     <string name="patches_for_any">สากล</string>
+    <string name="patches_other_version">ไม่ได้สร้างมาสำหรับ %1$s เลือกเวอร์ชันอื่นเพื่อใช้งาน</string>
     <string name="patches_untested">ยังไม่ได้ทดสอบบน %1$s อนุญาตเวอร์ชันที่ยังไม่ได้ทดสอบในการตั้งค่าเพื่อใช้งาน</string>
     <string name="patches_untested_newest">ยังไม่ได้ทดสอบบนเวอร์ชันล่าสุด เลือกเวอร์ชันที่รองรับ หรืออนุญาตเวอร์ชันที่ยังไม่ได้ทดสอบในการตั้งค่า</string>
     <string name="patches_untested_allowed">ยังไม่ได้ทดสอบบน %1$s อาจใช้งานไม่ได้</string>
@@ -251,6 +254,8 @@
     <string name="option_not_a_number">ป้อนตัวเลข</string>
     <string name="option_not_allowed">เลือกหนึ่งค่าจาก %1$s</string>
     <string name="option_custom_value">ค่าอื่น</string>
+    <string name="option_choose_folder">เลือกโฟลเดอร์</string>
+    <string name="option_clear_folder">นำโฟลเดอร์ออก</string>
     <string name="option_outdated">แพตช์นี้ไม่รับค่านี้แล้ว</string>
     <string name="notify_patching_title">กำลังแพตช์ %1$s</string>
     <string name="notify_updating_title">กำลังอัปเดต %1$s</string>

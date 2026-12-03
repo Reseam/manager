@@ -22,6 +22,7 @@
     <string name="error_wrong_download">Nhận được ứng dụng khác thay vì %1$s. Hãy chọn phiên bản khác.</string>
     <string name="error_no_package_name">APK này không có tên gói. Hãy chọn tệp khác.</string>
     <string name="error_source_missing">APK không còn nữa. Hãy chọn APK khác.</string>
+    <string name="error_folder_too_big">Thư mục này quá lớn. Hãy chọn thư mục chỉ chứa các tệp mà bản vá cần.</string>
     <string name="error_keystore_locked">Không mở được kho khóa. Hãy kiểm tra mật khẩu.</string>
     <string name="error_keystore_empty">Kho khóa không có khóa riêng tư.</string>
     <string name="error_unsupported_key">Loại khóa không được hỗ trợ. Hãy dùng khóa ECDSA P-256.</string>
@@ -206,6 +207,7 @@
     <plurals name="source_supported">
         <item quantity="other">Được %1$d bản vá hỗ trợ</item>
     </plurals>
+    <string name="source_version_from">%1$s · %2$s</string>
     <string name="source_any_app_only">Chỉ bản vá chung</string>
     <string name="source_installed">Phiên bản đã cài</string>
     <string name="source_installed_supporting">%1$s · trên điện thoại của bạn</string>
@@ -222,6 +224,7 @@
     <string name="patches_no_match">Không có bản vá nào khớp với “%1$s”</string>
     <string name="patches_for_app">Dành cho %1$s</string>
     <string name="patches_for_any">Chung</string>
+    <string name="patches_other_version">Không dành cho %1$s. Hãy chọn phiên bản khác để dùng.</string>
     <string name="patches_untested">Chưa thử nghiệm trên %1$s. Hãy cho phép phiên bản chưa thử nghiệm trong Cài đặt để dùng.</string>
     <string name="patches_untested_newest">Chưa thử nghiệm trên phiên bản mới nhất. Hãy chọn một phiên bản được hỗ trợ hoặc cho phép phiên bản chưa thử nghiệm trong Cài đặt.</string>
     <string name="patches_untested_allowed">Chưa thử nghiệm trên %1$s. Có thể không hoạt động.</string>
@@ -251,6 +254,8 @@
     <string name="option_not_a_number">Nhập một số</string>
     <string name="option_not_allowed">Chọn một trong %1$s</string>
     <string name="option_custom_value">Giá trị khác</string>
+    <string name="option_choose_folder">Chọn thư mục</string>
+    <string name="option_clear_folder">Xóa thư mục</string>
     <string name="option_outdated">Bản vá này không còn nhận giá trị này</string>
     <string name="notify_patching_title">Đang vá %1$s</string>
     <string name="notify_updating_title">Đang cập nhật %1$s</string>

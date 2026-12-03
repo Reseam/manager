@@ -22,6 +22,7 @@
     <string name="error_wrong_download">تم تنزيل تطبيق مختلف بدلًا من %1$s. اختر إصدارًا آخر.</string>
     <string name="error_no_package_name">ملف APK هذا ليس له اسم حزمة. اختر ملفًا آخر.</string>
     <string name="error_source_missing">لم يعد ملف APK موجودًا. اختر ملفًا آخر.</string>
+    <string name="error_folder_too_big">هذا المجلد كبير جدًا. اختر مجلدًا يحتوي فقط على الملفات التي يحتاجها التعديل.</string>
     <string name="error_keystore_locked">تعذّر فتح مخزن المفاتيح. تحقق من كلمة المرور.</string>
     <string name="error_keystore_empty">لا يحتوي مخزن المفاتيح على مفتاح خاص.</string>
     <string name="error_unsupported_key">نوع المفتاح غير متوافق. استخدم مفتاح ECDSA P-256.</string>
@@ -261,6 +262,7 @@
         <item quantity="many">يدعمه %1$d تعديلًا</item>
         <item quantity="other">يدعمه %1$d تعديل</item>
     </plurals>
+    <string name="source_version_from">%1$s · %2$s</string>
     <string name="source_any_app_only">التعديلات العامة فقط</string>
     <string name="source_installed">الإصدار المثبَّت</string>
     <string name="source_installed_supporting">%1$s · على هاتفك</string>
@@ -277,6 +279,7 @@
     <string name="patches_no_match">لا توجد تعديلات تطابق «%1$s»</string>
     <string name="patches_for_app">لـ %1$s</string>
     <string name="patches_for_any">عام</string>
+    <string name="patches_other_version">غير مخصص لـ %1$s. اختر إصدارًا آخر لاستخدامه.</string>
     <string name="patches_untested">لم يُختبر على %1$s. اسمح بالإصدارات غير المختبَرة في الإعدادات لاستخدامه.</string>
     <string name="patches_untested_newest">لم يُختبر على أحدث إصدار. اختر إصدارًا مدعومًا، أو اسمح بالإصدارات غير المختبَرة في الإعدادات.</string>
     <string name="patches_untested_allowed">لم يُختبر على %1$s. قد لا يعمل بشكل صحيح.</string>
@@ -311,6 +314,8 @@
     <string name="option_not_a_number">أدخل رقمًا</string>
     <string name="option_not_allowed">اختر واحدًا من %1$s</string>
     <string name="option_custom_value">قيمة أخرى</string>
+    <string name="option_choose_folder">اختيار مجلد</string>
+    <string name="option_clear_folder">إزالة المجلد</string>
     <string name="option_outdated">لم يعد هذا التعديل يقبل هذه القيمة</string>
     <string name="notify_patching_title">جارٍ تعديل %1$s</string>
     <string name="notify_updating_title">جارٍ تحديث %1$s</string>

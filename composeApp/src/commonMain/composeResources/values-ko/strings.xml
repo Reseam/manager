@@ -22,6 +22,7 @@
     <string name="error_wrong_download">%1$s 대신 다른 앱을 받았습니다. 다른 버전을 선택하세요.</string>
     <string name="error_no_package_name">이 APK에는 패키지 이름이 없습니다. 다른 파일을 선택하세요.</string>
     <string name="error_source_missing">APK가 없어졌습니다. 다른 APK를 선택하세요.</string>
+    <string name="error_folder_too_big">이 폴더는 너무 큽니다. 패치에 필요한 파일만 있는 폴더를 선택하세요.</string>
     <string name="error_keystore_locked">키 저장소를 열 수 없습니다. 비밀번호를 확인하세요.</string>
     <string name="error_keystore_empty">키 저장소에 비공개 키가 없습니다.</string>
     <string name="error_unsupported_key">지원하지 않는 키 유형입니다. ECDSA P-256 키를 사용하세요.</string>
@@ -206,6 +207,7 @@
     <plurals name="source_supported">
         <item quantity="other">패치 %1$d개 지원</item>
     </plurals>
+    <string name="source_version_from">%1$s · %2$s</string>
     <string name="source_any_app_only">범용 패치만</string>
     <string name="source_installed">설치된 버전</string>
     <string name="source_installed_supporting">%1$s · 내 휴대전화에 있음</string>
@@ -222,6 +224,7 @@
     <string name="patches_no_match">‘%1$s’와(과) 일치하는 패치가 없습니다</string>
     <string name="patches_for_app">%1$s용</string>
     <string name="patches_for_any">범용</string>
+    <string name="patches_other_version">%1$s용이 아닙니다. 사용하려면 다른 버전을 선택하세요.</string>
     <string name="patches_untested">%1$s에서 테스트되지 않았습니다. 사용하려면 설정에서 테스트되지 않은 버전을 허용하세요.</string>
     <string name="patches_untested_newest">최신 버전에서 테스트되지 않았습니다. 지원되는 버전을 선택하거나 설정에서 테스트되지 않은 버전을 허용하세요.</string>
     <string name="patches_untested_allowed">%1$s에서 테스트되지 않았습니다. 작동하지 않을 수 있습니다.</string>
@@ -251,6 +254,8 @@
     <string name="option_not_a_number">숫자를 입력하세요</string>
     <string name="option_not_allowed">%1$s 중 하나를 선택하세요</string>
     <string name="option_custom_value">다른 값</string>
+    <string name="option_choose_folder">폴더 선택</string>
+    <string name="option_clear_folder">폴더 제거</string>
     <string name="option_outdated">이 패치는 더 이상 이 값을 사용하지 않습니다</string>
     <string name="notify_patching_title">%1$s 패치 중</string>
     <string name="notify_updating_title">%1$s 업데이트 중</string>

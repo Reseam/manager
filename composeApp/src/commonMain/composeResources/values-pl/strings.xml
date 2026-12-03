@@ -22,6 +22,7 @@
     <string name="error_wrong_download">Zamiast %1$s pobrano inną aplikację. Wybierz inną wersję.</string>
     <string name="error_no_package_name">Ten plik APK nie ma nazwy pakietu. Wybierz inny plik.</string>
     <string name="error_source_missing">Plik APK zniknął. Wybierz inny.</string>
+    <string name="error_folder_too_big">Ten folder jest za duży. Wybierz taki, który zawiera tylko pliki potrzebne łatce.</string>
     <string name="error_keystore_locked">Nie udało się otworzyć magazynu kluczy. Sprawdź hasło.</string>
     <string name="error_keystore_empty">Magazyn kluczy nie zawiera klucza prywatnego.</string>
     <string name="error_unsupported_key">Nieobsługiwany typ klucza. Użyj klucza ECDSA P-256.</string>
@@ -239,6 +240,7 @@
         <item quantity="many">Obsługiwana przez %1$d łatek</item>
         <item quantity="other">Obsługiwana przez %1$d łatki</item>
     </plurals>
+    <string name="source_version_from">%1$s · %2$s</string>
     <string name="source_any_app_only">Tylko łatki uniwersalne</string>
     <string name="source_installed">Zainstalowana wersja</string>
     <string name="source_installed_supporting">%1$s · na twoim telefonie</string>
@@ -255,6 +257,7 @@
     <string name="patches_no_match">Brak łatek pasujących do „%1$s”</string>
     <string name="patches_for_app">Dla %1$s</string>
     <string name="patches_for_any">Uniwersalne</string>
+    <string name="patches_other_version">Nie jest przeznaczona dla %1$s. Wybierz inną wersję, aby jej użyć.</string>
     <string name="patches_untested">Nie testowano na %1$s. Zezwól na nieprzetestowane wersje w Ustawieniach, aby jej użyć.</string>
     <string name="patches_untested_newest">Nie testowano na najnowszej wersji. Wybierz obsługiwaną wersję lub zezwól na nieprzetestowane wersje w Ustawieniach.</string>
     <string name="patches_untested_allowed">Nie testowano na %1$s. Może nie działać.</string>
@@ -287,6 +290,8 @@
     <string name="option_not_a_number">Wpisz liczbę</string>
     <string name="option_not_allowed">Wybierz jedną z wartości: %1$s</string>
     <string name="option_custom_value">Inna wartość</string>
+    <string name="option_choose_folder">Wybierz folder</string>
+    <string name="option_clear_folder">Usuń folder</string>
     <string name="option_outdated">Ta łatka nie przyjmuje już tej wartości</string>
     <string name="notify_patching_title">Łatanie: %1$s</string>
     <string name="notify_updating_title">Aktualizowanie: %1$s</string>

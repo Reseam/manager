@@ -22,6 +22,7 @@
     <string name="error_wrong_download">Une autre application a été reçue à la place de %1$s. Choisissez une autre version.</string>
     <string name="error_no_package_name">Cet APK n’a pas de nom de paquet. Choisissez un autre fichier.</string>
     <string name="error_source_missing">L’APK n’existe plus. Choisissez-en un autre.</string>
+    <string name="error_folder_too_big">Ce dossier est trop volumineux. Choisissez-en un qui ne contient que les fichiers nécessaires au patch.</string>
     <string name="error_keystore_locked">Impossible d’ouvrir le keystore. Vérifiez le mot de passe.</string>
     <string name="error_keystore_empty">Le keystore ne contient pas de clé privée.</string>
     <string name="error_unsupported_key">Type de clé non pris en charge. Utilisez une clé ECDSA P-256.</string>
@@ -218,6 +219,7 @@
         <item quantity="one">Prise en charge par %1$d patch</item>
         <item quantity="other">Prise en charge par %1$d patchs</item>
     </plurals>
+    <string name="source_version_from">%1$s · %2$s</string>
     <string name="source_any_app_only">Patchs universels uniquement</string>
     <string name="source_installed">Version installée</string>
     <string name="source_installed_supporting">%1$s · sur votre téléphone</string>
@@ -234,6 +236,7 @@
     <string name="patches_no_match">Aucun patch ne correspond à « %1$s »</string>
     <string name="patches_for_app">Pour %1$s</string>
     <string name="patches_for_any">Universel</string>
+    <string name="patches_other_version">N’est pas conçu pour %1$s. Choisissez une autre version pour l’utiliser.</string>
     <string name="patches_untested">Non testé sur %1$s. Autorisez les versions non testées dans les Paramètres pour l’utiliser.</string>
     <string name="patches_untested_newest">Non testé sur la dernière version. Choisissez une version prise en charge, ou autorisez les versions non testées dans les Paramètres.</string>
     <string name="patches_untested_allowed">Non testé sur %1$s. Il peut ne pas fonctionner.</string>
@@ -264,6 +267,8 @@
     <string name="option_not_a_number">Saisissez un nombre</string>
     <string name="option_not_allowed">Choisissez une valeur parmi %1$s</string>
     <string name="option_custom_value">Autre valeur</string>
+    <string name="option_choose_folder">Choisir un dossier</string>
+    <string name="option_clear_folder">Retirer le dossier</string>
     <string name="option_outdated">Ce patch n’accepte plus cette valeur</string>
     <string name="notify_patching_title">Patchage de %1$s</string>
     <string name="notify_updating_title">Mise à jour de %1$s</string>

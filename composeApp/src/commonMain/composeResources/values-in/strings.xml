@@ -22,6 +22,7 @@
     <string name="error_wrong_download">Yang didapat adalah aplikasi lain, bukan %1$s. Pilih versi lain.</string>
     <string name="error_no_package_name">APK ini tidak memiliki nama paket. Pilih file lain.</string>
     <string name="error_source_missing">APK-nya sudah tidak ada. Pilih yang lain.</string>
+    <string name="error_folder_too_big">Folder ini terlalu besar. Pilih folder yang hanya berisi file yang dibutuhkan patch.</string>
     <string name="error_keystore_locked">Tidak dapat membuka keystore. Periksa sandinya.</string>
     <string name="error_keystore_empty">Keystore tidak memiliki kunci pribadi.</string>
     <string name="error_unsupported_key">Jenis kunci tidak didukung. Gunakan kunci ECDSA P-256.</string>
@@ -206,6 +207,7 @@
     <plurals name="source_supported">
         <item quantity="other">Didukung oleh %1$d patch</item>
     </plurals>
+    <string name="source_version_from">%1$s · %2$s</string>
     <string name="source_any_app_only">Hanya patch universal</string>
     <string name="source_installed">Versi terpasang</string>
     <string name="source_installed_supporting">%1$s · di ponsel Anda</string>
@@ -222,6 +224,7 @@
     <string name="patches_no_match">Tidak ada patch yang cocok dengan “%1$s”</string>
     <string name="patches_for_app">Untuk %1$s</string>
     <string name="patches_for_any">Universal</string>
+    <string name="patches_other_version">Tidak dibuat untuk %1$s. Pilih versi lain untuk menggunakannya.</string>
     <string name="patches_untested">Belum diuji di %1$s. Izinkan versi yang belum diuji di Setelan untuk menggunakannya.</string>
     <string name="patches_untested_newest">Belum diuji di versi terbaru. Pilih versi yang didukung, atau izinkan versi yang belum diuji di Setelan.</string>
     <string name="patches_untested_allowed">Belum diuji di %1$s. Mungkin tidak berfungsi.</string>
@@ -251,6 +254,8 @@
     <string name="option_not_a_number">Masukkan angka</string>
     <string name="option_not_allowed">Pilih salah satu dari %1$s</string>
     <string name="option_custom_value">Nilai lain</string>
+    <string name="option_choose_folder">Pilih folder</string>
+    <string name="option_clear_folder">Hapus folder</string>
     <string name="option_outdated">Patch ini tidak lagi menerima nilai ini</string>
     <string name="notify_patching_title">Mem-patch %1$s</string>
     <string name="notify_updating_title">Mengupdate %1$s</string>

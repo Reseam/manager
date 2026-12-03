@@ -22,6 +22,7 @@
     <string name="error_wrong_download">Se obtuvo otra app en lugar de %1$s. Elige otra versión.</string>
     <string name="error_no_package_name">Este APK no tiene nombre de paquete. Elige otro archivo.</string>
     <string name="error_source_missing">El APK ya no está. Elige otro.</string>
+    <string name="error_folder_too_big">Esta carpeta es demasiado grande. Elige una que solo tenga los archivos que necesita el parche.</string>
     <string name="error_keystore_locked">No se pudo abrir el almacén de claves. Revisa la contraseña.</string>
     <string name="error_keystore_empty">El almacén de claves no tiene clave privada.</string>
     <string name="error_unsupported_key">Tipo de clave no compatible. Usa una clave ECDSA P-256.</string>
@@ -217,6 +218,7 @@
         <item quantity="one">Compatible con %1$d parche</item>
         <item quantity="other">Compatible con %1$d parches</item>
     </plurals>
+    <string name="source_version_from">%1$s · %2$s</string>
     <string name="source_any_app_only">Solo parches universales</string>
     <string name="source_installed">Versión instalada</string>
     <string name="source_installed_supporting">%1$s · en tu teléfono</string>
@@ -233,6 +235,7 @@
     <string name="patches_no_match">Ningún parche coincide con “%1$s”</string>
     <string name="patches_for_app">Para %1$s</string>
     <string name="patches_for_any">Universal</string>
+    <string name="patches_other_version">No está hecho para %1$s. Elige otra versión para usarlo.</string>
     <string name="patches_untested">Sin probar en %1$s. Permite las versiones sin probar en Ajustes para usarlo.</string>
     <string name="patches_untested_newest">Sin probar en la última versión. Elige una versión compatible o permite las versiones sin probar en Ajustes.</string>
     <string name="patches_untested_allowed">Sin probar en %1$s. Puede fallar.</string>
@@ -263,6 +266,8 @@
     <string name="option_not_a_number">Escribe un número</string>
     <string name="option_not_allowed">Elige uno de %1$s</string>
     <string name="option_custom_value">Otro valor</string>
+    <string name="option_choose_folder">Elegir carpeta</string>
+    <string name="option_clear_folder">Quitar carpeta</string>
     <string name="option_outdated">Este parche ya no acepta este valor</string>
     <string name="notify_patching_title">Parcheando %1$s</string>
     <string name="notify_updating_title">Actualizando %1$s</string>

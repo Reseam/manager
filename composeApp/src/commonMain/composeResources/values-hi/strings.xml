@@ -22,6 +22,7 @@
     <string name="error_wrong_download">%1$s की जगह कोई दूसरा ऐप मिला। कोई दूसरा वर्शन चुनें।</string>
     <string name="error_no_package_name">इस APK में पैकेज नाम नहीं है। कोई दूसरी फ़ाइल चुनें।</string>
     <string name="error_source_missing">APK अब नहीं है। कोई दूसरा चुनें।</string>
+    <string name="error_folder_too_big">यह फ़ोल्डर बहुत बड़ा है। ऐसा फ़ोल्डर चुनें जिसमें सिर्फ़ पैच के लिए ज़रूरी फ़ाइलें हों।</string>
     <string name="error_keystore_locked">कीस्टोर नहीं खुल सका। पासवर्ड जाँचें।</string>
     <string name="error_keystore_empty">कीस्टोर में कोई प्राइवेट कुंजी नहीं है।</string>
     <string name="error_unsupported_key">इस तरह की कुंजी काम नहीं करती। ECDSA P-256 कुंजी इस्तेमाल करें।</string>
@@ -217,6 +218,7 @@
         <item quantity="one">%1$d पैच इसे सपोर्ट करता है</item>
         <item quantity="other">%1$d पैच इसे सपोर्ट करते हैं</item>
     </plurals>
+    <string name="source_version_from">%1$s · %2$s</string>
     <string name="source_any_app_only">सिर्फ़ यूनिवर्सल पैच</string>
     <string name="source_installed">इंस्टॉल किया गया वर्शन</string>
     <string name="source_installed_supporting">%1$s · आपके फ़ोन पर</string>
@@ -233,6 +235,7 @@
     <string name="patches_no_match">“%1$s” से कोई पैच मेल नहीं खाता</string>
     <string name="patches_for_app">%1$s के लिए</string>
     <string name="patches_for_any">यूनिवर्सल</string>
+    <string name="patches_other_version">%1$s के लिए नहीं बना है। इसे इस्तेमाल करने के लिए कोई दूसरा वर्शन चुनें।</string>
     <string name="patches_untested">%1$s पर टेस्ट नहीं किया गया। इसे इस्तेमाल करने के लिए सेटिंग में बिना टेस्ट वाले वर्शन की अनुमति दें।</string>
     <string name="patches_untested_newest">सबसे नए वर्शन पर टेस्ट नहीं किया गया। कोई सपोर्ट वाला वर्शन चुनें, या सेटिंग में बिना टेस्ट वाले वर्शन की अनुमति दें।</string>
     <string name="patches_untested_allowed">%1$s पर टेस्ट नहीं किया गया। यह टूट सकता है।</string>
@@ -263,6 +266,8 @@
     <string name="option_not_a_number">कोई संख्या डालें</string>
     <string name="option_not_allowed">%1$s में से कोई एक चुनें</string>
     <string name="option_custom_value">अन्य मान</string>
+    <string name="option_choose_folder">फ़ोल्डर चुनें</string>
+    <string name="option_clear_folder">फ़ोल्डर हटाएँ</string>
     <string name="option_outdated">यह पैच अब यह मान नहीं लेता</string>
     <string name="notify_patching_title">%1$s पैच हो रहा है</string>
     <string name="notify_updating_title">%1$s अपडेट हो रहा है</string>

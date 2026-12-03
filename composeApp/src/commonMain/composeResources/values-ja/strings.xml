@@ -22,6 +22,7 @@
     <string name="error_wrong_download">%1$s ではなく別のアプリが取得されました。別のバージョンを選んでください。</string>
     <string name="error_no_package_name">この APK にはパッケージ名がありません。別のファイルを選んでください。</string>
     <string name="error_source_missing">APK がなくなりました。別のものを選んでください。</string>
+    <string name="error_folder_too_big">このフォルダは大きすぎます。パッチに必要なファイルだけが入ったフォルダを選んでください。</string>
     <string name="error_keystore_locked">キーストアを開けませんでした。パスワードを確認してください。</string>
     <string name="error_keystore_empty">キーストアに秘密鍵がありません。</string>
     <string name="error_unsupported_key">対応していない鍵の種類です。ECDSA P-256 の鍵を使ってください。</string>
@@ -206,6 +207,7 @@
     <plurals name="source_supported">
         <item quantity="other">%1$d 件のパッチが対応</item>
     </plurals>
+    <string name="source_version_from">%1$s · %2$s</string>
     <string name="source_any_app_only">汎用パッチのみ</string>
     <string name="source_installed">インストール済みのバージョン</string>
     <string name="source_installed_supporting">%1$s · このスマートフォン上</string>
@@ -222,6 +224,7 @@
     <string name="patches_no_match">「%1$s」に一致するパッチはありません</string>
     <string name="patches_for_app">%1$s 用</string>
     <string name="patches_for_any">汎用</string>
+    <string name="patches_other_version">%1$s 用ではありません。使うには、別のバージョンを選んでください。</string>
     <string name="patches_untested">%1$s では未テストです。使うには、設定で未テストのバージョンを許可してください。</string>
     <string name="patches_untested_newest">最新バージョンでは未テストです。対応バージョンを選ぶか、設定で未テストのバージョンを許可してください。</string>
     <string name="patches_untested_allowed">%1$s では未テストです。動作しない可能性があります。</string>
@@ -251,6 +254,8 @@
     <string name="option_not_a_number">数値を入力してください</string>
     <string name="option_not_allowed">%1$s のいずれかを選んでください</string>
     <string name="option_custom_value">その他の値</string>
+    <string name="option_choose_folder">フォルダを選択</string>
+    <string name="option_clear_folder">フォルダを解除</string>
     <string name="option_outdated">このパッチはこの値に対応しなくなりました</string>
     <string name="notify_patching_title">%1$s にパッチを適用中</string>
     <string name="notify_updating_title">%1$s をアップデート中</string>

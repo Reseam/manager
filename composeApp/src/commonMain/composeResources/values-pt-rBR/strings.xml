@@ -22,6 +22,7 @@
     <string name="error_wrong_download">Veio um app diferente em vez de %1$s. Escolha outra versão.</string>
     <string name="error_no_package_name">Este APK não tem nome de pacote. Escolha outro arquivo.</string>
     <string name="error_source_missing">O APK não existe mais. Escolha outro.</string>
+    <string name="error_folder_too_big">Esta pasta é grande demais. Escolha uma que tenha só os arquivos de que o patch precisa.</string>
     <string name="error_keystore_locked">Não foi possível abrir o keystore. Confira a senha.</string>
     <string name="error_keystore_empty">O keystore não tem chave privada.</string>
     <string name="error_unsupported_key">Tipo de chave não compatível. Use uma chave ECDSA P-256.</string>
@@ -217,6 +218,7 @@
         <item quantity="one">Compatível com %1$d patch</item>
         <item quantity="other">Compatível com %1$d patches</item>
     </plurals>
+    <string name="source_version_from">%1$s · %2$s</string>
     <string name="source_any_app_only">Apenas patches universais</string>
     <string name="source_installed">Versão instalada</string>
     <string name="source_installed_supporting">%1$s · no seu celular</string>
@@ -233,6 +235,7 @@
     <string name="patches_no_match">Nenhum patch corresponde a “%1$s”</string>
     <string name="patches_for_app">Para %1$s</string>
     <string name="patches_for_any">Universais</string>
+    <string name="patches_other_version">Não foi feito para a versão %1$s. Escolha outra versão para usá-lo.</string>
     <string name="patches_untested">Não testado na versão %1$s. Para usá-lo, permita versões não testadas nas Configurações.</string>
     <string name="patches_untested_newest">Não testado na versão mais recente. Escolha uma versão compatível ou permita versões não testadas nas Configurações.</string>
     <string name="patches_untested_allowed">Não testado na versão %1$s. Pode não funcionar.</string>
@@ -263,6 +266,8 @@
     <string name="option_not_a_number">Digite um número</string>
     <string name="option_not_allowed">Escolha um destes: %1$s</string>
     <string name="option_custom_value">Outro valor</string>
+    <string name="option_choose_folder">Escolher pasta</string>
+    <string name="option_clear_folder">Remover pasta</string>
     <string name="option_outdated">Este patch não aceita mais este valor</string>
     <string name="notify_patching_title">Aplicando patches em %1$s</string>
     <string name="notify_updating_title">Atualizando %1$s</string>
