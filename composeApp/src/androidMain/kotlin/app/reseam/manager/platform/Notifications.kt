@@ -5,6 +5,7 @@ import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.res.Configuration
+import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.getSystemService
@@ -32,6 +33,7 @@ internal const val CrashNotificationId = 5
 
 /** Patching shows progress quietly; results of the user's own runs, updates found in the background and crashes of patched apps can each be muted. */
 fun createNotificationChannels(context: Context) {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
     // The app's language can differ from the device's, which is all the context's own resources know.
     val localized = context.createConfigurationContext(Configuration(context.resources.configuration).apply { setLocale(Locale.getDefault()) })
     checkNotNull(context.getSystemService<NotificationManager>()).createNotificationChannels(

@@ -5,7 +5,6 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentSender
 import android.content.pm.PackageInstaller
-import android.net.Uri
 import android.os.Build
 import android.provider.Settings
 import app.reseam.manager.data.Failure
@@ -45,12 +44,9 @@ class AndroidInstaller(private val context: Context) : ArtifactAction {
         if (apks.isEmpty()) throw Failure.OutputMissing()
         return when {
             installer == Installer.Shizuku -> installThroughShizuku(apks)
-            context.packageManager.canRequestPackageInstalls() -> install(apks)
+            context.canInstallApps() -> install(apks)
             else -> {
-                context.startActivity(
-                    Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.fromParts("package", context.packageName, null))
-                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
-                )
+                context.startActivity(context.installSettings().addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                 ArtifactOutcome.PermissionRequested
             }
         }

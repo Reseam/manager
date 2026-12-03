@@ -1,5 +1,6 @@
 package app.reseam.manager.data
 
+import app.reseam.manager.platform.atomicMove
 import app.reseam.sdk.SigningIdentity
 import app.reseam.sdk.SigningKeyMaterial
 import app.reseam.sdk.certificateFingerprint
@@ -7,7 +8,6 @@ import app.reseam.sdk.exportPkcs12
 import app.reseam.sdk.importPkcs12
 import io.github.vinceglb.filekit.PlatformFile
 import io.github.vinceglb.filekit.absolutePath
-import io.github.vinceglb.filekit.atomicMove
 import io.github.vinceglb.filekit.createDirectories
 import io.github.vinceglb.filekit.delete
 import io.github.vinceglb.filekit.div

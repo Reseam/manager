@@ -3,9 +3,9 @@ package app.reseam.manager.data
 import app.reseam.manager.ManagerVersion
 import app.reseam.manager.platform.ManagerInstaller
 import app.reseam.manager.platform.Transfer
+import app.reseam.manager.platform.atomicMove
 import app.reseam.manager.platform.httpDownload
 import io.github.vinceglb.filekit.PlatformFile
-import io.github.vinceglb.filekit.atomicMove
 import io.github.vinceglb.filekit.createDirectories
 import io.github.vinceglb.filekit.delete
 import io.github.vinceglb.filekit.div

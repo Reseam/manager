@@ -2,6 +2,7 @@ package app.reseam.manager.data
 
 import app.reseam.manager.platform.HttpStatusException
 import app.reseam.manager.platform.Transfer
+import app.reseam.manager.platform.atomicMove
 import app.reseam.manager.platform.httpDownload
 import app.reseam.manager.sdk.ReseamSdk
 import app.reseam.sdk.BundleMetadata
@@ -14,7 +15,6 @@ import app.reseam.sdk.SdkError
 import app.reseam.sdk.Trust
 import io.github.vinceglb.filekit.PlatformFile
 import io.github.vinceglb.filekit.absolutePath
-import io.github.vinceglb.filekit.atomicMove
 import io.github.vinceglb.filekit.copyTo
 import io.github.vinceglb.filekit.createDirectories
 import io.github.vinceglb.filekit.delete

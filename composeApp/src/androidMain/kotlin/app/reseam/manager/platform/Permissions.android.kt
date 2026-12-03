@@ -65,7 +65,7 @@ private class AndroidPermissions(
     override val granted: Set<Permission> get() = state.value
 
     override fun request(permission: Permission) = when (permission) {
-        Permission.InstallApps -> settings.launch(appSettings(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES))
+        Permission.InstallApps -> settings.launch(context.installSettings())
         Permission.BatteryOptimization -> settings.launch(appSettings(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS))
         Permission.Notifications -> requestNotifications()
         Permission.Shizuku -> requestShizuku()
@@ -95,10 +95,28 @@ private class AndroidPermissions(
     private fun appSettings(action: String) = Intent(action, Uri.fromParts("package", context.packageName, null))
 }
 
-private fun Context.notificationSettings() = Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
+private fun Context.notificationSettings() = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+    Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
+} else {
+    Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null))
+}
+
+/** Before Android 8 one setting covers every app. */
+internal fun Context.canInstallApps(): Boolean = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+    packageManager.canRequestPackageInstalls()
+} else {
+    @Suppress("DEPRECATION")
+    Settings.Secure.getInt(contentResolver, Settings.Secure.INSTALL_NON_MARKET_APPS, 0) == 1
+}
+
+internal fun Context.installSettings(): Intent = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+    Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.fromParts("package", packageName, null))
+} else {
+    Intent(Settings.ACTION_SECURITY_SETTINGS)
+}
 
 private fun Context.grantedPermissions(): Set<Permission> = buildSet {
-    if (packageManager.canRequestPackageInstalls()) add(Permission.InstallApps)
+    if (canInstallApps()) add(Permission.InstallApps)
     if (NotificationManagerCompat.from(this@grantedPermissions).areNotificationsEnabled()) add(Permission.Notifications)
     if (getSystemService<PowerManager>()?.isIgnoringBatteryOptimizations(packageName) == true) add(Permission.BatteryOptimization)
     if (ShizukuPackageInstaller.ready) add(Permission.Shizuku)

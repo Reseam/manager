@@ -1,5 +1,6 @@
 package app.reseam.manager.data
 
+import app.reseam.manager.platform.atomicMove
 import app.reseam.manager.sdk.BuildRecordSerializer
 import app.reseam.manager.sdk.SelectionSerializer
 import app.reseam.sdk.InstallMethod
@@ -8,7 +9,6 @@ import app.reseam.sdk.PatchPreset
 import app.reseam.sdk.PatchSelection
 import io.github.vinceglb.filekit.PlatformFile
 import io.github.vinceglb.filekit.absolutePath
-import io.github.vinceglb.filekit.atomicMove
 import io.github.vinceglb.filekit.copyTo
 import io.github.vinceglb.filekit.createDirectories
 import io.github.vinceglb.filekit.delete

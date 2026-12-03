@@ -56,7 +56,7 @@ internal class ShizukuPackageInstaller private constructor(private val service: 
         fun connect(): ShizukuPackageInstaller {
             if (!Shizuku.pingBinder()) throw Failure.ShizukuNotRunning()
             if (!ready) throw Failure.ShizukuNotAllowed()
-            HiddenApiBypass.addHiddenApiExemptions("Landroid/content/pm/")
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) HiddenApiBypass.addHiddenApiExemptions("Landroid/content/pm/")
             val packageManager = SystemServiceHelper.getSystemService("package").throughShizuku(Class.forName("android.content.pm.IPackageManager"))
             val installer = packageManager.javaClass.getMethod("getPackageInstaller").invoke(packageManager)!!
             return ShizukuPackageInstaller(installer.binder.throughShizuku(InstallerInterface))
