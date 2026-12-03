@@ -14,6 +14,7 @@ import app.reseam.manager.platform.ApkManagerInstaller
 import app.reseam.manager.platform.DeviceProfile
 import app.reseam.manager.platform.RootAppMounter
 import app.reseam.manager.platform.RootCrashLogs
+import app.reseam.manager.platform.RootMountedSettings
 import app.reseam.manager.platform.WorkBackgroundUpdates
 import app.reseam.manager.platform.applyLanguage
 import app.reseam.manager.platform.createNotificationChannels
@@ -53,6 +54,7 @@ class ReseamApplication : Application() {
             managerInstaller = ApkManagerInstaller.forDevice(installer),
             reportShare = AndroidReportShare(this),
             crashLogs = RootCrashLogs(),
+            mountedSettings = RootMountedSettings(),
         )
         // Background work has no screen to set the language, and its notifications use it.
         applyLanguage(graph.settings.settings.value.language, resources.configuration)

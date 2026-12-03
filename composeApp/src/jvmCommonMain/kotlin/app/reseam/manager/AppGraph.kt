@@ -7,6 +7,8 @@ import app.reseam.manager.data.ApkSources
 import app.reseam.manager.data.AppIdentityReader
 import app.reseam.manager.data.AppListingLibrary
 import app.reseam.manager.data.AppListings
+import app.reseam.manager.data.AppSettingsLibrary
+import app.reseam.manager.data.AppSettingsRepository
 import app.reseam.manager.data.BundleLibrary
 import app.reseam.manager.data.BundleRepository
 import app.reseam.manager.data.BundleSyncer
@@ -39,6 +41,7 @@ import app.reseam.manager.platform.InstalledApps
 import app.reseam.manager.platform.ManagerInstaller
 import app.reseam.manager.platform.ReportShare
 import app.reseam.manager.platform.SourceSession
+import app.reseam.manager.platform.MountedSettings
 import app.reseam.manager.platform.SystemCrashLogs
 import app.reseam.manager.resources.Res
 import app.reseam.manager.resources.notify_updating_title
@@ -73,6 +76,8 @@ class AppGraph(
     val reportShare: ReportShare?,
     /** Null where Manager can't mount, as on desktop. */
     crashLogs: SystemCrashLogs?,
+    /** Null where Manager can't mount, as on desktop. */
+    mountedSettings: MountedSettings?,
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val appIdentities = AppIdentityReader(cacheDirectory / "icons", presentation)
@@ -98,7 +103,8 @@ class AppGraph(
     val updateChecks = UpdateChecks(scope, announcements, managerUpdates, bundleSyncer, appUpdates)
     val crashReports = CrashReportRepository(JsonStore(dataDirectory, "crashes.json", CrashLibrary.serializer(), CrashLibrary()), dataDirectory / "crashes")
     val mountedCrashes = crashLogs?.let { MountedCrashCollector(it, patchedApps, crashReports) }
-    val debugReports = DebugReports(installedApps, actions, bundles, signingKeys, settings, crashReports, device)
+    val appSettings = AppSettingsRepository(JsonStore(dataDirectory, "app-settings.json", AppSettingsLibrary.serializer(), AppSettingsLibrary()), mountedSettings)
+    val debugReports = DebugReports(installedApps, actions, bundles, signingKeys, settings, crashReports, appSettings, device)
     private val crashesToShow = Channel<String>(Channel.CONFLATED)
 
     /** Crash reports to open, by id, as their notifications are tapped. */
@@ -133,7 +139,13 @@ class AppGraph(
         }
         backgroundUpdates?.schedule()
         scope.launch {
-            patchedApps.apps.collect { apps -> notices.attempt { crashReports.retain(apps.map { it.key }.toSet()) } }
+            patchedApps.apps.collect { apps ->
+                val builds = apps.map { it.key }.toSet()
+                notices.attempt {
+                    crashReports.retain(builds)
+                    appSettings.retain(builds)
+                }
+            }
         }
         scope.launch {
             bundles.catalog.filterNotNull().collectLatest { catalog ->

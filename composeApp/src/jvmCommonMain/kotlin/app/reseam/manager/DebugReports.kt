@@ -1,11 +1,13 @@
 package app.reseam.manager
 
+import app.reseam.manager.data.AppSettingsRepository
 import app.reseam.manager.data.AppSource
 import app.reseam.manager.data.AppliedPatch
 import app.reseam.manager.data.BundleRef
 import app.reseam.manager.data.BundleRepository
 import app.reseam.manager.data.CrashReport
 import app.reseam.manager.data.CrashReportRepository
+import app.reseam.manager.data.Failure
 import app.reseam.manager.data.PatchedApp
 import app.reseam.manager.data.SettingsRepository
 import app.reseam.manager.data.SigningKeyRepository
@@ -26,6 +28,7 @@ class DebugReports(
     private val signingKeys: SigningKeyRepository,
     private val settings: SettingsRepository,
     private val crashReports: CrashReportRepository,
+    private val appSettings: AppSettingsRepository,
     private val device: DeviceProfile?,
 ) {
     /** Ends with the build's latest crash, if it has one. */
@@ -62,6 +65,9 @@ class DebugReports(
 
             app.choice?.let { selection(it) }
 
+            section("Changed in the app's Reseam settings")
+            changedSettings(app).forEach { item(it) }
+
             section("Patch sources used")
             app.bundles.forEach { item(it.describe()) }
             if (app.unusedBundles.isNotEmpty()) {
@@ -95,6 +101,15 @@ class DebugReports(
                 }
             }
         }
+    }
+
+    private suspend fun changedSettings(app: PatchedApp): List<String> {
+        val changed = try {
+            appSettings.of(app.key) ?: return listOf("not reported")
+        } catch (refused: Failure.RootCommandFailed) {
+            return listOf("not readable without root")
+        }
+        return changed.flatMap { (bundle, settings) -> settings.map { (key, value) -> "$key = $value ($bundle)" } }.ifEmpty { listOf("none") }
     }
 }
 

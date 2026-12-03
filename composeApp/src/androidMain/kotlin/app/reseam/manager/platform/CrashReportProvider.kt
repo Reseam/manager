@@ -19,24 +19,30 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 
 private const val ReportMethod = "report"
+private const val SettingsMethod = "settings"
 private const val ContractVersion = 1
 
 /**
- * Takes crash reports from patched apps, whose Reseam runtime calls [ReportMethod] with the report's fields as extras.
- * Any app can call it, so only builds in the library are heard: see [reporting].
+ * Takes crash reports from patched apps, whose Reseam runtime calls [ReportMethod] with the report's fields as extras,
+ * and their changed settings, which it sends with [SettingsMethod]. Any app can call it, so only builds in the library are heard: see [reporting].
  */
 class CrashReportProvider : ContentProvider() {
     override fun onCreate(): Boolean = true
 
     override fun call(method: String, arg: String?, extras: Bundle?): Bundle? {
-        require(method == ReportMethod) { "Unknown method $method" }
+        require(method == ReportMethod || method == SettingsMethod) { "Unknown method $method" }
+        requireNotNull(extras) { "No report" }
+        require(extras.getInt("version") == ContractVersion) { "Unknown report version ${extras.getInt("version")}" }
         val context = checkNotNull(context)
         val graph = (context.applicationContext as ReseamApplication).awaitGraph()
         val callers = context.packageManager.getPackagesForUid(Binder.getCallingUid()).orEmpty().map { CallingPackage(it, context.signer(it)) }
         runBlocking {
             val app = graph.patchedApps.apps.first().reporting(callers, graph.signingKeys.info.value?.fingerprint)
                 ?: throw SecurityException("Not an app Reseam Manager patched")
-            context.notifyCrash(app, graph.crashReports.add(app.key, checkNotNull(extras) { "No report" }.delivery()))
+            when (method) {
+                ReportMethod -> context.notifyCrash(app, graph.crashReports.add(app.key, extras.delivery()))
+                SettingsMethod -> graph.appSettings.put(app.key, checkNotNull(extras.getString("settings")))
+            }
         }
         return null
     }
@@ -53,7 +59,6 @@ class CrashReportProvider : ContentProvider() {
 }
 
 private fun Bundle.delivery(): CrashDelivery {
-    require(getInt("version") == ContractVersion) { "Unknown report version ${getInt("version")}" }
     val kind = checkNotNull(getString("kind"))
     return CrashDelivery(
         kind = CrashKind.entries.single { it.name.lowercase() == kind },
