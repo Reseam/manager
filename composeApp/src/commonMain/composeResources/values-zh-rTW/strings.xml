@@ -242,6 +242,14 @@
     <string name="patches_needs_unused_source">需要 %1$s，但它已對這個應用程式關閉</string>
     <string name="patches_add_source">新增 %1$s</string>
     <string name="patches_use_source">使用 %1$s</string>
+    <string name="sources_needed_title">部分修補程式需要其他來源</string>
+    <string name="sources_needed_by">%1$s 需要</string>
+    <string name="sources_needed_off">已對這個應用程式關閉</string>
+    <string name="sources_needed_unlisted">不在社群清單中，因此會略過其修補程式</string>
+    <string name="sources_needed_add">新增並修補</string>
+    <string name="sources_needed_use">開啟並修補</string>
+    <string name="sources_needed_without">不使用它們修補</string>
+    <string name="sources_needed_adding">正在新增來源…</string>
     <string name="patches_sources_unused">沒有使用中的修補來源</string>
     <string name="patches_sources_unused_body">開啟一個修補來源即可選擇它的修補。</string>
     <plurals name="patches_required_by_more">

@@ -253,6 +253,14 @@
     <string name="patches_needs_unused_source">به %1$s نیاز دارد که برای این برنامه خاموش است</string>
     <string name="patches_add_source">افزودن %1$s</string>
     <string name="patches_use_source">استفاده از %1$s</string>
+    <string name="sources_needed_title">برخی وصله‌ها به منابع دیگری نیاز دارند</string>
+    <string name="sources_needed_by">موردنیاز %1$s</string>
+    <string name="sources_needed_off">برای این برنامه خاموش است</string>
+    <string name="sources_needed_unlisted">در فهرست جامعه نیست، پس وصله‌های آن کنار گذاشته می‌شوند</string>
+    <string name="sources_needed_add">افزودن و وصله کردن</string>
+    <string name="sources_needed_use">روشن کردن و وصله کردن</string>
+    <string name="sources_needed_without">وصله کردن بدون آن‌ها</string>
+    <string name="sources_needed_adding">در حال افزودن منابع…</string>
     <string name="patches_sources_unused">هیچ منبع وصله‌ای فعال نیست</string>
     <string name="patches_sources_unused_body">برای انتخاب وصله‌هایش یک منبع وصله را روشن کنید.</string>
     <plurals name="patches_required_by_more">

@@ -242,6 +242,14 @@
     <string name="patches_needs_unused_source">ต้องใช้ %1$s ซึ่งปิดอยู่สำหรับแอปนี้</string>
     <string name="patches_add_source">เพิ่ม %1$s</string>
     <string name="patches_use_source">ใช้ %1$s</string>
+    <string name="sources_needed_title">บางแพตช์ต้องใช้แหล่งอื่น</string>
+    <string name="sources_needed_by">%1$s ต้องใช้</string>
+    <string name="sources_needed_off">ปิดอยู่สำหรับแอปนี้</string>
+    <string name="sources_needed_unlisted">ไม่อยู่ในรายการของชุมชน จึงข้ามแพตช์ของแหล่งนี้</string>
+    <string name="sources_needed_add">เพิ่มแล้วแพตช์</string>
+    <string name="sources_needed_use">เปิดแล้วแพตช์</string>
+    <string name="sources_needed_without">แพตช์โดยไม่ใช้</string>
+    <string name="sources_needed_adding">กำลังเพิ่มแหล่ง…</string>
     <string name="patches_sources_unused">ไม่มีแหล่งแพตช์ที่ใช้งาน</string>
     <string name="patches_sources_unused_body">เปิดแหล่งแพตช์เพื่อเลือกแพตช์ของแหล่งนั้น</string>
     <plurals name="patches_required_by_more">

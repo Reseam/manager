@@ -22,6 +22,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.reseam.manager.PatchEditor
 import app.reseam.manager.data.PatchedAppKey
 import app.reseam.manager.resources.*
 import app.reseam.manager.ui.HumanCheckSheet
@@ -61,6 +62,10 @@ fun AppPageScreen(viewModel: AppPageViewModel, onBack: () -> Unit, onSelectPatch
     val presence by viewModel.presence.collectAsStateWithLifecycle()
     val update by viewModel.update.collectAsStateWithLifecycle()
     val crashes by viewModel.crashes.collectAsStateWithLifecycle()
+    val addable by session.addable.collectAsStateWithLifecycle()
+    val addingSources by viewModel.addingSources.collectAsStateWithLifecycle()
+    // The patch choice as it was when Patch was tapped, so the list stays put while its sources are added.
+    var neededSources by remember { mutableStateOf<PatchEditor?>(null) }
     var choosingSource by remember { mutableStateOf(false) }
     var removing by remember { mutableStateOf<PatchedAppKey?>(null) }
     var checking by remember { mutableStateOf<String?>(null) }
@@ -101,8 +106,12 @@ fun AppPageScreen(viewModel: AppPageViewModel, onBack: () -> Unit, onSelectPatch
                     Button(
                         label = stringResource(if (builds.isNotEmpty()) Res.string.app_patch_again else Res.string.app_patch),
                         onClick = {
-                            askRunPermissions()
-                            viewModel.run()?.let(onRun)
+                            if (editor?.waiting?.isNotEmpty() == true) {
+                                neededSources = editor
+                            } else {
+                                askRunPermissions()
+                                viewModel.run()?.let(onRun)
+                            }
                         },
                         modifier = Modifier.weight(1f),
                         icon = Icons.Hammer,
@@ -130,6 +139,32 @@ fun AppPageScreen(viewModel: AppPageViewModel, onBack: () -> Unit, onSelectPatch
     val shown = update
     val error = shown?.error
     if (stopped && error != null) UpdateStoppedDialog(shown, error, onRetry = viewModel::startUpdate, onDismiss = { stopped = false })
+    neededSources?.let { asked ->
+        NeededSourcesDialog(
+            editor = asked,
+            addable = addable,
+            adding = addingSources,
+            onAdd = {
+                askRunPermissions()
+                viewModel.addSourcesAndRun(
+                    onRun = {
+                        neededSources = null
+                        onRun(it)
+                    },
+                    onOptionsNeeded = {
+                        neededSources = null
+                        onSelectPatches()
+                    },
+                )
+            },
+            onWithout = {
+                neededSources = null
+                askRunPermissions()
+                viewModel.run()?.let(onRun)
+            },
+            onDismiss = { neededSources = null },
+        )
+    }
     checking?.let { url ->
         HumanCheckSheet(
             url,

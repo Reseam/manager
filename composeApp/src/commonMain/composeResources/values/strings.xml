@@ -258,6 +258,14 @@
     <string name="patches_needs_unused_source">Needs %1$s, which is off for this app</string>
     <string name="patches_add_source">Add %1$s</string>
     <string name="patches_use_source">Use %1$s</string>
+    <string name="sources_needed_title">Some patches need other sources</string>
+    <string name="sources_needed_by">Needed by %1$s</string>
+    <string name="sources_needed_off">Off for this app</string>
+    <string name="sources_needed_unlisted">Not in the community list, so its patches are left out</string>
+    <string name="sources_needed_add">Add and patch</string>
+    <string name="sources_needed_use">Turn on and patch</string>
+    <string name="sources_needed_without">Patch without</string>
+    <string name="sources_needed_adding">Adding sources…</string>
     <string name="patches_sources_unused">No patch sources in use</string>
     <string name="patches_sources_unused_body">Turn on a patch source to choose its patches.</string>
     <plurals name="patches_required_by_more">

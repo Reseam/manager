@@ -253,6 +253,14 @@
     <string name="patches_needs_unused_source">%1$s की ज़रूरत है, जो इस ऐप के लिए बंद है</string>
     <string name="patches_add_source">%1$s जोड़ें</string>
     <string name="patches_use_source">%1$s का उपयोग करें</string>
+    <string name="sources_needed_title">कुछ पैच को दूसरे सोर्स चाहिए</string>
+    <string name="sources_needed_by">%1$s के लिए ज़रूरी</string>
+    <string name="sources_needed_off">इस ऐप के लिए बंद</string>
+    <string name="sources_needed_unlisted">कम्युनिटी सूची में नहीं है, इसलिए इसके पैच छोड़ दिए जाएंगे</string>
+    <string name="sources_needed_add">जोड़ें और पैच करें</string>
+    <string name="sources_needed_use">चालू करें और पैच करें</string>
+    <string name="sources_needed_without">इनके बिना पैच करें</string>
+    <string name="sources_needed_adding">सोर्स जोड़े जा रहे हैं…</string>
     <string name="patches_sources_unused">कोई पैच सोर्स उपयोग में नहीं</string>
     <string name="patches_sources_unused_body">इसके पैच चुनने के लिए कोई पैच सोर्स चालू करें।</string>
     <plurals name="patches_required_by_more">

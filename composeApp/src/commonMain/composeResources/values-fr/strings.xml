@@ -254,6 +254,14 @@
     <string name="patches_needs_unused_source">Nécessite %1$s, désactivée pour cette app</string>
     <string name="patches_add_source">Ajouter %1$s</string>
     <string name="patches_use_source">Utiliser %1$s</string>
+    <string name="sources_needed_title">Certains patchs nécessitent d’autres sources</string>
+    <string name="sources_needed_by">Requis par %1$s</string>
+    <string name="sources_needed_off">Désactivée pour cette app</string>
+    <string name="sources_needed_unlisted">Absente de la liste de la communauté, ses patchs sont donc ignorés</string>
+    <string name="sources_needed_add">Ajouter et patcher</string>
+    <string name="sources_needed_use">Activer et patcher</string>
+    <string name="sources_needed_without">Patcher sans</string>
+    <string name="sources_needed_adding">Ajout des sources…</string>
     <string name="patches_sources_unused">Aucune source de patchs active</string>
     <string name="patches_sources_unused_body">Activez une source de patchs pour choisir ses patchs.</string>
     <plurals name="patches_required_by_more">

@@ -355,6 +355,19 @@ class BundleRepository(
         if (trust) install(staged) else discard(staged)
     }
 
+    /** Adds the source at [link] when it is signed by [key], the key the user saw before choosing to add it. */
+    suspend fun add(link: String, key: String) {
+        val staged = when (val target = resolveLink(link)) {
+            is LinkTarget.Bundle -> target.staged
+            is LinkTarget.Index -> stageIndex(target.link)
+        }
+        if (staged.metadata.publicKey != key) {
+            discard(staged)
+            throw Failure.NotSignedByPublisher(staged.metadata.name)
+        }
+        install(staged)
+    }
+
     suspend fun install(staged: StagedBundle) {
         loaded()
         val metadata = staged.metadata

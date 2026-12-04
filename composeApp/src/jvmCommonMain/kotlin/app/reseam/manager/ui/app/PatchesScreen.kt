@@ -210,7 +210,7 @@ private fun PatchItem(
     PatchRow(
         title = row.text.name,
         description = row.text.description,
-        checked = row.enabled,
+        checked = editor.on(row),
         onCheckedChange = { checked -> session.toggle(row.reference, checked) },
         enabled = editor.selectable(row),
         notes = rowNotes(row, editor, versionName),
@@ -226,7 +226,7 @@ private fun PatchItem(
 /** For each source [row] needs that the app's builds don't load: use it when the app leaves it out, or add it from the community. */
 @Composable
 private fun missingSourceActions(row: PatchRow, editor: PatchEditor, addable: Map<String, CommunityBundle>, session: PatchSession, onReview: () -> Unit): List<DialogAction> =
-    editor.missingSources(row).mapNotNull { name ->
+    row.missingSources.mapNotNull { name ->
         editor.unusedSource(name)?.let { source -> DialogAction(stringResource(Res.string.patches_use_source, name), { session.use(source.id, true) }) }
             ?: addable[name]?.let { listing ->
                 DialogAction(stringResource(Res.string.patches_add_source, name), {

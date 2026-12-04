@@ -297,6 +297,14 @@
     <string name="patches_needs_unused_source">يحتاج إلى %1$s، وهو متوقف لهذا التطبيق</string>
     <string name="patches_add_source">إضافة %1$s</string>
     <string name="patches_use_source">استخدام %1$s</string>
+    <string name="sources_needed_title">تحتاج بعض التعديلات إلى مصادر أخرى</string>
+    <string name="sources_needed_by">يحتاجه %1$s</string>
+    <string name="sources_needed_off">متوقف لهذا التطبيق</string>
+    <string name="sources_needed_unlisted">ليس في قائمة المجتمع، لذا تُستبعد تعديلاته</string>
+    <string name="sources_needed_add">إضافة ثم تعديل</string>
+    <string name="sources_needed_use">تشغيل ثم تعديل</string>
+    <string name="sources_needed_without">تعديل بدونها</string>
+    <string name="sources_needed_adding">جارٍ إضافة المصادر…</string>
     <string name="patches_sources_unused">لا توجد مصادر تعديلات قيد الاستخدام</string>
     <string name="patches_sources_unused_body">فعّل مصدر تعديلات لاختيار تعديلاته.</string>
     <plurals name="patches_required_by_more">

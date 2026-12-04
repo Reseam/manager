@@ -253,6 +253,14 @@
     <string name="patches_needs_unused_source">%1$s کی ضرورت ہے، جو اس ایپ کے لیے آف ہے</string>
     <string name="patches_add_source">%1$s شامل کریں</string>
     <string name="patches_use_source">%1$s استعمال کریں</string>
+    <string name="sources_needed_title">کچھ پیچز کو دوسرے سورسز چاہییں</string>
+    <string name="sources_needed_by">%1$s کے لیے ضروری</string>
+    <string name="sources_needed_off">اس ایپ کے لیے آف</string>
+    <string name="sources_needed_unlisted">کمیونٹی فہرست میں نہیں، اس لیے اس کے پیچز چھوڑ دیے جائیں گے</string>
+    <string name="sources_needed_add">شامل کریں اور پیچ کریں</string>
+    <string name="sources_needed_use">آن کریں اور پیچ کریں</string>
+    <string name="sources_needed_without">ان کے بغیر پیچ کریں</string>
+    <string name="sources_needed_adding">سورسز شامل ہو رہے ہیں…</string>
     <string name="patches_sources_unused">کوئی پیچ سورس زیر استعمال نہیں</string>
     <string name="patches_sources_unused_body">اس کے پیچز منتخب کرنے کے لیے کوئی پیچ سورس آن کریں۔</string>
     <plurals name="patches_required_by_more">

@@ -242,6 +242,14 @@
     <string name="patches_needs_unused_source">%1$s が必要ですが、このアプリではオフです</string>
     <string name="patches_add_source">%1$s を追加</string>
     <string name="patches_use_source">%1$s を使用</string>
+    <string name="sources_needed_title">一部のパッチには別のソースが必要です</string>
+    <string name="sources_needed_by">%1$s に必要</string>
+    <string name="sources_needed_off">このアプリではオフ</string>
+    <string name="sources_needed_unlisted">コミュニティリストにないため、そのパッチは除外されます</string>
+    <string name="sources_needed_add">追加して適用</string>
+    <string name="sources_needed_use">オンにして適用</string>
+    <string name="sources_needed_without">なしで適用</string>
+    <string name="sources_needed_adding">ソースを追加しています…</string>
     <string name="patches_sources_unused">使用中のパッチソースはありません</string>
     <string name="patches_sources_unused_body">パッチソースを有効にすると、そのパッチを選べます。</string>
     <plurals name="patches_required_by_more">

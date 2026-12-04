@@ -27,6 +27,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
@@ -97,6 +98,36 @@ class AppPageViewModel(private val graph: AppGraph, val session: PatchSession) :
 
     init {
         viewModelScope.launch { refresh() }
+    }
+
+    private val addingState = MutableStateFlow(false)
+
+    /** The sources the waiting patches need are being added or turned on, before the run starts. */
+    val addingSources: StateFlow<Boolean> = addingState.asStateFlow()
+
+    /**
+     * Adds the community sources and turns on the left-out ones that the waiting patches need, then starts the run once
+     * the patches plan to run. A patch that then needs options opens the patch list instead.
+     */
+    fun addSourcesAndRun(onRun: (Route.Run) -> Unit, onOptionsNeeded: () -> Unit) {
+        val editor = session.editor.value ?: return
+        val addable = session.addable.value
+        val sources = editor.neededSources.keys.filter { editor.unusedSource(it) != null || it in addable }.toSet()
+        viewModelScope.launch {
+            addingState.value = true
+            try {
+                graph.notices.attempt {
+                    for (name in sources) {
+                        val unused = editor.unusedSource(name)
+                        if (unused != null) session.use(unused.id, true) else addable.getValue(name).let { graph.bundles.add(it.indexUrl, it.publicKey) }
+                    }
+                } ?: return@launch
+                session.editor.filterNotNull().first { current -> current.waiting.none { row -> row.missingSources.any(sources::contains) } }
+                run()?.let(onRun) ?: onOptionsNeeded()
+            } finally {
+                addingState.value = false
+            }
+        }
     }
 
     fun run(): Route.Run? {

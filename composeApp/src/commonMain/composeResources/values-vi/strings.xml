@@ -242,6 +242,14 @@
     <string name="patches_needs_unused_source">Cần %1$s, nguồn này đang tắt cho ứng dụng này</string>
     <string name="patches_add_source">Thêm %1$s</string>
     <string name="patches_use_source">Dùng %1$s</string>
+    <string name="sources_needed_title">Một số bản vá cần nguồn khác</string>
+    <string name="sources_needed_by">Cần cho %1$s</string>
+    <string name="sources_needed_off">Đã tắt cho ứng dụng này</string>
+    <string name="sources_needed_unlisted">Không có trong danh sách cộng đồng nên các bản vá của nó bị bỏ qua</string>
+    <string name="sources_needed_add">Thêm và vá</string>
+    <string name="sources_needed_use">Bật và vá</string>
+    <string name="sources_needed_without">Vá không có chúng</string>
+    <string name="sources_needed_adding">Đang thêm nguồn…</string>
     <string name="patches_sources_unused">Không có nguồn bản vá nào đang dùng</string>
     <string name="patches_sources_unused_body">Bật một nguồn bản vá để chọn các bản vá của nó.</string>
     <plurals name="patches_required_by_more">

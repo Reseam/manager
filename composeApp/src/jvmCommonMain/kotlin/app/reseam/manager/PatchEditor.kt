@@ -28,6 +28,8 @@ data class PatchRow(
     val planned: PlannedPatch,
     /** The values the patch runs with: the user's, then the patch's defaults. */
     val options: Map<String, OptionValue>,
+    /** The names of the sources with patches it needs, itself or through the patches it needs, that the app's builds don't load. */
+    val missingSources: Set<String>,
 ) {
     val reference: PatchRef get() = planned.patch
 
@@ -95,7 +97,7 @@ class PatchEditor private constructor(
             val meta = metadata.getValue(patch.patch)
             if (meta.spec.hidden) return@mapNotNull null
             val defaults = meta.spec.options.mapNotNull { option -> option.defaultValue?.let { option.key to it } }.toMap()
-            PatchRow(meta, patch, defaults + values[patch.patch].orEmpty())
+            PatchRow(meta, patch, defaults + values[patch.patch].orEmpty(), missingSources(patch.patch))
         }.sortedBy { it.meta.universal }
     }
 
@@ -116,14 +118,21 @@ class PatchEditor private constructor(
 
     val incomplete: List<PatchRow> get() = rows.filter { it.planned.optionProblems.isNotEmpty() }
 
-    val runnable: Boolean get() = enabled.isNotEmpty() && incomplete.isEmpty()
+    /** Chosen patches that run once the sources they need are added or used. */
+    val waiting: List<PatchRow> get() = rows.filter(::waits)
+
+    /** The sources the [waiting] patches need, with the patches that need each. */
+    val neededSources: Map<String, List<PatchRow>>
+        get() = waiting.flatMap { row -> row.missingSources.map { it to row } }.groupBy({ it.first }, { it.second })
+
+    val runnable: Boolean get() = (enabled.isNotEmpty() || waiting.isNotEmpty()) && incomplete.isEmpty()
 
     val counts: List<PatchCount>
         get() {
             val (universal, own) = rows.partition { it.meta.universal }
             return listOfNotNull(
-                own.tally(universal = false).takeIf { own.isNotEmpty() },
-                universal.tally(universal = true).takeIf { own.isEmpty() || it.selected > 0 },
+                own.tally(universal = false, ::on).takeIf { own.isNotEmpty() },
+                universal.tally(universal = true, ::on).takeIf { own.isEmpty() || it.selected > 0 },
             )
         }
 
@@ -136,13 +145,23 @@ class PatchEditor private constructor(
         return PatchPreset.entries.firstOrNull { preset -> own.all { chosen(it) == preset in it.planned.presets } }
     }
 
-    fun selectable(row: PatchRow): Boolean = (row.compatible || allowIncompatible) && missingSources(row).isEmpty()
+    /**
+     * A patch that needs a source the app's builds don't load can be turned off and on again when its preset takes it:
+     * the SDK plans it as waiting for the source. Any other one is refused until the source is there.
+     */
+    fun selectable(row: PatchRow): Boolean =
+        (row.compatible || allowIncompatible) && (row.missingSources.isEmpty() || choice.preset in row.planned.presets)
 
-    /** The names of the sources with patches [row] needs, itself or through the patches it needs, that the app's builds don't load. */
-    fun missingSources(row: PatchRow): Set<String> {
+    /** The patch is chosen, and runs once the sources it needs are added or used. */
+    fun waits(row: PatchRow): Boolean = row.planned.run is PlannedRun.Skipped && row.missingSources.isNotEmpty() && (row.compatible || allowIncompatible)
+
+    /** The patch shows as on: it runs, or waits for a source. */
+    fun on(row: PatchRow): Boolean = row.enabled || waits(row)
+
+    private fun missingSources(reference: PatchRef): Set<String> {
         val missing = linkedSetOf<String>()
-        val seen = mutableSetOf(row.reference)
-        val pending = ArrayDeque(listOf(row.reference))
+        val seen = mutableSetOf(reference)
+        val pending = ArrayDeque(listOf(reference))
         while (pending.isNotEmpty()) {
             for (dependency in metadata[pending.removeFirst()]?.spec?.dependencies.orEmpty()) {
                 if (dependency !in metadata) missing += dependency.bundle else if (seen.add(dependency)) pending += dependency
@@ -273,4 +292,4 @@ class PatchEditor private constructor(
     }
 }
 
-private fun List<PatchRow>.tally(universal: Boolean): PatchCount = PatchCount(universal, count { it.enabled }, size)
+private fun List<PatchRow>.tally(universal: Boolean, on: (PatchRow) -> Boolean): PatchCount = PatchCount(universal, count(on), size)

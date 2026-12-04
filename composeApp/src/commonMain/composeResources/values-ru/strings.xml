@@ -275,6 +275,14 @@
     <string name="patches_needs_unused_source">Нужен источник %1$s, который выключен для этого приложения</string>
     <string name="patches_add_source">Добавить %1$s</string>
     <string name="patches_use_source">Использовать %1$s</string>
+    <string name="sources_needed_title">Некоторым патчам нужны другие источники</string>
+    <string name="sources_needed_by">Требуется для %1$s</string>
+    <string name="sources_needed_off">Выключен для этого приложения</string>
+    <string name="sources_needed_unlisted">Его нет в списке сообщества, поэтому его патчи пропускаются</string>
+    <string name="sources_needed_add">Добавить и пропатчить</string>
+    <string name="sources_needed_use">Включить и пропатчить</string>
+    <string name="sources_needed_without">Пропатчить без них</string>
+    <string name="sources_needed_adding">Добавление источников…</string>
     <string name="patches_sources_unused">Нет активных источников патчей</string>
     <string name="patches_sources_unused_body">Включите источник патчей, чтобы выбрать его патчи.</string>
     <plurals name="patches_required_by_more">

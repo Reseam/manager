@@ -275,6 +275,14 @@
     <string name="patches_needs_unused_source">Потрібне джерело %1$s, яке вимкнено для цього застосунку</string>
     <string name="patches_add_source">Додати %1$s</string>
     <string name="patches_use_source">Використовувати %1$s</string>
+    <string name="sources_needed_title">Деяким патчам потрібні інші джерела</string>
+    <string name="sources_needed_by">Потрібен для: %1$s</string>
+    <string name="sources_needed_off">Вимкнено для цього застосунку</string>
+    <string name="sources_needed_unlisted">Його немає в списку спільноти, тож його патчі пропускаються</string>
+    <string name="sources_needed_add">Додати й пропатчити</string>
+    <string name="sources_needed_use">Увімкнути й пропатчити</string>
+    <string name="sources_needed_without">Пропатчити без них</string>
+    <string name="sources_needed_adding">Додавання джерел…</string>
     <string name="patches_sources_unused">Немає активних джерел патчів</string>
     <string name="patches_sources_unused_body">Увімкніть джерело патчів, щоб вибрати його патчі.</string>
     <plurals name="patches_required_by_more">

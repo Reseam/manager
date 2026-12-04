@@ -242,6 +242,14 @@
     <string name="patches_needs_unused_source">需要 %1$s，但它已对此应用关闭</string>
     <string name="patches_add_source">添加 %1$s</string>
     <string name="patches_use_source">使用 %1$s</string>
+    <string name="sources_needed_title">部分补丁需要其他来源</string>
+    <string name="sources_needed_by">%1$s 需要</string>
+    <string name="sources_needed_off">已对此应用关闭</string>
+    <string name="sources_needed_unlisted">不在社区列表中，因此其补丁会被跳过</string>
+    <string name="sources_needed_add">添加并打补丁</string>
+    <string name="sources_needed_use">开启并打补丁</string>
+    <string name="sources_needed_without">不使用它们打补丁</string>
+    <string name="sources_needed_adding">正在添加来源…</string>
     <string name="patches_sources_unused">没有正在使用的补丁源</string>
     <string name="patches_sources_unused_body">开启一个补丁源即可选择它的补丁。</string>
     <plurals name="patches_required_by_more">

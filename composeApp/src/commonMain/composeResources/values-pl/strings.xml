@@ -275,6 +275,14 @@
     <string name="patches_needs_unused_source">Wymaga źródła %1$s, które jest wyłączone dla tej aplikacji</string>
     <string name="patches_add_source">Dodaj %1$s</string>
     <string name="patches_use_source">Użyj %1$s</string>
+    <string name="sources_needed_title">Niektóre łatki wymagają innych źródeł</string>
+    <string name="sources_needed_by">Wymagana przez: %1$s</string>
+    <string name="sources_needed_off">Wyłączone dla tej aplikacji</string>
+    <string name="sources_needed_unlisted">Nie ma go na liście społeczności, więc jego łatki zostaną pominięte</string>
+    <string name="sources_needed_add">Dodaj i załataj</string>
+    <string name="sources_needed_use">Włącz i załataj</string>
+    <string name="sources_needed_without">Załataj bez nich</string>
+    <string name="sources_needed_adding">Dodawanie źródeł…</string>
     <string name="patches_sources_unused">Brak używanych źródeł łatek</string>
     <string name="patches_sources_unused_body">Włącz źródło łatek, aby wybrać jego łatki.</string>
     <plurals name="patches_required_by_more">
