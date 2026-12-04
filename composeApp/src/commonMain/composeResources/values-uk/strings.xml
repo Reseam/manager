@@ -383,6 +383,7 @@
     <string name="check_title">Швидка перевірка</string>
     <string name="check_verify">Перевірити</string>
     <string name="check_body">Сайт завантаження має перевірити, що ви людина. Потім патчування продовжиться.</string>
+    <string name="check_not_challenged">Цього разу сайт завантаження не попросив перевірки, але все ще блокує Reseam Manager. Спробуйте ще раз трохи згодом.</string>
     <string name="about_open_source">Reseam Manager має відкритий код.</string>
     <string name="about_meta">Рушій %1$s · Патчі %2$s · AGPL-3.0</string>
     <string name="about_meta_engine">Рушій %1$s · AGPL-3.0</string>

@@ -343,6 +343,7 @@
     <string name="check_title">بررسی سریع</string>
     <string name="check_verify">تأیید</string>
     <string name="check_body">سایت بارگیری باید تأیید کند که شما انسان هستید. وصله کردن پس از آن ادامه پیدا می‌کند.</string>
+    <string name="check_not_challenged">سایت بارگیری این بار تأییدی نخواست، اما هنوز جلوی Reseam Manager را می‌گیرد. کمی بعد دوباره امتحان کنید.</string>
     <string name="about_open_source">Reseam Manager متن‌باز است.</string>
     <string name="about_meta">موتور %1$s · وصله‌ها %2$s · AGPL-3.0</string>
     <string name="about_meta_engine">موتور %1$s · AGPL-3.0</string>

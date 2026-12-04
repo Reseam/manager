@@ -343,6 +343,7 @@
     <string name="check_title">فوری تصدیق</string>
     <string name="check_verify">تصدیق کریں</string>
     <string name="check_body">ڈاؤن لوڈ سائٹ کو تصدیق کرنی ہے کہ آپ انسان ہیں۔ اس کے بعد پیچنگ جاری رہے گی۔</string>
+    <string name="check_not_challenged">اس بار ڈاؤن لوڈ سائٹ نے تصدیق نہیں مانگی، لیکن وہ اب بھی Reseam Manager کو روک رہی ہے۔ تھوڑی دیر بعد دوبارہ کوشش کریں۔</string>
     <string name="about_open_source">Reseam Manager اوپن سورس ہے۔</string>
     <string name="about_meta">انجن %1$s · پیچز %2$s · AGPL-3.0</string>
     <string name="about_meta_engine">انجن %1$s · AGPL-3.0</string>

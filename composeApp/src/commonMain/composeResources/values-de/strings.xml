@@ -343,6 +343,7 @@
     <string name="check_title">Kurze Prüfung</string>
     <string name="check_verify">Bestätigen</string>
     <string name="check_body">Die Download-Seite muss prüfen, ob du ein Mensch bist. Danach geht das Patchen weiter.</string>
+    <string name="check_not_challenged">Die Download-Seite hat diesmal keine Prüfung verlangt, blockiert Reseam Manager aber weiterhin. Versuche es gleich noch einmal.</string>
     <string name="about_open_source">Reseam Manager ist Open Source.</string>
     <string name="about_meta">Engine %1$s · Patches %2$s · AGPL-3.0</string>
     <string name="about_meta_engine">Engine %1$s · AGPL-3.0</string>

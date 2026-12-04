@@ -343,6 +343,7 @@
     <string name="check_title">Verifica rapida</string>
     <string name="check_verify">Verifica</string>
     <string name="check_body">Il sito di download deve verificare che tu sia una persona. Poi l’applicazione delle patch continua.</string>
+    <string name="check_not_challenged">Questa volta il sito di download non ha chiesto la verifica, ma blocca ancora Reseam Manager. Riprova tra un momento.</string>
     <string name="about_open_source">Reseam Manager è open source.</string>
     <string name="about_meta">Motore %1$s · Patch %2$s · AGPL-3.0</string>
     <string name="about_meta_engine">Motore %1$s · AGPL-3.0</string>

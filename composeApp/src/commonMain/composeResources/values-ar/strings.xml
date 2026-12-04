@@ -423,6 +423,7 @@
     <string name="check_title">تحقق سريع</string>
     <string name="check_verify">تحقّق</string>
     <string name="check_body">يحتاج موقع التنزيل إلى التحقق من أنك لست روبوتًا. يستمر التعديل بعد ذلك.</string>
+    <string name="check_not_challenged">لم يطلب موقع التنزيل التحقق هذه المرة، لكنه ما زال يوقف Reseam Manager. حاول مرة أخرى بعد قليل.</string>
     <string name="about_open_source">Reseam Manager مفتوح المصدر.</string>
     <string name="about_meta">المحرك %1$s · التعديلات %2$s · AGPL-3.0</string>
     <string name="about_meta_engine">المحرك %1$s · AGPL-3.0</string>

@@ -343,6 +343,7 @@
     <string name="check_title">Verificação rápida</string>
     <string name="check_verify">Verificar</string>
     <string name="check_body">O site de download precisa confirmar que você é humano. A aplicação dos patches continua em seguida.</string>
+    <string name="check_not_challenged">O site de download não pediu verificação desta vez, mas ainda bloqueia o Reseam Manager. Tente de novo em instantes.</string>
     <string name="about_open_source">O Reseam Manager é de código aberto.</string>
     <string name="about_meta">Engine %1$s · Patches %2$s · AGPL-3.0</string>
     <string name="about_meta_engine">Engine %1$s · AGPL-3.0</string>

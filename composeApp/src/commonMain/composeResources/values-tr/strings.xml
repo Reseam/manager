@@ -343,6 +343,7 @@
     <string name="check_title">Hızlı doğrulama</string>
     <string name="check_verify">Doğrula</string>
     <string name="check_body">İndirme sitesinin insan olduğunuzu doğrulaması gerekiyor. Ardından yamalama devam eder.</string>
+    <string name="check_not_challenged">İndirme sitesi bu kez doğrulama istemedi ama Reseam Manager'ı hâlâ engelliyor. Birazdan yeniden deneyin.</string>
     <string name="about_open_source">Reseam Manager açık kaynaklıdır.</string>
     <string name="about_meta">Motor %1$s · Yamalar %2$s · AGPL-3.0</string>
     <string name="about_meta_engine">Motor %1$s · AGPL-3.0</string>

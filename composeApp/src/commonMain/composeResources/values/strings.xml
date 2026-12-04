@@ -348,6 +348,7 @@
     <string name="check_title">Quick check</string>
     <string name="check_verify">Verify</string>
     <string name="check_body">The download site needs to verify you're human. Patching continues after.</string>
+    <string name="check_not_challenged">The download site didn't ask for a check this time, but it still stops Reseam Manager. Try again in a moment.</string>
     <string name="about_open_source">Reseam Manager is open source.</string>
     <string name="about_meta">Engine %1$s · Patches %2$s · AGPL-3.0</string>
     <string name="about_meta_engine">Engine %1$s · AGPL-3.0</string>

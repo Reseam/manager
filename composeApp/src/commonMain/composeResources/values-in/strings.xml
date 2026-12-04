@@ -323,6 +323,7 @@
     <string name="check_title">Pemeriksaan singkat</string>
     <string name="check_verify">Verifikasi</string>
     <string name="check_body">Situs download perlu memverifikasi bahwa Anda manusia. Proses patch berlanjut setelahnya.</string>
+    <string name="check_not_challenged">Situs download tidak meminta verifikasi kali ini, tetapi masih memblokir Reseam Manager. Coba lagi sebentar lagi.</string>
     <string name="about_open_source">Reseam Manager adalah open source.</string>
     <string name="about_meta">Engine %1$s · Patch %2$s · AGPL-3.0</string>
     <string name="about_meta_engine">Engine %1$s · AGPL-3.0</string>

@@ -323,6 +323,7 @@
     <string name="check_title">การยืนยันสั้นๆ</string>
     <string name="check_verify">ยืนยัน</string>
     <string name="check_body">เว็บไซต์ดาวน์โหลดต้องยืนยันว่าคุณเป็นมนุษย์ จากนั้นการแพตช์จะดำเนินต่อ</string>
+    <string name="check_not_challenged">ครั้งนี้เว็บไซต์ดาวน์โหลดไม่ได้ขอให้ยืนยัน แต่ยังบล็อก Reseam Manager อยู่ ลองอีกครั้งในอีกสักครู่</string>
     <string name="about_open_source">Reseam Manager เป็นโอเพนซอร์ส</string>
     <string name="about_meta">เอนจิน %1$s · แพตช์ %2$s · AGPL-3.0</string>
     <string name="about_meta_engine">เอนจิน %1$s · AGPL-3.0</string>

@@ -383,6 +383,7 @@
     <string name="check_title">Szybka weryfikacja</string>
     <string name="check_verify">Zweryfikuj</string>
     <string name="check_body">Strona pobierania musi potwierdzić, że jesteś człowiekiem. Potem łatanie będzie kontynuowane.</string>
+    <string name="check_not_challenged">Tym razem strona pobierania nie poprosiła o weryfikację, ale nadal blokuje Reseam Manager. Spróbuj ponownie za chwilę.</string>
     <string name="about_open_source">Reseam Manager jest oprogramowaniem open source.</string>
     <string name="about_meta">Silnik %1$s · Łatki %2$s · AGPL-3.0</string>
     <string name="about_meta_engine">Silnik %1$s · AGPL-3.0</string>

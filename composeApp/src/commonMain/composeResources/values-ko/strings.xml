@@ -323,6 +323,7 @@
     <string name="check_title">간단한 확인</string>
     <string name="check_verify">확인</string>
     <string name="check_body">다운로드 사이트에서 사람인지 확인해야 합니다. 확인 후 패치가 계속됩니다.</string>
+    <string name="check_not_challenged">이번에는 다운로드 사이트에서 확인을 요청하지 않았지만 Reseam Manager를 여전히 막고 있습니다. 잠시 후 다시 시도하세요.</string>
     <string name="about_open_source">Reseam Manager는 오픈소스입니다.</string>
     <string name="about_meta">엔진 %1$s · 패치 %2$s · AGPL-3.0</string>
     <string name="about_meta_engine">엔진 %1$s · AGPL-3.0</string>

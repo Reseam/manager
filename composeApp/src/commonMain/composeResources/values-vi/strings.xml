@@ -323,6 +323,7 @@
     <string name="check_title">Kiểm tra nhanh</string>
     <string name="check_verify">Xác minh</string>
     <string name="check_body">Trang tải xuống cần xác minh bạn là người. Quá trình vá sẽ tiếp tục sau đó.</string>
+    <string name="check_not_challenged">Lần này trang tải xuống không yêu cầu xác minh, nhưng vẫn chặn Reseam Manager. Hãy thử lại sau giây lát.</string>
     <string name="about_open_source">Reseam Manager là phần mềm nguồn mở.</string>
     <string name="about_meta">Engine %1$s · Bản vá %2$s · AGPL-3.0</string>
     <string name="about_meta_engine">Engine %1$s · AGPL-3.0</string>

@@ -323,6 +323,7 @@
     <string name="check_title">快速驗證</string>
     <string name="check_verify">驗證</string>
     <string name="check_body">下載網站需要驗證你是真人。驗證後會繼續修補。</string>
+    <string name="check_not_challenged">下載網站這次沒有要求驗證，但仍在阻擋 Reseam Manager。請稍後再試。</string>
     <string name="about_open_source">Reseam Manager 是開放原始碼軟體。</string>
     <string name="about_meta">引擎 %1$s · 修補程式 %2$s · AGPL-3.0</string>
     <string name="about_meta_engine">引擎 %1$s · AGPL-3.0</string>

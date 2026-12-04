@@ -343,6 +343,7 @@
     <string name="check_title">छोटी-सी जाँच</string>
     <string name="check_verify">पुष्टि करें</string>
     <string name="check_body">डाउनलोड साइट को यह पक्का करना है कि आप इंसान हैं। इसके बाद पैचिंग जारी रहेगी।</string>
+    <string name="check_not_challenged">इस बार डाउनलोड साइट ने जाँच नहीं माँगी, लेकिन वह अब भी Reseam Manager को रोक रही है। थोड़ी देर में फिर से कोशिश करें।</string>
     <string name="about_open_source">Reseam Manager ओपन सोर्स है।</string>
     <string name="about_meta">इंजन %1$s · पैच %2$s · AGPL-3.0</string>
     <string name="about_meta_engine">इंजन %1$s · AGPL-3.0</string>

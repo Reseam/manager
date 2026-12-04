@@ -28,7 +28,7 @@ private const val ClearanceCookie = "cf_clearance="
 private const val PageLoaded = "reseamPageLoaded"
 
 @Composable
-actual fun HumanCheck(url: String, onVerified: () -> Unit) {
+actual fun HumanCheck(url: String, onVerified: () -> Unit, onNotChallenged: () -> Unit) {
     val verified by rememberUpdatedState(onVerified)
     val webView = remember { runCatching { WebViewComponent.create() }.getOrNull() }
     if (webView == null) {
