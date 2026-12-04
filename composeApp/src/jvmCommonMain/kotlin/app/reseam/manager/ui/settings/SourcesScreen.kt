@@ -72,7 +72,7 @@ fun SourcesScreen(viewModel: SourcesViewModel, onBack: () -> Unit, onOpen: (Rout
             CommunitySection.AllAdded -> item { Note(stringResource(Res.string.sources_community_all_added)) }
             is CommunitySection.Available -> itemGroup {
                 section.bundles.forEach { bundle ->
-                    item(key = "community:${bundle.publicKey}") { shape ->
+                    item(key = "community:${bundle.slug}") { shape ->
                         GroupedItem(
                             title = bundle.name,
                             supporting = stringResource(Res.string.sources_community_supporting, bundle.author, pluralStringResource(Res.plurals.home_patches, bundle.patches, bundle.patches)),
