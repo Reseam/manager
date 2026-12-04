@@ -75,6 +75,8 @@ fun PatchRow(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     notes: List<RowNote> = emptyList(),
+    /** Ways to resolve the notes, which stay usable while the row is not. */
+    actions: List<DialogAction> = emptyList(),
     expanded: Boolean? = null,
     onExpand: (() -> Unit)? = null,
     options: @Composable ColumnScope.() -> Unit = {},
@@ -100,6 +102,15 @@ fun PatchRow(
                     contentDescription = stringResource(if (expanded == true) Res.string.patches_hide_options else Res.string.patches_show_options),
                     onClick = onExpand,
                 )
+            }
+        }
+        if (actions.isNotEmpty()) {
+            // The text buttons' own padding lines their labels up with the row's text.
+            Row(
+                Modifier.fillMaxWidth().padding(start = Layout.margin + Sizes.iconSm + Space.lg - Space.md, end = Layout.margin, bottom = Space.sm),
+                horizontalArrangement = Arrangement.spacedBy(Space.xs),
+            ) {
+                actions.forEach { Button(it.label, it.onClick, style = ButtonStyle.Text, enabled = it.enabled) }
             }
         }
         if (expanded == true) {

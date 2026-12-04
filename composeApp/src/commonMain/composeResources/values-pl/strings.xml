@@ -271,6 +271,10 @@
     <string name="patches_source_key">%1$s · %2$s</string>
     <string name="patches_source_use">Użyj do %1$s</string>
     <string name="patches_source_use_body">Inne aplikacje nie są naruszone</string>
+    <string name="patches_needs_source">Wymaga łatki z: %1$s</string>
+    <string name="patches_needs_unused_source">Wymaga źródła %1$s, które jest wyłączone dla tej aplikacji</string>
+    <string name="patches_add_source">Dodaj %1$s</string>
+    <string name="patches_use_source">Użyj %1$s</string>
     <string name="patches_sources_unused">Brak używanych źródeł łatek</string>
     <string name="patches_sources_unused_body">Włącz źródło łatek, aby wybrać jego łatki.</string>
     <plurals name="patches_required_by_more">

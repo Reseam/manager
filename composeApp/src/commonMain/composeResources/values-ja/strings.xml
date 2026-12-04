@@ -238,6 +238,10 @@
     <string name="patches_source_key">%1$s · %2$s</string>
     <string name="patches_source_use">%1$s に使用</string>
     <string name="patches_source_use_body">他のアプリには影響しません</string>
+    <string name="patches_needs_source">%1$s のパッチが必要です</string>
+    <string name="patches_needs_unused_source">%1$s が必要ですが、このアプリではオフです</string>
+    <string name="patches_add_source">%1$s を追加</string>
+    <string name="patches_use_source">%1$s を使用</string>
     <string name="patches_sources_unused">使用中のパッチソースはありません</string>
     <string name="patches_sources_unused_body">パッチソースを有効にすると、そのパッチを選べます。</string>
     <plurals name="patches_required_by_more">

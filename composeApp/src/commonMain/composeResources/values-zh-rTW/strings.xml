@@ -238,6 +238,10 @@
     <string name="patches_source_key">%1$s · %2$s</string>
     <string name="patches_source_use">用於 %1$s</string>
     <string name="patches_source_use_body">不影響其他應用程式</string>
+    <string name="patches_needs_source">需要 %1$s 中的修補程式</string>
+    <string name="patches_needs_unused_source">需要 %1$s，但它已對這個應用程式關閉</string>
+    <string name="patches_add_source">新增 %1$s</string>
+    <string name="patches_use_source">使用 %1$s</string>
     <string name="patches_sources_unused">沒有使用中的修補來源</string>
     <string name="patches_sources_unused_body">開啟一個修補來源即可選擇它的修補。</string>
     <plurals name="patches_required_by_more">

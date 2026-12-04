@@ -249,6 +249,10 @@
     <string name="patches_source_key">%1$s · %2$s</string>
     <string name="patches_source_use">%1$s için kullan</string>
     <string name="patches_source_use_body">Diğer uygulamalar etkilenmez</string>
+    <string name="patches_needs_source">%1$s kaynağından bir yama gerektirir</string>
+    <string name="patches_needs_unused_source">Bu uygulama için kapalı olan %1$s gerekiyor</string>
+    <string name="patches_add_source">%1$s ekle</string>
+    <string name="patches_use_source">%1$s kullan</string>
     <string name="patches_sources_unused">Kullanımda yama kaynağı yok</string>
     <string name="patches_sources_unused_body">Yamalarını seçmek için bir yama kaynağını aç.</string>
     <plurals name="patches_required_by_more">

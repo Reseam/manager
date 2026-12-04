@@ -4,8 +4,11 @@ import app.reseam.manager.AppGraph
 import app.reseam.manager.PatchEditor
 import app.reseam.manager.data.AndroidFit
 import app.reseam.manager.data.AppSource
+import app.reseam.manager.data.CommunityBundle
 import app.reseam.manager.data.Fit
+import app.reseam.manager.data.SourceInput
 import app.reseam.manager.data.VersionOption
+import app.reseam.manager.data.bundles
 import app.reseam.manager.data.preferredFor
 import app.reseam.manager.ui.components.AppLook
 import app.reseam.manager.ui.lookOf
@@ -65,6 +68,18 @@ class PatchSession(private val graph: AppGraph, val packageName: String, picked:
     private val mountState = MutableStateFlow(false)
     val mount: StateFlow<Boolean> = mountState.asStateFlow()
 
+    /**
+     * The listed community sources not added yet, by name, for the patches that need a source the app's builds don't load.
+     * Patches name the sources they need, so a name two listed sources share stands for neither.
+     */
+    val addable: StateFlow<Map<String, CommunityBundle>> = combine(graph.community.feed, graph.bundles.bundles) { feed, added ->
+        feed.bundles
+            .filter { listed -> listed.listed && added.none { it.id == listed.publicKey } }
+            .groupBy { it.name }
+            .mapNotNull { (name, sources) -> sources.singleOrNull()?.let { name to it } }
+            .toMap()
+    }.stateIn(scope, SharingStarted.Eagerly, emptyMap())
+
     private val fitState = MutableStateFlow(Fit.Device)
 
     /** Who the build is for, as the app's last build was made unless the user picks another. */
@@ -72,6 +87,7 @@ class PatchSession(private val graph: AppGraph, val packageName: String, picked:
 
     init {
         scope.launch { appState.value = graph.lookOf(packageName) }
+        scope.launch { graph.community.load() }
         scope.launch {
             val mounted = graph.patchedApps.builds(packageName).first().firstOrNull()?.installMethod == InstallMethod.MOUNT
             mountState.value = mounted && graph.settings.settings.value.mountWithRoot
@@ -138,6 +154,8 @@ class PatchSession(private val graph: AppGraph, val packageName: String, picked:
     fun apply(preset: PatchPreset, bundle: String) = userEdit { it.apply(preset, bundle) }
 
     fun use(source: String, used: Boolean) = userEdit { it.use(source, used) }
+
+    fun review(source: CommunityBundle) = graph.sourceImports.open(SourceInput.Link(source.indexUrl))
 
     private fun userEdit(transform: (PatchEditor) -> PatchEditor) {
         edit(transform)

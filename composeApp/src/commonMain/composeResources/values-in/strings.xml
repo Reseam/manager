@@ -238,6 +238,10 @@
     <string name="patches_source_key">%1$s · %2$s</string>
     <string name="patches_source_use">Gunakan untuk %1$s</string>
     <string name="patches_source_use_body">Aplikasi lain tidak terpengaruh</string>
+    <string name="patches_needs_source">Memerlukan patch dari %1$s</string>
+    <string name="patches_needs_unused_source">Memerlukan %1$s, yang nonaktif untuk aplikasi ini</string>
+    <string name="patches_add_source">Tambahkan %1$s</string>
+    <string name="patches_use_source">Gunakan %1$s</string>
     <string name="patches_sources_unused">Tidak ada sumber patch yang digunakan</string>
     <string name="patches_sources_unused_body">Aktifkan sumber patch untuk memilih patch-nya.</string>
     <plurals name="patches_required_by_more">

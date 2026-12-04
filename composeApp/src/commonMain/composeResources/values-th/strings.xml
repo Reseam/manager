@@ -238,6 +238,10 @@
     <string name="patches_source_key">%1$s · %2$s</string>
     <string name="patches_source_use">ใช้กับ %1$s</string>
     <string name="patches_source_use_body">แอปอื่นไม่ได้รับผลกระทบ</string>
+    <string name="patches_needs_source">ต้องใช้แพตช์จาก %1$s</string>
+    <string name="patches_needs_unused_source">ต้องใช้ %1$s ซึ่งปิดอยู่สำหรับแอปนี้</string>
+    <string name="patches_add_source">เพิ่ม %1$s</string>
+    <string name="patches_use_source">ใช้ %1$s</string>
     <string name="patches_sources_unused">ไม่มีแหล่งแพตช์ที่ใช้งาน</string>
     <string name="patches_sources_unused_body">เปิดแหล่งแพตช์เพื่อเลือกแพตช์ของแหล่งนั้น</string>
     <plurals name="patches_required_by_more">

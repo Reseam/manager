@@ -35,6 +35,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.reseam.manager.PatchEditor
 import app.reseam.manager.PatchRow
 import app.reseam.manager.PatchSource
+import app.reseam.manager.data.CommunityBundle
 import app.reseam.manager.resources.*
 import app.reseam.manager.sdk.matches
 import app.reseam.manager.sdk.option
@@ -67,10 +68,11 @@ import app.reseam.sdk.PatchPreset
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
-fun PatchesScreen(session: PatchSession, onDone: () -> Unit) {
+fun PatchesScreen(session: PatchSession, onDone: () -> Unit, onReview: () -> Unit) {
     val app by session.app.collectAsStateWithLifecycle()
     val editor by session.editor.collectAsStateWithLifecycle()
     val source by session.source.collectAsStateWithLifecycle()
+    val addable by session.addable.collectAsStateWithLifecycle()
     var query by rememberSaveable { mutableStateOf("") }
     var expanded by rememberSaveable { mutableStateOf<String?>(null) }
     var shownSource by rememberSaveable { mutableStateOf<String?>(null) }
@@ -118,7 +120,7 @@ fun PatchesScreen(session: PatchSession, onDone: () -> Unit) {
                             }
                         }
                     }
-                    if (shown?.used != false) patchList(current, shown, query, app.name, source?.versionName, expanded, { expanded = it }, session)
+                    if (shown?.used != false) patchList(current, shown, query, app.name, source?.versionName, expanded, { expanded = it }, session, addable, onReview)
                 }
             }
         }
@@ -135,6 +137,8 @@ private fun LazyListScope.patchList(
     expanded: String?,
     onExpand: (String?) -> Unit,
     session: PatchSession,
+    addable: Map<String, CommunityBundle>,
+    onReview: () -> Unit,
 ) {
     val failure = editor.failure
     if (failure != null) {
@@ -161,9 +165,9 @@ private fun LazyListScope.patchList(
     }
     val (forApp, forAny) = rows.partition { !it.meta.universal }
     if (forApp.isNotEmpty() && forAny.isNotEmpty()) item { Label(stringResource(Res.string.patches_for_app, appName)) }
-    items(forApp, key = { it.reference.text }) { row -> PatchItem(row, editor, versionName, expanded, onExpand, session) }
+    items(forApp, key = { it.reference.text }) { row -> PatchItem(row, editor, versionName, expanded, onExpand, session, addable, onReview) }
     if (forAny.isNotEmpty()) item { Label(stringResource(Res.string.patches_for_any)) }
-    items(forAny, key = { it.reference.text }) { row -> PatchItem(row, editor, versionName, expanded, onExpand, session) }
+    items(forAny, key = { it.reference.text }) { row -> PatchItem(row, editor, versionName, expanded, onExpand, session, addable, onReview) }
 }
 
 @Composable
@@ -192,7 +196,16 @@ private fun Label(text: String) {
 }
 
 @Composable
-private fun PatchItem(row: PatchRow, editor: PatchEditor, versionName: String?, expanded: String?, onExpand: (String?) -> Unit, session: PatchSession) {
+private fun PatchItem(
+    row: PatchRow,
+    editor: PatchEditor,
+    versionName: String?,
+    expanded: String?,
+    onExpand: (String?) -> Unit,
+    session: PatchSession,
+    addable: Map<String, CommunityBundle>,
+    onReview: () -> Unit,
+) {
     val options = row.meta.spec.options
     PatchRow(
         title = row.text.name,
@@ -201,6 +214,7 @@ private fun PatchItem(row: PatchRow, editor: PatchEditor, versionName: String?, 
         onCheckedChange = { checked -> session.toggle(row.reference, checked) },
         enabled = editor.selectable(row),
         notes = rowNotes(row, editor, versionName),
+        actions = missingSourceActions(row, editor, addable, session, onReview),
         // A patch that runs without the options it needs stays open until they are set.
         expanded = (expanded == row.reference.text || row.enabled && row.neededOptions.isNotEmpty()).takeIf { options.isNotEmpty() },
         onExpand = if (options.isEmpty()) null else ({ onExpand(row.reference.text.takeUnless { it == expanded }) }),
@@ -208,6 +222,19 @@ private fun PatchItem(row: PatchRow, editor: PatchEditor, versionName: String?, 
         options.forEach { option -> OptionField(option, row.text.option(option.key), row.options[option.key]) { session.setOption(row.reference, option.key, it) } }
     }
 }
+
+/** For each source [row] needs that the app's builds don't load: use it when the app leaves it out, or add it from the community. */
+@Composable
+private fun missingSourceActions(row: PatchRow, editor: PatchEditor, addable: Map<String, CommunityBundle>, session: PatchSession, onReview: () -> Unit): List<DialogAction> =
+    editor.missingSources(row).mapNotNull { name ->
+        editor.unusedSource(name)?.let { source -> DialogAction(stringResource(Res.string.patches_use_source, name), { session.use(source.id, true) }) }
+            ?: addable[name]?.let { listing ->
+                DialogAction(stringResource(Res.string.patches_add_source, name), {
+                    session.review(listing)
+                    onReview()
+                })
+            }
+    }
 
 @Composable
 private fun PresetMenu(current: PatchPreset?, onApply: (PatchPreset) -> Unit) {

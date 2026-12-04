@@ -41,7 +41,7 @@ fun EntryProviderScope<NavKey>.appEntries(graph: AppGraph, sessions: PatchSessio
         )
     }
     entry<Route.Patches>(metadata = { paneRoles(it, detail = true) }) { route ->
-        PatchesScreen(sessions.get(route.packageName), onDone = nav::pop)
+        PatchesScreen(sessions.get(route.packageName), onDone = nav::pop, onReview = { nav.show(Route.SourceReview) })
     }
     entry<Route.Run> { route ->
         RunScreen(

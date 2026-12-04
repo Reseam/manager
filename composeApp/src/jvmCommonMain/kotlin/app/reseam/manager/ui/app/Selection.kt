@@ -47,6 +47,12 @@ fun rowNotes(row: PatchRow, editor: PatchEditor, versionName: String?): List<Row
     untestedNote(row, editor, versionName),
     requiredNote(editor.requiredBy(row)),
     if (row.enabled && row.neededOptions.isNotEmpty()) neededOptionsNote(row) else null,
+) + editor.missingSources(row).map { name -> missingSourceNote(name, editor) }
+
+@Composable
+private fun missingSourceNote(name: String, editor: PatchEditor): RowNote = RowNote(
+    stringResource(if (editor.unusedSource(name) != null) Res.string.patches_needs_unused_source else Res.string.patches_needs_source, name),
+    NoteTone.Error,
 )
 
 @Composable

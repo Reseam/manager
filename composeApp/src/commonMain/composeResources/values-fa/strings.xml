@@ -249,6 +249,10 @@
     <string name="patches_source_key">%1$s · %2$s</string>
     <string name="patches_source_use">استفاده برای %1$s</string>
     <string name="patches_source_use_body">برنامه‌های دیگر تأثیری نمی‌پذیرند</string>
+    <string name="patches_needs_source">به وصله‌ای از %1$s نیاز دارد</string>
+    <string name="patches_needs_unused_source">به %1$s نیاز دارد که برای این برنامه خاموش است</string>
+    <string name="patches_add_source">افزودن %1$s</string>
+    <string name="patches_use_source">استفاده از %1$s</string>
     <string name="patches_sources_unused">هیچ منبع وصله‌ای فعال نیست</string>
     <string name="patches_sources_unused_body">برای انتخاب وصله‌هایش یک منبع وصله را روشن کنید.</string>
     <plurals name="patches_required_by_more">

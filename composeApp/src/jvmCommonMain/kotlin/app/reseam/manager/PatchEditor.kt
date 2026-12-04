@@ -65,6 +65,8 @@ class PatchEditor private constructor(
     /** The patches of the sources the app's builds use. */
     val patches: List<PatchMetadata> = bundles.filterKeys { it !in unused }.values.flatten()
 
+    private val metadata: Map<PatchRef, PatchMetadata> = patches.associateBy { it.reference }
+
     /** A patch of the sources in use is made for the app's version. */
     val versionTested: Boolean = patches.any { patch -> patch.declared.any { it.`package` == app.packageName && app.versionName in it.versions } }
 
@@ -89,7 +91,6 @@ class PatchEditor private constructor(
     }
 
     val rows: List<PatchRow> = run {
-        val metadata = patches.associateBy { it.reference }
         planned?.patches.orEmpty().mapNotNull { patch ->
             val meta = metadata.getValue(patch.patch)
             if (meta.spec.hidden) return@mapNotNull null
@@ -135,7 +136,23 @@ class PatchEditor private constructor(
         return PatchPreset.entries.firstOrNull { preset -> own.all { chosen(it) == preset in it.planned.presets } }
     }
 
-    fun selectable(row: PatchRow): Boolean = row.compatible || allowIncompatible
+    fun selectable(row: PatchRow): Boolean = (row.compatible || allowIncompatible) && missingSources(row).isEmpty()
+
+    /** The names of the sources with patches [row] needs, itself or through the patches it needs, that the app's builds don't load. */
+    fun missingSources(row: PatchRow): Set<String> {
+        val missing = linkedSetOf<String>()
+        val seen = mutableSetOf(row.reference)
+        val pending = ArrayDeque(listOf(row.reference))
+        while (pending.isNotEmpty()) {
+            for (dependency in metadata[pending.removeFirst()]?.spec?.dependencies.orEmpty()) {
+                if (dependency !in metadata) missing += dependency.bundle else if (seen.add(dependency)) pending += dependency
+            }
+        }
+        return missing
+    }
+
+    /** The source named [name] that the app's builds leave out. */
+    fun unusedSource(name: String): PatchSource? = sources.firstOrNull { it.name == name && !it.used }
 
     /** The rows of the chosen patches that need [row]. */
     fun requiredBy(row: PatchRow): List<PatchRow> = rows.filter { it.reference in row.planned.requiredBy }

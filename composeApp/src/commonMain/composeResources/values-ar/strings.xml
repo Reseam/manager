@@ -293,6 +293,10 @@
     <string name="patches_source_key">%1$s · %2$s</string>
     <string name="patches_source_use">استخدام مع %1$s</string>
     <string name="patches_source_use_body">لا تتأثر التطبيقات الأخرى</string>
+    <string name="patches_needs_source">يحتاج إلى تعديل من %1$s</string>
+    <string name="patches_needs_unused_source">يحتاج إلى %1$s، وهو متوقف لهذا التطبيق</string>
+    <string name="patches_add_source">إضافة %1$s</string>
+    <string name="patches_use_source">استخدام %1$s</string>
     <string name="patches_sources_unused">لا توجد مصادر تعديلات قيد الاستخدام</string>
     <string name="patches_sources_unused_body">فعّل مصدر تعديلات لاختيار تعديلاته.</string>
     <plurals name="patches_required_by_more">

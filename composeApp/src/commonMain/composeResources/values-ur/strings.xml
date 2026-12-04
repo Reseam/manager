@@ -249,6 +249,10 @@
     <string name="patches_source_key">%1$s · %2$s</string>
     <string name="patches_source_use">%1$s کے لیے استعمال کریں</string>
     <string name="patches_source_use_body">دیگر ایپس متاثر نہیں ہوتیں</string>
+    <string name="patches_needs_source">%1$s کے ایک پیچ کی ضرورت ہے</string>
+    <string name="patches_needs_unused_source">%1$s کی ضرورت ہے، جو اس ایپ کے لیے آف ہے</string>
+    <string name="patches_add_source">%1$s شامل کریں</string>
+    <string name="patches_use_source">%1$s استعمال کریں</string>
     <string name="patches_sources_unused">کوئی پیچ سورس زیر استعمال نہیں</string>
     <string name="patches_sources_unused_body">اس کے پیچز منتخب کرنے کے لیے کوئی پیچ سورس آن کریں۔</string>
     <plurals name="patches_required_by_more">

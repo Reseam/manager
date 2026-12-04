@@ -249,6 +249,10 @@
     <string name="patches_source_key">%1$s · %2$s</string>
     <string name="patches_source_use">%1$s के लिए उपयोग करें</string>
     <string name="patches_source_use_body">अन्य ऐप्स पर असर नहीं पड़ता</string>
+    <string name="patches_needs_source">%1$s के एक पैच की ज़रूरत है</string>
+    <string name="patches_needs_unused_source">%1$s की ज़रूरत है, जो इस ऐप के लिए बंद है</string>
+    <string name="patches_add_source">%1$s जोड़ें</string>
+    <string name="patches_use_source">%1$s का उपयोग करें</string>
     <string name="patches_sources_unused">कोई पैच सोर्स उपयोग में नहीं</string>
     <string name="patches_sources_unused_body">इसके पैच चुनने के लिए कोई पैच सोर्स चालू करें।</string>
     <plurals name="patches_required_by_more">

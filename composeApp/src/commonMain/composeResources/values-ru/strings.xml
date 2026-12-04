@@ -271,6 +271,10 @@
     <string name="patches_source_key">%1$s · %2$s</string>
     <string name="patches_source_use">Использовать для %1$s</string>
     <string name="patches_source_use_body">Другие приложения не затрагиваются</string>
+    <string name="patches_needs_source">Нужен патч из %1$s</string>
+    <string name="patches_needs_unused_source">Нужен источник %1$s, который выключен для этого приложения</string>
+    <string name="patches_add_source">Добавить %1$s</string>
+    <string name="patches_use_source">Использовать %1$s</string>
     <string name="patches_sources_unused">Нет активных источников патчей</string>
     <string name="patches_sources_unused_body">Включите источник патчей, чтобы выбрать его патчи.</string>
     <plurals name="patches_required_by_more">

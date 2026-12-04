@@ -249,6 +249,10 @@
     <string name="patches_source_key">%1$s · %2$s</string>
     <string name="patches_source_use">Usa per %1$s</string>
     <string name="patches_source_use_body">Le altre app non sono interessate</string>
+    <string name="patches_needs_source">Richiede una patch da %1$s</string>
+    <string name="patches_needs_unused_source">Richiede %1$s, disattivata per questa app</string>
+    <string name="patches_add_source">Aggiungi %1$s</string>
+    <string name="patches_use_source">Usa %1$s</string>
     <string name="patches_sources_unused">Nessuna origine di patch in uso</string>
     <string name="patches_sources_unused_body">Attiva un'origine di patch per sceglierne le patch.</string>
     <plurals name="patches_required_by_more">
