@@ -143,11 +143,12 @@ private fun LazyListScope.patchList(
     val failure = editor.failure
     if (failure != null) {
         item(key = "failure") {
+            val recommendedWorks = remember(editor) { editor.apply(PatchPreset.RECOMMENDED).failure == null }
             StateMessage(
                 Icons.Patch,
                 stringResource(Res.string.patches_uncombinable),
                 failure.describe(),
-                action = DialogAction(stringResource(Res.string.patches_use_recommended), { session.apply(PatchPreset.RECOMMENDED) }),
+                action = DialogAction(stringResource(Res.string.patches_use_recommended), { session.apply(PatchPreset.RECOMMENDED) }).takeIf { recommendedWorks },
             )
         }
         return

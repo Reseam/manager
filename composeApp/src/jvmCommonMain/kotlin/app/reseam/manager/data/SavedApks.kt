@@ -120,6 +120,13 @@ class SavedApkRepository(
         superseded.forEach { deleteFiles(it) }
     }
 
+    suspend fun dropMissing() {
+        val missing = withContext(Dispatchers.IO) { store.state.value.apks.filterNot { PlatformFile(it.path).exists() } }
+        if (missing.isEmpty()) return
+        store.update { library -> library.copy(apks = library.apks - missing.toSet()) }
+        missing.forEach { deleteFiles(it) }
+    }
+
     suspend fun clearStaging() = withContext(Dispatchers.IO) {
         if (staging.exists()) staging.list().forEach { it.delete(mustExist = false) }
     }

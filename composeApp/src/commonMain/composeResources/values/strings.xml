@@ -418,7 +418,7 @@
     <string name="settings_installer_shizuku">Shizuku</string>
     <string name="settings_installer_shizuku_supporting">Installs without asking while Shizuku runs</string>
     <string name="settings_installer_other">Another app</string>
-    <string name="settings_installer_other_supporting">Opens single APKs in your installer app</string>
+    <string name="settings_installer_other_supporting">Opens APKs in your installer app. A split build opens as one .apks file.</string>
     <string name="settings_updates">Updates</string>
     <string name="settings_requests">Request a patch</string>
     <string name="settings_manager_prereleases">Reseam Manager pre-releases</string>

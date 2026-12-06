@@ -133,6 +133,7 @@ class AppGraph(
         scope.launch {
             notices.attempt {
                 savedApks.clearStaging()
+                savedApks.dropMissing()
                 savedApks.dropSuperseded()
                 patchedApps.clearStaging()
             }

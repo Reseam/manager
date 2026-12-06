@@ -1,5 +1,6 @@
 package app.reseam.manager.platform
 
+import android.content.ActivityNotFoundException
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -16,7 +17,7 @@ import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.withTimeoutOrNull
 
 class DefaultApkInstaller(private val context: Context) {
-    suspend fun install(apk: File): ArtifactOutcome {
+    suspend fun install(file: File, base: File, type: String): ArtifactOutcome? {
         // Android 9, 10 and 13 read an archive's certificates only for GET_SIGNATURES, then fill signingInfo from them.
         @Suppress("DEPRECATION")
         val flags = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
@@ -24,7 +25,7 @@ class DefaultApkInstaller(private val context: Context) {
         } else {
             PackageManager.GET_SIGNATURES
         }
-        val archive = checkNotNull(context.packageManager.getPackageArchiveInfo(apk.path, flags)) {
+        val archive = checkNotNull(context.packageManager.getPackageArchiveInfo(base.path, flags)) {
             "The patched APK could not be read"
         }
         val signers = archive.signers()
@@ -46,11 +47,15 @@ class DefaultApkInstaller(private val context: Context) {
         }
         ContextCompat.registerReceiver(context, receiver, filter, ContextCompat.RECEIVER_EXPORTED)
         try {
-            val uri = FileProvider.getUriForFile(context, "${context.packageName}.artifacts", apk)
-            context.startActivity(
-                Intent(Intent.ACTION_VIEW).setDataAndType(uri, "application/vnd.android.package-archive")
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_GRANT_READ_URI_PERMISSION),
-            )
+            val uri = FileProvider.getUriForFile(context, "${context.packageName}.artifacts", file)
+            try {
+                context.startActivity(
+                    Intent(Intent.ACTION_VIEW).setDataAndType(uri, type)
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_GRANT_READ_URI_PERMISSION),
+                )
+            } catch (_: ActivityNotFoundException) {
+                return null
+            }
             return if (withTimeoutOrNull(120_000L) { installed.await() } != null) {
                 ArtifactOutcome.Installed(archive.packageName)
             } else {

@@ -10,6 +10,7 @@ import android.provider.Settings
 import app.reseam.manager.data.Failure
 import app.reseam.manager.data.Installer
 import app.reseam.manager.data.exportArtifact
+import app.reseam.manager.sdk.openApkArchive
 import app.reseam.sdk.writeApks
 import io.github.vinceglb.filekit.PlatformFile
 import io.github.vinceglb.filekit.exists
@@ -33,15 +34,13 @@ class AndroidInstaller(private val context: Context) : ArtifactAction {
 
     override suspend fun run(artifact: PlatformFile, installer: Installer): ArtifactOutcome {
         if (!artifact.exists()) throw Failure.OutputMissing()
-        if (installer == Installer.OtherApp && !artifact.isDirectory()) {
-            return DefaultApkInstaller(context).install(File(artifact.path))
-        }
         val apks = if (artifact.isDirectory()) {
             artifact.list().map { File(it.path) }.filter { it.extension.equals("apk", ignoreCase = true) }
         } else {
             listOf(File(artifact.path))
         }
         if (apks.isEmpty()) throw Failure.OutputMissing()
+        if (installer == Installer.OtherApp) openInOtherApp(artifact, apks)?.let { return it }
         return when {
             installer == Installer.Shizuku -> installThroughShizuku(apks)
             context.canInstallApps() -> install(apks)
@@ -55,15 +54,27 @@ class AndroidInstaller(private val context: Context) : ArtifactAction {
     /** A split set goes out as one `.apks` file, which split-aware installers open. */
     override suspend fun share(artifact: PlatformFile): Boolean {
         if (!artifact.exists()) throw Failure.OutputMissing()
-        val file = if (artifact.isDirectory()) {
-            val shared = File(context.cacheDir, "share").apply { mkdirs() }.resolve("${artifact.name}.apks")
-            exportArtifact(artifact, PlatformFile(shared))
-            shared
-        } else {
-            File(artifact.path)
-        }
+        val file = if (artifact.isDirectory()) splitArchive(artifact) else File(artifact.path)
         context.shareFile(file, "application/vnd.android.package-archive")
         return true
+    }
+
+    private suspend fun openInOtherApp(artifact: PlatformFile, apks: List<File>): ArtifactOutcome? {
+        val installer = DefaultApkInstaller(context)
+        apks.singleOrNull()?.let { return installer.install(it, it, "application/vnd.android.package-archive") }
+        val base = withContext(Dispatchers.IO) {
+            openApkArchive(apks.first().path, apks.drop(1).map { it.path }).use { File(it.basePath) }
+        }
+        val archive = splitArchive(artifact)
+        val outcome = installer.install(archive, base, "application/octet-stream")
+        if (outcome == null) archive.delete()
+        return outcome
+    }
+
+    private suspend fun splitArchive(artifact: PlatformFile): File {
+        val file = File(context.cacheDir, "share").apply { mkdirs() }.resolve("${artifact.name}.apks")
+        exportArtifact(artifact, PlatformFile(file))
+        return file
     }
 
     override suspend fun uninstall(packageName: String, installer: Installer): Boolean = withContext(Dispatchers.IO) {

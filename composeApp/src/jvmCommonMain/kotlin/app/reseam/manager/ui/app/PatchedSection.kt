@@ -7,6 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.reseam.manager.UpdateStatus
 import app.reseam.manager.data.CrashReport
 import app.reseam.manager.resources.*
 import app.reseam.manager.ui.ArtifactTask
@@ -15,7 +16,6 @@ import app.reseam.manager.ui.components.GroupedItem
 import app.reseam.manager.ui.components.Icons
 import app.reseam.manager.ui.components.ItemGroup
 import app.reseam.manager.ui.components.SectionLabel
-import app.reseam.manager.ui.components.Spinner
 import app.reseam.manager.ui.components.SwitchItem
 import app.reseam.manager.ui.deliverIcon
 import app.reseam.manager.ui.deliverLabel
@@ -31,13 +31,14 @@ internal fun ColumnScope.PatchedSection(build: BuildState, viewModel: AppPageVie
     val (app, status) = build
     val (outputExists, installed, mount) = status
     val job by viewModel.tasks.busy.collectAsStateWithLifecycle()
-    val idle = job == null
+    val update by viewModel.update.collectAsStateWithLifecycle()
+    val idle = job == null && update?.status !is UpdateStatus.Installing
     val busy = job?.takeIf { it.build == app.key }?.task
     SectionLabel(stringResource(if (app.installMethod == InstallMethod.MOUNT) Res.string.app_patched_mount else Res.string.app_patched))
     ItemGroup(Modifier.padding(bottom = Space.sm)) {
         if (installed && viewModel.canOpenApps) {
             item { shape ->
-                GroupedItem(stringResource(Res.string.patched_open, app.name), shape, icon = Icons.ExternalLink, onClick = { viewModel.openPatched(app) })
+                GroupedItem(stringResource(Res.string.patched_open, app.name), shape, icon = Icons.ExternalLink, enabled = idle, onClick = { viewModel.openPatched(app) })
             }
         }
         if (app.installMethod == InstallMethod.MOUNT) {
@@ -64,8 +65,9 @@ internal fun ColumnScope.PatchedSection(build: BuildState, viewModel: AppPageVie
                     supporting = pluralStringResource(Res.plurals.patched_summary, app.patches.size, app.patches.size, app.versionName.orEmpty()),
                     shape = shape,
                     icon = viewModel.artifactKind.deliverIcon,
-                    onClick = { viewModel.tasks.deliver(app.key) }.takeIf { idle },
-                    trailing = { if (busy == ArtifactTask.Deliver) Spinner() },
+                    enabled = idle,
+                    loading = busy == ArtifactTask.Deliver,
+                    onClick = { viewModel.tasks.deliver(app.key) },
                 )
             }
         }
@@ -76,8 +78,9 @@ internal fun ColumnScope.PatchedSection(build: BuildState, viewModel: AppPageVie
                     supporting = app.nativeAbi?.let { stringResource(Res.string.patched_share_this_phone) },
                     shape = shape,
                     icon = Icons.Upload,
-                    onClick = { viewModel.tasks.share(app.key) }.takeIf { idle },
-                    trailing = { if (busy == ArtifactTask.Share) Spinner() },
+                    enabled = idle,
+                    loading = busy == ArtifactTask.Share,
+                    onClick = { viewModel.tasks.share(app.key) },
                 )
             }
         }
@@ -108,8 +111,9 @@ internal fun ColumnScope.PatchedSection(build: BuildState, viewModel: AppPageVie
                 shape = shape,
                 icon = Icons.Trash,
                 titleColor = MaterialTheme.colorScheme.error,
-                onClick = onRemove.takeIf { idle },
-                trailing = { if (busy == ArtifactTask.Remove) Spinner(color = MaterialTheme.colorScheme.error) },
+                enabled = idle,
+                loading = busy == ArtifactTask.Remove,
+                onClick = onRemove,
             )
         }
     }

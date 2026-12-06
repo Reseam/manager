@@ -16,6 +16,7 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -91,13 +92,16 @@ fun GroupedItem(
     iconTint: Color = titleColor.takeOrElse { MaterialTheme.colorScheme.onSurfaceVariant },
     leading: (@Composable () -> Unit)? = null,
     selected: Boolean = false,
+    enabled: Boolean = true,
+    loading: Boolean = false,
     onClick: (() -> Unit)? = null,
     trailing: @Composable (() -> Unit)? = null,
 ) {
     val start = leading ?: icon?.let { { ItemIcon(it, iconTint) } }
-    GroupedItemFrame(shape, selected, modifier.then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier), start) {
+    val click = if (onClick != null) Modifier.clickable(enabled = enabled && !loading, onClick = onClick) else Modifier
+    GroupedItemFrame(shape, selected, modifier.then(click).alpha(if (enabled || loading) 1f else Opacity.disabledContent), start) {
         ItemText(title, supporting, Modifier.weight(1f), titleStyle = MaterialTheme.typography.bodyLarge, titleColor = titleColor.takeOrElse { MaterialTheme.colorScheme.onSurface }, supportingStyle = supportingStyle, supportingLines = supportingLines)
-        trailing?.invoke()
+        if (loading) Spinner(color = titleColor.takeOrElse { LocalContentColor.current }) else trailing?.invoke()
     }
 }
 
