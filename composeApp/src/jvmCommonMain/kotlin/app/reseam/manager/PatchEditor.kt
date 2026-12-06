@@ -1,5 +1,6 @@
 package app.reseam.manager
 
+import app.reseam.manager.data.PatchDraft
 import app.reseam.manager.data.PatchedApp
 import app.reseam.manager.sdk.declared
 import app.reseam.manager.sdk.parse
@@ -249,6 +250,10 @@ class PatchEditor private constructor(
             from(bundles, app.packageName, versionName, allowIncompatible, app.installMethod, app.unusedBundles).let { editor ->
                 app.choice?.let(editor::restore) ?: editor
             }
+
+        /** Coming back to [draft], a choice left on the patches page without patching, on today's patches. */
+        fun of(draft: PatchDraft, bundles: Map<String, List<PatchMetadata>>, versionName: String?, allowIncompatible: Boolean): PatchEditor =
+            from(bundles, draft.packageName, versionName, allowIncompatible, unused = draft.unusedBundles).restore(draft.selection)
 
         fun from(
             bundles: Map<String, List<PatchMetadata>>,

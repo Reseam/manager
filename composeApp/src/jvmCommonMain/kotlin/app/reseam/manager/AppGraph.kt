@@ -21,6 +21,8 @@ import app.reseam.manager.data.Downloader
 import app.reseam.manager.data.JsonStore
 import app.reseam.manager.data.ManagerUpdater
 import app.reseam.manager.data.MountedCrashCollector
+import app.reseam.manager.data.PatchDraftLibrary
+import app.reseam.manager.data.PatchDraftRepository
 import app.reseam.manager.data.PatchedAppLibrary
 import app.reseam.manager.data.PatchedAppRepository
 import app.reseam.manager.data.SavedApkLibrary
@@ -84,6 +86,7 @@ class AppGraph(
     val notices = Notices()
     val settings = SettingsRepository(JsonStore(dataDirectory, "settings.json", SettingsSerializer, Settings()))
     val patchedApps = PatchedAppRepository(JsonStore(dataDirectory, "patched.json", PatchedAppLibrary.serializer(), PatchedAppLibrary(), PatchedAppLibrary::migrated), dataDirectory / "patched")
+    val patchDrafts = PatchDraftRepository(JsonStore(dataDirectory, "patch-drafts.json", PatchDraftLibrary.serializer(), PatchDraftLibrary()))
     val bundles = BundleRepository(JsonStore(dataDirectory, "bundles.json", BundleLibrary.serializer(), BundleLibrary()), dataDirectory / "bundles", patchedApps::replaceBundle)
     val bundleSyncer = BundleSyncer(scope, bundles, settings, notices)
     val sourceImports = SourceImports(scope, bundles)

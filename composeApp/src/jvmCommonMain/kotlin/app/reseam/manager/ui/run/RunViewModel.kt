@@ -109,6 +109,7 @@ class RunViewModel(private val graph: AppGraph, private val route: Route.Run, pr
             val app = current.value.app
             val started = TimeSource.Monotonic.markNow()
             val build = graph.patcher.patch(PatchJob(packageName, app.name, app.iconPath, route.source, apk, route.selection, installMethod, route.fit, route.unusedBundles), ::onEvent)
+            graph.patchDrafts.remove(packageName)
             val patchingTime = started.elapsedNow()
             current.update { it.finished(build.output, build.outcome.results, patchingTime) }
         } catch (check: Failure.HumanCheckRequired) {

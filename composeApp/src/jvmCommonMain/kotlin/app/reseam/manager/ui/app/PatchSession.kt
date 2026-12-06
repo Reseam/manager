@@ -6,6 +6,7 @@ import app.reseam.manager.data.AndroidFit
 import app.reseam.manager.data.AppSource
 import app.reseam.manager.data.CommunityBundle
 import app.reseam.manager.data.Fit
+import app.reseam.manager.data.PatchDraft
 import app.reseam.manager.data.SourceInput
 import app.reseam.manager.data.VersionOption
 import app.reseam.manager.data.bundles
@@ -32,11 +33,13 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.flow.updateAndGet
 import kotlinx.coroutines.launch
 
 /**
  * Starts from the version most patches support that runs on the device, never the installed copy: it may already be
- * patched. Patches start as the app's newest build has them, so patching again keeps the user's choice, as an update does.
+ * patched. Patches start as the user last left them on this page, else as the app's newest build has them, so patching
+ * again keeps the user's choice, as an update does.
  */
 class PatchSession(private val graph: AppGraph, val packageName: String, picked: AppSource?) : AutoCloseable {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
@@ -111,10 +114,13 @@ class PatchSession(private val graph: AppGraph, val packageName: String, picked:
         scope.launch {
             val build = graph.patchedApps.builds(packageName).first().maxByOrNull { it.patchedAtEpochMs }
             if (!editedState.value) build?.let { fitState.value = it.fit }
+            if (graph.patchDrafts.of(packageName) != null) editedState.value = true
             combine(graph.bundles.active.filterNotNull(), sourceState.filterNotNull().map { it.versionName }.distinctUntilChanged()) { patches, version -> patches to version }
                 .collect { (patches, version) ->
                     val allowed = graph.settings.settings.value.allowIncompatiblePatches
-                    val editor = build?.let { PatchEditor.of(it, patches, version, allowed) } ?: PatchEditor.from(patches, packageName, version, allowed)
+                    val editor = graph.patchDrafts.of(packageName)?.let { PatchEditor.of(it, patches, version, allowed) }
+                        ?: build?.let { PatchEditor.of(it, patches, version, allowed) }
+                        ?: PatchEditor.from(patches, packageName, version, allowed)
                     editorState.value = editor.mount(mountState.value)
                 }
         }
@@ -157,9 +163,11 @@ class PatchSession(private val graph: AppGraph, val packageName: String, picked:
 
     fun review(source: CommunityBundle) = graph.sourceImports.open(SourceInput.Link(source.indexUrl))
 
+    /** The choice outlives the page, so leaving it keeps what the user picked. */
     private fun userEdit(transform: (PatchEditor) -> PatchEditor) {
-        edit(transform)
+        val editor = editorState.updateAndGet { it?.let(transform) } ?: return
         editedState.value = true
+        scope.launch { graph.patchDrafts.save(PatchDraft(packageName, editor.selection(), editor.unused)) }
     }
 
     private fun edit(transform: (PatchEditor) -> PatchEditor) = editorState.update { it?.let(transform) }
