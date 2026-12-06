@@ -207,6 +207,9 @@ class PatchEditor private constructor(
         return choose(choice.copy(enable = choice.enable - texts + (wanted - byPreset), disable = choice.disable - texts + (byPreset - wanted)))
     }
 
+    /** Whether the SDK can plan [preset], so switching to it gets the user past [failure]. */
+    fun plans(preset: PatchPreset): Boolean = apply(preset).failure == null
+
     /** A source the app leaves out keeps its patches in the choice, so turning it back on restores them. */
     fun use(source: String, used: Boolean): PatchEditor =
         PatchEditor(bundles, if (used) unused - source else unused + source, app, installMethod, choice, values)
