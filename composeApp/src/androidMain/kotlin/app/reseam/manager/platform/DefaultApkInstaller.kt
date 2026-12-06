@@ -16,8 +16,15 @@ import java.io.File
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.withTimeoutOrNull
 
+internal const val ApkMimeType = "application/vnd.android.package-archive"
+
 class DefaultApkInstaller(private val context: Context) {
-    suspend fun install(file: File, base: File, type: String): ArtifactOutcome? {
+    /**
+     * Opens [file], an APK or a split set as one `.apks` file, in the user's installer app and waits for the app to
+     * install from it. [base] is the APK the installed app must match. Null when no app opens the file.
+     */
+    suspend fun install(file: File, base: File = file): ArtifactOutcome? {
+        val type = if (file.extension == "apks") "application/octet-stream" else ApkMimeType
         // Android 9, 10 and 13 read an archive's certificates only for GET_SIGNATURES, then fill signingInfo from them.
         @Suppress("DEPRECATION")
         val flags = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {

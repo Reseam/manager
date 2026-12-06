@@ -55,20 +55,18 @@ class AndroidInstaller(private val context: Context) : ArtifactAction {
     override suspend fun share(artifact: PlatformFile): Boolean {
         if (!artifact.exists()) throw Failure.OutputMissing()
         val file = if (artifact.isDirectory()) splitArchive(artifact) else File(artifact.path)
-        context.shareFile(file, "application/vnd.android.package-archive")
+        context.shareFile(file, ApkMimeType)
         return true
     }
 
     private suspend fun openInOtherApp(artifact: PlatformFile, apks: List<File>): ArtifactOutcome? {
         val installer = DefaultApkInstaller(context)
-        apks.singleOrNull()?.let { return installer.install(it, it, "application/vnd.android.package-archive") }
+        apks.singleOrNull()?.let { return installer.install(it) }
         val base = withContext(Dispatchers.IO) {
             openApkArchive(apks.first().path, apks.drop(1).map { it.path }).use { File(it.basePath) }
         }
         val archive = splitArchive(artifact)
-        val outcome = installer.install(archive, base, "application/octet-stream")
-        if (outcome == null) archive.delete()
-        return outcome
+        return installer.install(archive, base).also { if (it == null) archive.delete() }
     }
 
     private suspend fun splitArchive(artifact: PlatformFile): File {
