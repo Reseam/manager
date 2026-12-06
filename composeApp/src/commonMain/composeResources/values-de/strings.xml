@@ -413,7 +413,7 @@
     <string name="settings_installer_shizuku">Shizuku</string>
     <string name="settings_installer_shizuku_supporting">Installiert ohne Nachfrage, solange Shizuku läuft</string>
     <string name="settings_installer_other">Andere App</string>
-    <string name="settings_installer_other_supporting">Öffnet einzelne APKs in deiner Installer-App</string>
+    <string name="settings_installer_other_supporting">Öffnet APKs in deiner Installer-App. Ein Split-APK öffnet sich als eine .apks-Datei.</string>
     <string name="settings_updates">Updates</string>
     <string name="settings_requests">Patch anfragen</string>
     <string name="settings_manager_prereleases">Vorabversionen von Reseam Manager</string>

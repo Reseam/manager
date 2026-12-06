@@ -453,7 +453,7 @@
     <string name="settings_installer_shizuku">Shizuku</string>
     <string name="settings_installer_shizuku_supporting">Устанавливает без запроса, пока работает Shizuku</string>
     <string name="settings_installer_other">Другое приложение</string>
-    <string name="settings_installer_other_supporting">Открывает одиночные APK в вашем приложении-установщике</string>
+    <string name="settings_installer_other_supporting">Открывает APK в вашем приложении-установщике. Разделённый APK открывается как один файл .apks.</string>
     <string name="settings_updates">Обновления</string>
     <string name="settings_requests">Запросить патч</string>
     <string name="settings_manager_prereleases">Предварительные версии Reseam Manager</string>

@@ -413,7 +413,7 @@
     <string name="settings_installer_shizuku">Shizuku</string>
     <string name="settings_installer_shizuku_supporting">Shizuku चलने के दौरान बिना पूछे इंस्टॉल करता है</string>
     <string name="settings_installer_other">कोई और ऐप</string>
-    <string name="settings_installer_other_supporting">एकल APK को आपके इंस्टॉलर ऐप में खोलता है</string>
+    <string name="settings_installer_other_supporting">APK को आपके इंस्टॉलर ऐप में खोलता है। स्प्लिट APK एक .apks फ़ाइल के रूप में खुलता है।</string>
     <string name="settings_updates">अपडेट</string>
     <string name="settings_requests">पैच का अनुरोध करें</string>
     <string name="settings_manager_prereleases">Reseam Manager के प्री-रिलीज़</string>

@@ -393,7 +393,7 @@
     <string name="settings_installer_shizuku">Shizuku</string>
     <string name="settings_installer_shizuku_supporting">Shizuku 執行時無需詢問即可安裝</string>
     <string name="settings_installer_other">其他應用程式</string>
-    <string name="settings_installer_other_supporting">在你的安裝程式應用中開啟單一 APK</string>
+    <string name="settings_installer_other_supporting">在你的安裝程式應用中開啟 APK。分割 APK 會以單一 .apks 檔案開啟。</string>
     <string name="settings_updates">更新</string>
     <string name="settings_requests">申請修補程式</string>
     <string name="settings_manager_prereleases">Reseam Manager 搶先版</string>

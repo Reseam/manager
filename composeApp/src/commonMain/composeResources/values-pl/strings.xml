@@ -453,7 +453,7 @@
     <string name="settings_installer_shizuku">Shizuku</string>
     <string name="settings_installer_shizuku_supporting">Instaluje bez pytania, gdy działa Shizuku</string>
     <string name="settings_installer_other">Inna aplikacja</string>
-    <string name="settings_installer_other_supporting">Otwiera pojedyncze pliki APK w twojej aplikacji instalatora</string>
+    <string name="settings_installer_other_supporting">Otwiera pliki APK w twojej aplikacji instalatora. Podzielony plik APK otwiera się jako jeden plik .apks.</string>
     <string name="settings_updates">Aktualizacje</string>
     <string name="settings_requests">Zaproponuj łatkę</string>
     <string name="settings_manager_prereleases">Wersje przedpremierowe Reseam Manager</string>

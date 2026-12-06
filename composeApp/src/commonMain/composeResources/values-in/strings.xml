@@ -393,7 +393,7 @@
     <string name="settings_installer_shizuku">Shizuku</string>
     <string name="settings_installer_shizuku_supporting">Memasang tanpa bertanya selama Shizuku berjalan</string>
     <string name="settings_installer_other">Aplikasi lain</string>
-    <string name="settings_installer_other_supporting">Membuka APK tunggal di aplikasi pemasang Anda</string>
+    <string name="settings_installer_other_supporting">Membuka APK di aplikasi pemasang Anda. Split APK dibuka sebagai satu file .apks.</string>
     <string name="settings_updates">Update</string>
     <string name="settings_requests">Minta patch</string>
     <string name="settings_manager_prereleases">Pra-rilis Reseam Manager</string>

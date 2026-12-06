@@ -414,7 +414,7 @@
     <string name="settings_installer_shizuku">Shizuku</string>
     <string name="settings_installer_shizuku_supporting">Installe sans demander tant que Shizuku est actif</string>
     <string name="settings_installer_other">Une autre app</string>
-    <string name="settings_installer_other_supporting">Ouvre les APK uniques dans votre app d'installation</string>
+    <string name="settings_installer_other_supporting">Ouvre les APK dans votre app d'installation. Un APK divisé s’ouvre en un seul fichier .apks.</string>
     <string name="settings_updates">Mises à jour</string>
     <string name="settings_requests">Demander un patch</string>
     <string name="settings_manager_prereleases">Préversions de Reseam Manager</string>

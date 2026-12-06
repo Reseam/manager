@@ -393,7 +393,7 @@
     <string name="settings_installer_shizuku">Shizuku</string>
     <string name="settings_installer_shizuku_supporting">ติดตั้งโดยไม่ต้องถามขณะที่ Shizuku ทำงาน</string>
     <string name="settings_installer_other">แอปอื่น</string>
-    <string name="settings_installer_other_supporting">เปิด APK ไฟล์เดี่ยวในแอปติดตั้งของคุณ</string>
+    <string name="settings_installer_other_supporting">เปิด APK ในแอปติดตั้งของคุณ APK แบบแยกจะเปิดเป็นไฟล์ .apks ไฟล์เดียว</string>
     <string name="settings_updates">การอัปเดต</string>
     <string name="settings_requests">ขอแพตช์</string>
     <string name="settings_manager_prereleases">รุ่นก่อนเผยแพร่ของ Reseam Manager</string>
