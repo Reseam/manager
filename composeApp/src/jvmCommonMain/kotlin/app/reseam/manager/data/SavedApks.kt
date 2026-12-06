@@ -120,6 +120,7 @@ class SavedApkRepository(
         superseded.forEach { deleteFiles(it) }
     }
 
+    /** Saved APKs whose file is gone, so apps fall back to their listing for name and icon. */
     suspend fun dropMissing() {
         val missing = withContext(Dispatchers.IO) { store.state.value.apks.filterNot { PlatformFile(it.path).exists() } }
         if (missing.isEmpty()) return
