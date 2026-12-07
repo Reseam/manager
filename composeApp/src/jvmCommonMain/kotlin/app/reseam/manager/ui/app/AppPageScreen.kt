@@ -23,6 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.reseam.manager.PatchEditor
+import app.reseam.manager.data.CommunityBundle
 import app.reseam.manager.data.PatchedAppKey
 import app.reseam.manager.resources.*
 import app.reseam.manager.ui.HumanCheckSheet
@@ -45,6 +46,8 @@ import app.reseam.manager.ui.updateAction
 import app.reseam.manager.ui.versionLabel
 import org.jetbrains.compose.resources.stringResource
 
+private data class AskedSources(val editor: PatchEditor, val addable: Map<String, CommunityBundle>)
+
 @Composable
 fun AppPageScreen(viewModel: AppPageViewModel, onBack: () -> Unit, onSelectPatches: () -> Unit, onRun: (Route.Run) -> Unit, onCrashes: (PatchedAppKey) -> Unit) {
     val session = viewModel.session
@@ -64,8 +67,9 @@ fun AppPageScreen(viewModel: AppPageViewModel, onBack: () -> Unit, onSelectPatch
     val crashes by viewModel.crashes.collectAsStateWithLifecycle()
     val addable by session.addable.collectAsStateWithLifecycle()
     val addingSources by viewModel.addingSources.collectAsStateWithLifecycle()
-    // The patch choice as it was when Patch was tapped, so the list stays put while its sources are added.
-    var neededSources by remember { mutableStateOf<PatchEditor?>(null) }
+    // The patch choice and the listed sources as they were when Patch was tapped, so the dialog stays put while its sources are added:
+    // an added source leaves the listed ones, while a listing that loads later still shows.
+    var neededSources by remember { mutableStateOf<AskedSources?>(null) }
     var choosingSource by remember { mutableStateOf(false) }
     var removing by remember { mutableStateOf<PatchedAppKey?>(null) }
     var checking by remember { mutableStateOf<String?>(null) }
@@ -106,8 +110,9 @@ fun AppPageScreen(viewModel: AppPageViewModel, onBack: () -> Unit, onSelectPatch
                     Button(
                         label = stringResource(if (builds.isNotEmpty()) Res.string.app_patch_again else Res.string.app_patch),
                         onClick = {
-                            if (editor?.waiting?.isNotEmpty() == true) {
-                                neededSources = editor
+                            val waiting = editor?.takeIf { it.waiting.isNotEmpty() }
+                            if (waiting != null) {
+                                neededSources = AskedSources(waiting, addable)
                             } else {
                                 askRunPermissions()
                                 viewModel.run()?.let(onRun)
@@ -141,8 +146,8 @@ fun AppPageScreen(viewModel: AppPageViewModel, onBack: () -> Unit, onSelectPatch
     if (stopped && error != null) UpdateStoppedDialog(shown, error, onRetry = viewModel::startUpdate, onDismiss = { stopped = false })
     neededSources?.let { asked ->
         NeededSourcesDialog(
-            editor = asked,
-            addable = addable,
+            editor = asked.editor,
+            addable = asked.addable + addable,
             adding = addingSources,
             onAdd = {
                 askRunPermissions()
