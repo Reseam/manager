@@ -1,5 +1,6 @@
 package app.reseam.manager.data
 
+import app.reseam.manager.platform.Transfer
 import io.github.vinceglb.filekit.FileKit
 import io.github.vinceglb.filekit.PlatformFile
 import io.github.vinceglb.filekit.dialogs.FileKitType
@@ -27,8 +28,14 @@ sealed interface SourceInput {
 sealed interface SourceImport {
     val session: Long
 
-    /** [checking] is the input being read; [failure] is why the last one couldn't be added. */
-    data class Entering(override val session: Long, val link: String = "", val checking: SourceInput? = null, val failure: ImportFailure? = null) : SourceImport
+    /** [checking] is the input being read, with [transfer] the download of its bundle so far; [failure] is why the last one couldn't be added. */
+    data class Entering(
+        override val session: Long,
+        val link: String = "",
+        val checking: SourceInput? = null,
+        val transfer: Transfer? = null,
+        val failure: ImportFailure? = null,
+    ) : SourceImport
 
     /** [replacing] is the same publisher's copy added from a file or link, which this one replaces. */
     data class Reviewing(override val session: Long, val input: SourceInput, val staged: StagedBundle, val replacing: Bundle?, val saving: Boolean = false) : SourceImport
@@ -78,13 +85,16 @@ class SourceImports(private val scope: CoroutineScope, private val bundles: Bund
     /** A source that already updates on its own is shown as added, before its bundle is downloaded when its index names the key. */
     private suspend fun review(session: Long, input: SourceInput): SourceImport {
         fun following(key: String) = bundles.installed().firstOrNull { it.id == key && it.followsUpdates }
+        fun progress(transfer: Transfer) = state.update { current ->
+            if (current is SourceImport.Entering && current.session == session && current.checking != null) current.copy(transfer = transfer) else current
+        }
         val staged = when (input) {
             is SourceInput.File -> bundles.stageFile(input.file)
             is SourceInput.Link -> when (val target = bundles.resolveLink(input.url)) {
                 is LinkTarget.Bundle -> target.staged
                 is LinkTarget.Index -> {
                     following(target.link.index.signer)?.let { return SourceImport.Present(session, it) }
-                    bundles.stageIndex(target.link)
+                    bundles.stageIndex(target.link, ::progress)
                 }
             }
         }

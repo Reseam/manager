@@ -2,6 +2,7 @@ package app.reseam.manager.ui.settings
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.selection.SelectionContainer
@@ -26,6 +27,7 @@ import app.reseam.manager.resources.*
 import app.reseam.manager.ui.components.Button
 import app.reseam.manager.ui.components.Chevron
 import app.reseam.manager.ui.components.DialogAction
+import app.reseam.manager.ui.components.DownloadProgress
 import app.reseam.manager.ui.components.ExternalMark
 import app.reseam.manager.ui.components.GroupedItem
 import app.reseam.manager.ui.components.Icons
@@ -87,7 +89,10 @@ fun SourceReviewScreen(viewModel: SourceReviewViewModel, onBack: () -> Unit, onO
             is SourceImport.Entering -> {
                 val failure = current.failure
                 if (failure == null) {
-                    item { Loading() }
+                    item {
+                        val transfer = current.transfer
+                        if (transfer == null) Loading() else DownloadProgress(transfer, Modifier.fillMaxWidth().padding(Space.xxl))
+                    }
                 } else {
                     item {
                         StateMessage(Icons.CircleAlert, stringResource(Res.string.sources_review_failed), failure.describe(), action = DialogAction(stringResource(Res.string.try_again), viewModel::retry))

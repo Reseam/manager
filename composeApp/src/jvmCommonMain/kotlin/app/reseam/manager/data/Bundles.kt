@@ -269,7 +269,7 @@ class BundleRepository(
         source: UpdateSource,
         trust: Trust,
         notes: List<ReleaseNote> = emptyList(),
-        onProgress: (Transfer) -> Unit = {},
+        onProgress: (Transfer) -> Unit,
     ): StagedBundle {
         val file = stagingFile()
         try {
@@ -286,9 +286,9 @@ class BundleRepository(
         return staged
     }
 
-    suspend fun stageIndex(link: IndexLink): StagedBundle {
+    suspend fun stageIndex(link: IndexLink, onProgress: (Transfer) -> Unit): StagedBundle {
         val release = link.index.latest(prereleases = false)
-        return stageRelease(link.index.bundle.name, release, link.index.signer, UpdateSource.Index(link.url, release.version), trust())
+        return stageRelease(link.index.bundle.name, release, link.index.signer, UpdateSource.Index(link.url, release.version), trust(), onProgress = onProgress)
     }
 
     /** Reads what a shared link points at: a bundle, staged at once, or a publisher index, from the link or from a repository page's latest release. */
@@ -356,10 +356,10 @@ class BundleRepository(
     }
 
     /** Adds the source at [link] when it is signed by [key], the key the user saw before choosing to add it. */
-    suspend fun add(link: String, key: String) {
+    suspend fun add(link: String, key: String, onProgress: (Transfer) -> Unit) {
         val staged = when (val target = resolveLink(link)) {
             is LinkTarget.Bundle -> target.staged
-            is LinkTarget.Index -> stageIndex(target.link)
+            is LinkTarget.Index -> stageIndex(target.link, onProgress)
         }
         if (staged.metadata.publicKey != key) {
             discard(staged)

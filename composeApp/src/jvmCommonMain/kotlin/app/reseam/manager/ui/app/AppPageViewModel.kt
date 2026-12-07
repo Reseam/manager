@@ -10,6 +10,7 @@ import app.reseam.manager.data.SavedApk
 import app.reseam.manager.platform.ArtifactAction
 import app.reseam.manager.platform.InstalledApp
 import app.reseam.manager.platform.InstalledApps
+import app.reseam.manager.platform.Transfer
 import app.reseam.manager.sdk.text
 import app.reseam.manager.ui.ArtifactTasks
 import app.reseam.manager.ui.ShownUpdate
@@ -45,6 +46,9 @@ sealed interface MountStatus {
 
 /** What the device says about a patched build. */
 data class BuildStatus(val outputExists: Boolean = false, val installed: Boolean = false, val mount: MountStatus = MountStatus.Checking)
+
+/** Adding the sources waiting patches need, with the download of the one being added. */
+data class AddingSources(val transfer: Transfer? = null)
 
 data class BuildState(val app: PatchedApp, val status: BuildStatus)
 
@@ -100,10 +104,10 @@ class AppPageViewModel(private val graph: AppGraph, val session: PatchSession) :
         viewModelScope.launch { refresh() }
     }
 
-    private val addingState = MutableStateFlow(false)
+    private val addingState = MutableStateFlow<AddingSources?>(null)
 
     /** The sources the waiting patches need are being added or turned on, before the run starts. */
-    val addingSources: StateFlow<Boolean> = addingState.asStateFlow()
+    val addingSources: StateFlow<AddingSources?> = addingState.asStateFlow()
 
     /**
      * Adds the community sources and turns on the left-out ones that the waiting patches need, then starts the run once
@@ -114,18 +118,18 @@ class AppPageViewModel(private val graph: AppGraph, val session: PatchSession) :
         val addable = session.addable.value
         val sources = editor.neededSources.keys.filter { editor.unusedSource(it) != null || it in addable }.toSet()
         viewModelScope.launch {
-            addingState.value = true
+            addingState.value = AddingSources()
             try {
                 graph.notices.attempt {
                     for (name in sources) {
                         val unused = editor.unusedSource(name)
-                        if (unused != null) session.use(unused.id, true) else addable.getValue(name).let { graph.bundles.add(it.indexUrl, it.publicKey) }
+                        if (unused != null) session.use(unused.id, true) else addable.getValue(name).let { graph.bundles.add(it.indexUrl, it.publicKey) { transfer -> addingState.value = AddingSources(transfer) } }
                     }
                 } ?: return@launch
                 session.editor.filterNotNull().first { current -> current.waiting.none { row -> row.missingSources.any(sources::contains) } }
                 run()?.let(onRun) ?: onOptionsNeeded()
             } finally {
-                addingState.value = false
+                addingState.value = null
             }
         }
     }

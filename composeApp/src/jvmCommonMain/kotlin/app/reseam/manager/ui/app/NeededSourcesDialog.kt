@@ -16,6 +16,7 @@ import app.reseam.manager.data.CommunityBundle
 import app.reseam.manager.resources.*
 import app.reseam.manager.ui.components.Dialog
 import app.reseam.manager.ui.components.DialogAction
+import app.reseam.manager.ui.components.DownloadProgress
 import app.reseam.manager.ui.components.Icons
 import app.reseam.manager.ui.components.Spinner
 import app.reseam.manager.ui.fingerprint
@@ -32,7 +33,7 @@ import org.jetbrains.compose.resources.stringResource
 fun NeededSourcesDialog(
     editor: PatchEditor,
     addable: Map<String, CommunityBundle>,
-    adding: Boolean,
+    adding: AddingSources?,
     onAdd: () -> Unit,
     onWithout: () -> Unit,
     onDismiss: () -> Unit,
@@ -42,18 +43,21 @@ fun NeededSourcesDialog(
     Dialog(
         headline = stringResource(Res.string.sources_needed_title),
         icon = Icons.Layers,
-        onDismiss = { if (!adding) onDismiss() },
+        onDismiss = { if (adding == null) onDismiss() },
         actions = listOfNotNull(
-            DialogAction(stringResource(Res.string.sources_needed_without), onWithout, enabled = !adding && editor.enabled.isNotEmpty()),
+            DialogAction(stringResource(Res.string.sources_needed_without), onWithout, enabled = adding == null && editor.enabled.isNotEmpty()),
             DialogAction(
                 stringResource(if (usable.any { it in addable }) Res.string.sources_needed_add else Res.string.sources_needed_use),
                 onAdd,
-                enabled = !adding,
+                enabled = adding == null,
             ).takeIf { usable.isNotEmpty() },
         ),
     ) {
         needed.forEach { (name, rows) -> NeededSource(name, rows, addable[name], editor.unusedSource(name) != null) }
-        if (adding) {
+        val transfer = adding?.transfer
+        if (transfer != null) {
+            DownloadProgress(transfer, Modifier.fillMaxWidth())
+        } else if (adding != null) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.sm), verticalAlignment = Alignment.CenterVertically) {
                 Spinner(Modifier.size(Sizes.iconSm), color = MaterialTheme.colorScheme.primary)
                 Text(stringResource(Res.string.sources_needed_adding), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)

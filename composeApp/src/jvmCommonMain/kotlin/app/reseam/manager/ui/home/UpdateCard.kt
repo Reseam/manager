@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
@@ -15,7 +14,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.platform.LocalUriHandler
 import app.reseam.manager.ManagerVersion
 import app.reseam.manager.data.Bundle
@@ -32,6 +30,7 @@ import app.reseam.manager.ui.components.Button
 import app.reseam.manager.ui.components.ButtonSize
 import app.reseam.manager.ui.components.ButtonStyle
 import app.reseam.manager.ui.components.MediaPreview
+import app.reseam.manager.ui.components.ProgressBar
 import app.reseam.manager.ui.components.IconButton
 import app.reseam.manager.ui.components.Icons
 import app.reseam.manager.ui.components.ItemText
@@ -83,15 +82,6 @@ fun BundleUpdateCard(update: BundleUpdate, modifier: Modifier = Modifier) {
         modifier = modifier,
         below = { ProgressBar((phase as? BundleUpdatePhase.Downloading)?.transfer?.fraction) },
     )
-}
-
-@Composable
-private fun ProgressBar(fraction: Float?) {
-    if (fraction == null) {
-        LinearProgressIndicator(Modifier.fillMaxWidth(), strokeCap = StrokeCap.Round)
-    } else {
-        LinearProgressIndicator(progress = { fraction }, modifier = Modifier.fillMaxWidth(), strokeCap = StrokeCap.Round)
-    }
 }
 
 @Composable

@@ -16,6 +16,7 @@ import app.reseam.manager.data.SourceInput
 import app.reseam.manager.resources.*
 import app.reseam.manager.ui.components.Button
 import app.reseam.manager.ui.components.ButtonStyle
+import app.reseam.manager.ui.components.DownloadProgress
 import app.reseam.manager.ui.components.Icons
 import app.reseam.manager.ui.components.Sheet
 import app.reseam.manager.ui.components.TextField
@@ -91,6 +92,7 @@ private fun EnterSource(state: SourceImport.Entering, viewModel: AddSourceViewMo
         enabled = state.checking == null,
         loading = state.checking is SourceInput.File,
     )
+    state.transfer?.let { DownloadProgress(it, Modifier.fillMaxWidth()) }
 }
 
 /** A source that can't load is new to the user, so the message says who can fix it rather than asking them to update it. */

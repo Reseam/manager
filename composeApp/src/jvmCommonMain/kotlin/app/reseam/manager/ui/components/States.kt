@@ -9,20 +9,26 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
+import app.reseam.manager.platform.Transfer
+import app.reseam.manager.ui.downloadProgress
 import app.reseam.manager.ui.theme.Borders
 import app.reseam.manager.ui.theme.Sizes
 import app.reseam.manager.ui.theme.Space
@@ -35,6 +41,25 @@ fun StateMessage(icon: ImageVector, title: String, body: String?, modifier: Modi
             ItemText(title, body, titleStyle = MaterialTheme.typography.titleMedium, centered = true)
             if (action != null) Button(action.label, action.onClick, style = ButtonStyle.Tonal, size = ButtonSize.Medium)
         }
+    }
+}
+
+/** An indeterminate bar until [fraction] is known. */
+@Composable
+fun ProgressBar(fraction: Float?, modifier: Modifier = Modifier) {
+    if (fraction == null) {
+        LinearProgressIndicator(modifier.fillMaxWidth(), strokeCap = StrokeCap.Round)
+    } else {
+        LinearProgressIndicator(progress = { fraction }, modifier = modifier.fillMaxWidth(), strokeCap = StrokeCap.Round)
+    }
+}
+
+/** The bytes downloaded so far, of the total when the server sends it, over a bar. */
+@Composable
+fun DownloadProgress(transfer: Transfer, modifier: Modifier = Modifier) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(Space.sm)) {
+        Text(downloadProgress(transfer), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        ProgressBar(transfer.fraction)
     }
 }
 
