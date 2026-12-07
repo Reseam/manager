@@ -3,9 +3,11 @@ package app.reseam.manager.ui.components
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -30,11 +32,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.SubcomposeLayout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
@@ -146,17 +148,19 @@ fun BottomBarLayout(
 @Composable
 private fun BottomBar(margin: Dp, content: @Composable RowScope.() -> Unit) {
     val surface = MaterialTheme.colorScheme.surface
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .drawBehind {
-                val fade = Space.xl5.toPx() / size.height
-                drawRect(Brush.verticalGradient(0f to Color.Transparent, fade to surface, 1f to surface))
-            }
-            .padding(start = margin, end = margin, top = Space.xl5, bottom = Space.lg)
-            .windowInsetsPadding(WindowInsets.navigationBars.union(WindowInsets.ime)),
-        horizontalArrangement = Arrangement.spacedBy(Space.md),
-        verticalAlignment = Alignment.Bottom,
-        content = content,
-    )
+    Column(Modifier.fillMaxWidth()) {
+        Spacer(Modifier.fillMaxWidth().height(Space.xl5).background(Brush.verticalGradient(listOf(Color.Transparent, surface))))
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(surface)
+                // A hit target, so taps on the bar don't reach the rows scrolled under it; the fade above still passes them.
+                .pointerInput(Unit) {}
+                .padding(start = margin, end = margin, bottom = Space.lg)
+                .windowInsetsPadding(WindowInsets.navigationBars.union(WindowInsets.ime)),
+            horizontalArrangement = Arrangement.spacedBy(Space.md),
+            verticalAlignment = Alignment.Bottom,
+            content = content,
+        )
+    }
 }
