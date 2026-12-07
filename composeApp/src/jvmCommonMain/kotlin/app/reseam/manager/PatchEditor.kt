@@ -5,6 +5,7 @@ import app.reseam.manager.data.PatchedApp
 import app.reseam.manager.sdk.declared
 import app.reseam.manager.sdk.parse
 import app.reseam.manager.sdk.reference
+import app.reseam.manager.sdk.runs
 import app.reseam.manager.sdk.sortedByName
 import app.reseam.manager.sdk.text
 import app.reseam.manager.sdk.universal
@@ -39,7 +40,7 @@ data class PatchRow(
     val compatible: Boolean get() = planned.incompatibility == null
 
     /** The run will execute the patch, chosen or needed by a chosen one. */
-    val enabled: Boolean get() = planned.run == PlannedRun.Runs || planned.run is PlannedRun.Unmountable
+    val enabled: Boolean get() = planned.runs
 
     /** The options the patch needs a valid value for before it can run. */
     val neededOptions: List<OptionDeclaration>
@@ -174,8 +175,17 @@ class PatchEditor private constructor(
     /** The source named [name] that the app's builds leave out. */
     fun unusedSource(name: String): PatchSource? = sources.firstOrNull { it.name == name && !it.used }
 
-    /** The rows of the chosen patches that need [row]. */
-    fun requiredBy(row: PatchRow): List<PatchRow> = rows.filter { it.reference in row.planned.requiredBy }
+    /** The running patches that need each patch, hidden ones included, so a chain through a hidden patch is followed. */
+    private val dependentsOf: Map<PatchRef, List<PatchRef>> by lazy {
+        planned?.patches.orEmpty().filter { it.runs }
+            .flatMap { patch -> metadata.getValue(patch.patch).spec.dependencies.map { it to patch.patch } }
+            .groupBy({ it.first }, { it.second })
+    }
+
+    private val rowOf: Map<PatchRef, PatchRow> by lazy { rows.associateBy { it.reference } }
+
+    /** The rows of the running patches that need [row], directly or through other patches, nearest first: turning it off turns them off. */
+    fun requiredBy(row: PatchRow): List<PatchRow> = (dependents(row.reference) - row.reference).mapNotNull(rowOf::get)
 
     /**
      * Turning a patch on also lifts the turn-off of the patches it needs, which the run would otherwise refuse it for;
@@ -240,10 +250,7 @@ class PatchEditor private constructor(
     private fun dependents(reference: PatchRef): Set<PatchRef> {
         val found = linkedSetOf(reference)
         val pending = ArrayDeque(listOf(reference))
-        while (pending.isNotEmpty()) {
-            val next = pending.removeFirst()
-            enabled.filter { next in it.meta.spec.dependencies && found.add(it.reference) }.forEach { pending += it.reference }
-        }
+        while (pending.isNotEmpty()) dependentsOf[pending.removeFirst()].orEmpty().filter(found::add).forEach(pending::add)
         return found
     }
 
