@@ -5,6 +5,8 @@ import app.reseam.sdk.PublishedRelease
 import app.reseam.sdk.ReleaseIndex
 import app.reseam.sdk.SdkError
 import app.reseam.sdk.decodeReleaseIndex
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonNamingStrategy
@@ -31,9 +33,9 @@ fun ReleaseIndex.latest(prereleases: Boolean): PublishedRelease =
 fun officialIndexUrl(serverUrl: String): String = "${serverUrl.trimEnd('/')}/$IndexFileName"
 
 suspend fun fetchManagerReleases(serverUrl: String): List<PublishedRelease> =
-    decodeReleaseIndex(httpGetText("${serverUrl.trimEnd('/')}/manager.json")).releases
+    withContext(Dispatchers.Default) { decodeReleaseIndex(httpGetText("${serverUrl.trimEnd('/')}/manager.json")).releases }
 
-suspend fun fetchBundleIndex(url: String): ReleaseIndex = parseBundleIndex(url, httpGetText(url))
+suspend fun fetchBundleIndex(url: String): ReleaseIndex = withContext(Dispatchers.Default) { parseBundleIndex(url, httpGetText(url)) }
 
 /** Where GitHub, Forgejo and Gitea, then GitLab serve a file from a repository's latest release, tried for a pasted repository page. */
 fun latestIndexLinks(page: HttpUrl): List<String> {

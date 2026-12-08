@@ -2,9 +2,11 @@ package app.reseam.manager.data
 
 import app.reseam.manager.platform.httpGetText
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 
 /** A patch source the community organization lists, as the update server's `/v1/community` returns it. */
@@ -45,7 +47,7 @@ class CommunityRepository(private val settings: SettingsRepository) {
     suspend fun refresh() {
         if (feedState.value is CommunityFeed.Failed) feedState.value = CommunityFeed.Loading
         feedState.value = try {
-            CommunityFeed.Loaded(ApiJson.decodeFromString(httpGetText("$serverUrl/v1/community")))
+            CommunityFeed.Loaded(withContext(Dispatchers.Default) { ApiJson.decodeFromString<List<CommunityBundle>>(httpGetText("$serverUrl/v1/community")) })
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (error: Exception) {
@@ -58,8 +60,9 @@ class CommunityRepository(private val settings: SettingsRepository) {
         if (feedState.value !is CommunityFeed.Loaded) refresh()
     }
 
-    suspend fun readme(slug: String): String? =
+    suspend fun readme(slug: String): String? = withContext(Dispatchers.Default) {
         ApiJson.decodeFromString<CommunityDetail>(httpGetText("$serverUrl/v1/community/$slug")).readme?.let(::readmeMarkdown)
+    }
 }
 
 private val HtmlTag = Regex("<[^>]*>")

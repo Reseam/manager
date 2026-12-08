@@ -15,13 +15,19 @@ import kotlin.time.Duration.Companion.days
 import kotlin.time.ExperimentalTime
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 
 private val NamedMaxAge = 7.days
 private val UnnamedMaxAge = 1.days
+private const val IconDownloadsAtOnce = 4
 
 /** A name and icon for an app the user has no copy of. */
 @Serializable
@@ -49,8 +55,13 @@ class AppListings(
             now - (library.checkedAtEpochMs[packageName] ?: 0) > maxAge.inWholeMilliseconds
         }
         if (due.isEmpty()) return
-        val named = downloader.apps(due).mapValues { (packageName, info) ->
-            AppListing(info.name, info.icon?.let { storeIcon(it) } ?: library.apps[packageName]?.iconPath)
+        val found = downloader.apps(due)
+        val slots = Semaphore(IconDownloadsAtOnce)
+        val icons = coroutineScope {
+            found.values.mapNotNull { it.icon }.distinct().map { url -> async { url to slots.withPermit { storeIcon(url) } } }.awaitAll().toMap()
+        }
+        val named = found.mapValues { (packageName, info) ->
+            AppListing(info.name, info.icon?.let { icons[it] } ?: library.apps[packageName]?.iconPath)
         }
         val next = store.update {
             it.copy(
