@@ -2,7 +2,6 @@ package app.reseam.manager.ui.app
 
 import app.reseam.manager.AppGraph
 import app.reseam.manager.PatchEditor
-import app.reseam.manager.data.AndroidFit
 import app.reseam.manager.data.AppSource
 import app.reseam.manager.data.CommunityBundle
 import app.reseam.manager.data.Fit
@@ -28,13 +27,16 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.takeWhile
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.flow.updateAndGet
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * Starts from the version most patches support that runs on the device, never the installed copy: it may already be
@@ -52,8 +54,6 @@ class PatchSession(private val graph: AppGraph, val packageName: String, picked:
     val versions: StateFlow<List<VersionOption>> = combine(catalogVersions, graph.androidRequirements.known) { options, known ->
         graph.androidRequirements.fit(packageName, options, known)
     }.stateIn(scope, SharingStarted.Eagerly, emptyList())
-
-    private val checked = MutableStateFlow(false)
 
     private val sourceState = MutableStateFlow(picked)
 
@@ -97,19 +97,16 @@ class PatchSession(private val graph: AppGraph, val packageName: String, picked:
             edit { it.mount(mountState.value) }
         }
         scope.launch {
-            catalogVersions.collectLatest { options ->
-                graph.androidRequirements.check(packageName, options.mapNotNull { it.versionName })
-                checked.value = true
-            }
+            catalogVersions.collectLatest { options -> graph.androidRequirements.check(packageName, options.mapNotNull { it.versionName }) }
         }
         scope.launch {
-            if (sourceState.value != null) return@launch
-            val options = combine(versions, checked, ::Pair)
-                .first { (options, checked) -> options.isNotEmpty() && (checked || options.first().android != AndroidFit.Unknown) }
-                .first
-            val recommended = options.first().versionName
-            val saved = graph.savedApks.apks.first().preferredFor(packageName, recommended)
-            sourceState.update { it ?: saved?.let { apk -> AppSource.Saved(apk.id, apk.versionName) } ?: AppSource.Download(recommended) }
+            var recommended: AppSource? = null
+            versions.filter { it.isNotEmpty() }
+                .map { it.first().versionName }
+                .distinctUntilChanged()
+                .map { version -> graph.savedApks.apks.first().preferredFor(packageName, version)?.let { AppSource.Saved(it.id, it.versionName) } ?: AppSource.Download(version) }
+                .takeWhile { sourceState.compareAndSet(recommended, it) }
+                .collect { recommended = it }
         }
         scope.launch {
             val build = graph.patchedApps.builds(packageName).first().maxByOrNull { it.patchedAtEpochMs }
@@ -118,9 +115,11 @@ class PatchSession(private val graph: AppGraph, val packageName: String, picked:
             combine(graph.bundles.active.filterNotNull(), sourceState.filterNotNull().map { it.versionName }.distinctUntilChanged()) { patches, version -> patches to version }
                 .collect { (patches, version) ->
                     val allowed = graph.settings.settings.value.allowIncompatiblePatches
-                    val editor = graph.patchDrafts.of(packageName)?.let { PatchEditor.of(it, patches, version, allowed) }
+                    val draft = graph.patchDrafts.of(packageName)
+                    fun open() = (draft?.let { PatchEditor.of(it, patches, version, allowed) }
                         ?: build?.let { PatchEditor.of(it, patches, version, allowed) }
-                        ?: PatchEditor.from(patches, packageName, version, allowed)
+                        ?: PatchEditor.from(patches, packageName, version, allowed)).mount(mountState.value)
+                    val editor = if (editorState.value == null) withContext(Dispatchers.Default) { open().also { it.listed } } else open()
                     editorState.value = editor.mount(mountState.value)
                 }
         }
