@@ -16,16 +16,19 @@ import app.reseam.manager.ui.components.AppLook
 import app.reseam.manager.ui.nav.Route
 import app.reseam.manager.ui.shownUpdates
 import io.github.vinceglb.filekit.PlatformFile
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class HomeViewModel(private val graph: AppGraph) : ViewModel() {
@@ -43,12 +46,12 @@ class HomeViewModel(private val graph: AppGraph) : ViewModel() {
 
     val canShowAll: Boolean = graph.installedApps != null
 
-    private val library = combine(graph.patchedApps.apps, graph.bundles.catalog, graph.savedApks.apks, graph.appListings.listings, graph.androidRequirements.known, ::HomeLibrarySources)
+    private val library = combine(graph.patchedApps.apps, graph.catalog, graph.savedApks.apks, graph.appListings.listings, graph.androidRequirements.known, ::HomeLibrarySources)
         .mapLatest { homeLibrary(it, graph.installedApps, graph.androidRequirements) }
 
     val state: StateFlow<HomeState> = combine(library, everything, showingOthers, queryState) { library, everything, showing, query ->
         library ?: return@combine HomeState()
-        val others = everything?.takeIf { showing }?.filter { it.packageName !in library.known }?.sortedBy { it.name.lowercase() }?.map { HomeApp(AppLook(it.name, it.packageName), it.versionName) }
+        val others = everything?.takeIf { showing }?.filter { it.packageName !in library.known }?.map { HomeApp(AppLook(it.name, it.packageName), it.versionName) }
         HomeState(
             loaded = true,
             noPatches = library.noPatches,
@@ -58,7 +61,7 @@ class HomeViewModel(private val graph: AppGraph) : ViewModel() {
             universal = library.universal,
             others = others?.matching(query) { it.look },
         )
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeState())
+    }.flowOn(Dispatchers.Default).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeState())
 
     val update: StateFlow<ManagerUpdate?> = graph.managerUpdates.update
 
@@ -91,7 +94,8 @@ class HomeViewModel(private val graph: AppGraph) : ViewModel() {
         showingOthers.value = true
         if (everything.value != null) return
         viewModelScope.launch {
-            everything.value = graph.notices.attempt { graph.installedApps?.all().orEmpty() }.orEmpty()
+            val apps = graph.notices.attempt { graph.installedApps?.all().orEmpty() }.orEmpty()
+            everything.value = withContext(Dispatchers.Default) { apps.sortedBy { it.name.lowercase() } }
         }
     }
 

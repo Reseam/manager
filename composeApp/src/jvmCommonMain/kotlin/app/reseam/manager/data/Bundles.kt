@@ -31,6 +31,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.getAndUpdate
@@ -128,10 +129,11 @@ class BundleRepository(
 
     val patches: StateFlow<Map<String, List<PatchMetadata>>?> get() = patchesState
 
+    /** Library writes that leave the enabled sources as they were, such as dismissing What's New, don't reach [active]. */
+    private val enabledIds = library.map { library -> library.bundles.filter { it.enabled }.map { it.id }.toSet() }.distinctUntilChanged()
+
     /** Patches of enabled sources, the ones offered when patching. */
-    val active: Flow<Map<String, List<PatchMetadata>>?> get() = combine(patchesState, library) { patches, library ->
-        patches?.filterKeys { id -> library.bundles.any { it.id == id && it.enabled } }
-    }
+    val active: Flow<Map<String, List<PatchMetadata>>?> get() = combine(patchesState, enabledIds) { patches, enabled -> patches?.filterKeys { it in enabled } }
     val catalog: Flow<Catalog?> get() = active.map { it?.let { patches -> Catalog.of(patches, official?.id) } }
 
     val official: Bundle? get() = installed().firstOrNull { it.official }

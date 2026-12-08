@@ -16,14 +16,14 @@ class AndroidInstalledApps(private val context: Context) : InstalledApps {
 
     override suspend fun all(): List<InstalledApp> = withContext(Dispatchers.IO) {
         val pm = context.packageManager
-        val apps = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            pm.getInstalledApplications(PackageManager.ApplicationInfoFlags.of(0))
+        val packages = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            pm.getInstalledPackages(PackageManager.PackageInfoFlags.of(0))
         } else {
             @Suppress("DEPRECATION")
-            pm.getInstalledApplications(0)
+            pm.getInstalledPackages(0)
         }
-        apps.filter { it.packageName != context.packageName && it.isUserVisible() }
-            .mapNotNull { pm.packageInfoOrNull(it.packageName)?.toInstalledApp() }
+        packages.filter { it.packageName != context.packageName && it.applicationInfo?.isUserVisible() == true }
+            .mapNotNull { it.toInstalledApp() }
     }
 
     override fun launch(packageName: String) {
