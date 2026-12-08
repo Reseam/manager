@@ -226,7 +226,10 @@ class PatchEditor private constructor(
 
     fun allow(allowed: Boolean): PatchEditor = choose(choice.copy(ignoreVersions = allowed))
 
-    fun mount(mount: Boolean): PatchEditor = PatchEditor(bundles, unused, app, if (mount) InstallMethod.MOUNT else InstallMethod.INSTALL, choice, values)
+    fun mount(mount: Boolean): PatchEditor {
+        val method = if (mount) InstallMethod.MOUNT else InstallMethod.INSTALL
+        return if (method == installMethod) this else PatchEditor(bundles, unused, app, method, choice, values)
+    }
 
     /** What a run takes: the choice, with the options the user set on the patches it takes up. */
     fun selection(): PatchSelection {
