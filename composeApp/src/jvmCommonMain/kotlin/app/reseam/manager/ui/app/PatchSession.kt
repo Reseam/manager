@@ -18,6 +18,7 @@ import app.reseam.sdk.PatchPreset
 import app.reseam.sdk.PatchRef
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -36,6 +37,8 @@ import kotlinx.coroutines.flow.takeWhile
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.flow.updateAndGet
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
 /**
@@ -49,7 +52,7 @@ class PatchSession(private val graph: AppGraph, val packageName: String, picked:
     private val appState = MutableStateFlow(AppLook(packageName, packageName))
     val app: StateFlow<AppLook> = appState.asStateFlow()
 
-    private val catalogVersions = graph.bundles.catalog.filterNotNull().map { it.versions(packageName) }
+    private val catalogVersions = graph.catalog.filterNotNull().map { it.versions(packageName) }
 
     val versions: StateFlow<List<VersionOption>> = combine(catalogVersions, graph.androidRequirements.known) { options, known ->
         graph.androidRequirements.fit(packageName, options, known)
@@ -62,6 +65,9 @@ class PatchSession(private val graph: AppGraph, val packageName: String, picked:
     private val editorState = MutableStateFlow<PatchEditor?>(null)
 
     val editor: StateFlow<PatchEditor?> = editorState.asStateFlow()
+
+    /** Held while the editor is built or an edit plans, so neither overwrites the other. */
+    private val editing = Mutex()
 
     private val editedState = MutableStateFlow(picked != null)
 
@@ -114,13 +120,16 @@ class PatchSession(private val graph: AppGraph, val packageName: String, picked:
             if (graph.patchDrafts.of(packageName) != null) editedState.value = true
             combine(graph.bundles.active.filterNotNull(), sourceState.filterNotNull().map { it.versionName }.distinctUntilChanged()) { patches, version -> patches to version }
                 .collect { (patches, version) ->
-                    val allowed = graph.settings.settings.value.allowIncompatiblePatches
-                    val draft = graph.patchDrafts.of(packageName)
-                    fun open() = (draft?.let { PatchEditor.of(it, patches, version, allowed) }
-                        ?: build?.let { PatchEditor.of(it, patches, version, allowed) }
-                        ?: PatchEditor.from(patches, packageName, version, allowed)).mount(mountState.value)
-                    val editor = if (editorState.value == null) withContext(Dispatchers.Default) { open().also { it.listed } } else open()
-                    editorState.value = editor.mount(mountState.value)
+                    editing.withLock {
+                        val allowed = graph.settings.settings.value.allowIncompatiblePatches
+                        val draft = graph.patchDrafts.of(packageName)
+                        val editor = withContext(Dispatchers.Default) {
+                            (draft?.let { PatchEditor.of(it, patches, version, allowed) }
+                                ?: build?.let { PatchEditor.of(it, patches, version, allowed) }
+                                ?: PatchEditor.from(patches, packageName, version, allowed)).mount(mountState.value).also { it.listed }
+                        }
+                        editorState.value = editor.mount(mountState.value)
+                    }
                 }
         }
         scope.launch {
@@ -130,7 +139,7 @@ class PatchSession(private val graph: AppGraph, val packageName: String, picked:
             }
         }
         scope.launch {
-            graph.settings.settings.map { it.allowIncompatiblePatches }.distinctUntilChanged().collect { allowed -> edit { it.allow(allowed) } }
+            graph.settings.settings.map { it.allowIncompatiblePatches }.distinctUntilChanged().collect { allowed -> editing.withLock { edit { it.allow(allowed) } } }
         }
     }
 
@@ -162,11 +171,21 @@ class PatchSession(private val graph: AppGraph, val packageName: String, picked:
 
     fun review(source: CommunityBundle) = graph.sourceImports.open(SourceInput.Link(source.indexUrl))
 
+    /** The editor once the builds and edits already asked for have planned. */
+    suspend fun settled(): PatchEditor? = editing.withLock { editorState.value }
+
     /** The choice outlives the page, so leaving it keeps what the user picked. */
     private fun userEdit(transform: (PatchEditor) -> PatchEditor) {
-        val editor = editorState.updateAndGet { it?.let(transform) } ?: return
+        if (editorState.value == null) return
         editedState.value = true
-        scope.launch { graph.patchDrafts.save(PatchDraft(packageName, editor.selection(), editor.unused)) }
+        scope.launch {
+            withContext(NonCancellable) {
+                editing.withLock {
+                    val editor = withContext(Dispatchers.Default) { editorState.updateAndGet { it?.let(transform)?.also { edited -> edited.listed } } } ?: return@withLock
+                    graph.patchDrafts.save(PatchDraft(packageName, editor.selection(), editor.unused))
+                }
+            }
+        }
     }
 
     private fun edit(transform: (PatchEditor) -> PatchEditor) = editorState.update { it?.let(transform) }

@@ -20,8 +20,11 @@ val PatchMetadata.declared: List<CompatiblePackage> get() = when (val value = sp
     is Compatibility.Universal -> emptyList()
     is Compatibility.Packages -> value.packages
 }
-/** What the user sees of the patch, in the languages they read, most preferred first. */
-fun PatchMetadata.text(): PatchText = patchText(spec, LocaleList.current.localeList.map { it.toLanguageTag() })
+/** The languages the user reads, most preferred first. */
+fun userLanguages(): List<String> = LocaleList.current.localeList.map { it.toLanguageTag() }
+
+/** What the user sees of the patch, in [languages]. */
+fun PatchMetadata.text(languages: List<String> = userLanguages()): PatchText = patchText(spec, languages)
 
 /** A patch with its text resolved once, for lists the user searches. */
 data class LocalizedPatch(val meta: PatchMetadata, val text: PatchText)

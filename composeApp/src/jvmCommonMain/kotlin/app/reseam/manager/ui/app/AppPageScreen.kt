@@ -115,7 +115,7 @@ fun AppPageScreen(viewModel: AppPageViewModel, onBack: () -> Unit, onSelectPatch
                                 neededSources = AskedSources(waiting, addable)
                             } else {
                                 askRunPermissions()
-                                viewModel.run()?.let(onRun)
+                                viewModel.run(onRun)
                             }
                         },
                         modifier = Modifier.weight(1f),
@@ -165,7 +165,7 @@ fun AppPageScreen(viewModel: AppPageViewModel, onBack: () -> Unit, onSelectPatch
             onWithout = {
                 neededSources = null
                 askRunPermissions()
-                viewModel.run()?.let(onRun)
+                viewModel.run(onRun)
             },
             onDismiss = { neededSources = null },
         )
