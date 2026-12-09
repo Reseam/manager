@@ -432,6 +432,14 @@
     <string name="check_verify">تحقّق</string>
     <string name="check_body">يحتاج موقع التنزيل إلى التحقق من أنك لست روبوتًا. يستمر التعديل بعد ذلك.</string>
     <string name="check_not_challenged">لم يطلب موقع التنزيل التحقق هذه المرة، لكنه ما زال يوقف Reseam Manager. حاول مرة أخرى بعد قليل.</string>
+    <string name="hold_body">اضغط مطولًا على الزر حتى يمتلئ، ثم ارفع إصبعك. يبدأ التنزيل بعدها مباشرة.</string>
+    <string name="hold_idle">اضغط مطولًا للتنزيل</string>
+    <string name="hold_holding">واصل الضغط</string>
+    <string name="hold_release">ارفع إصبعك</string>
+    <string name="hold_early">اضغط حتى يمتلئ</string>
+    <string name="hold_late">ضغطت مدة طويلة. اضغط مجددًا</string>
+    <string name="hold_verifying">جارٍ التحقق</string>
+    <string name="hold_failed">تعذّر تحميل التحقق.</string>
     <string name="about_open_source">Reseam Manager مفتوح المصدر.</string>
     <string name="about_meta">المحرك %1$s · التعديلات %2$s · AGPL-3.0</string>
     <string name="about_meta_engine">المحرك %1$s · AGPL-3.0</string>

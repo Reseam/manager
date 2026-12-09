@@ -332,6 +332,14 @@
     <string name="check_verify">ยืนยัน</string>
     <string name="check_body">เว็บไซต์ดาวน์โหลดต้องยืนยันว่าคุณเป็นมนุษย์ จากนั้นการแพตช์จะดำเนินต่อ</string>
     <string name="check_not_challenged">ครั้งนี้เว็บไซต์ดาวน์โหลดไม่ได้ขอให้ยืนยัน แต่ยังบล็อก Reseam Manager อยู่ ลองอีกครั้งในอีกสักครู่</string>
+    <string name="hold_body">กดปุ่มค้างไว้จนเต็ม แล้วปล่อย การดาวน์โหลดจะเริ่มทันที</string>
+    <string name="hold_idle">กดค้างเพื่อดาวน์โหลด</string>
+    <string name="hold_holding">กดค้างไว้</string>
+    <string name="hold_release">ปล่อยได้</string>
+    <string name="hold_early">กดค้างจนเต็ม</string>
+    <string name="hold_late">กดนานเกินไป กดอีกครั้ง</string>
+    <string name="hold_verifying">กำลังยืนยัน</string>
+    <string name="hold_failed">โหลดการยืนยันไม่ได้</string>
     <string name="about_open_source">Reseam Manager เป็นโอเพนซอร์ส</string>
     <string name="about_meta">เอนจิน %1$s · แพตช์ %2$s · AGPL-3.0</string>
     <string name="about_meta_engine">เอนจิน %1$s · AGPL-3.0</string>

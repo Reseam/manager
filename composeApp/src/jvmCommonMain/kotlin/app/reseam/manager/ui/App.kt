@@ -28,6 +28,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -48,6 +49,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import app.reseam.manager.AppGraph
 import app.reseam.manager.Notices
+import app.reseam.manager.data.HoldChecks
 import app.reseam.manager.platform.layoutDirection
 import app.reseam.manager.platform.rememberAppLocale
 import app.reseam.manager.resources.*
@@ -96,9 +98,17 @@ fun ReseamApp(graph: AppGraph, colors: ReseamColors) {
             Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface).then(dismissFocus)) {
                 AppNavigation(graph, locale)
                 NoticeHost(graph.notices, Modifier.align(Alignment.BottomCenter))
+                HoldCheckHost(graph.holdChecks)
             }
         }
     }
+}
+
+/** A source's check shows over whatever asked for the download. */
+@Composable
+private fun HoldCheckHost(checks: HoldChecks) {
+    val pending by checks.pending.collectAsStateWithLifecycle()
+    pending?.let { current -> key(current) { HoldCheckSheet(current.check, onPassed = current::pass, onDismiss = current::dismiss) } }
 }
 
 @Composable

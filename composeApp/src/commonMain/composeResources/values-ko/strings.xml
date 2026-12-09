@@ -332,6 +332,14 @@
     <string name="check_verify">확인</string>
     <string name="check_body">다운로드 사이트에서 사람인지 확인해야 합니다. 확인 후 패치가 계속됩니다.</string>
     <string name="check_not_challenged">이번에는 다운로드 사이트에서 확인을 요청하지 않았지만 Reseam Manager를 여전히 막고 있습니다. 잠시 후 다시 시도하세요.</string>
+    <string name="hold_body">버튼이 채워질 때까지 누르고 있다가 떼세요. 바로 다운로드가 시작됩니다.</string>
+    <string name="hold_idle">길게 눌러 다운로드</string>
+    <string name="hold_holding">계속 누르세요</string>
+    <string name="hold_release">떼세요</string>
+    <string name="hold_early">채워질 때까지 누르세요</string>
+    <string name="hold_late">너무 오래 눌렀습니다. 다시 누르세요</string>
+    <string name="hold_verifying">확인 중</string>
+    <string name="hold_failed">확인을 불러오지 못했습니다.</string>
     <string name="about_open_source">Reseam Manager는 오픈소스입니다.</string>
     <string name="about_meta">엔진 %1$s · 패치 %2$s · AGPL-3.0</string>
     <string name="about_meta_engine">엔진 %1$s · AGPL-3.0</string>

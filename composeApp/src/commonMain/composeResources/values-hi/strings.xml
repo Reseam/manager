@@ -352,6 +352,14 @@
     <string name="check_verify">पुष्टि करें</string>
     <string name="check_body">डाउनलोड साइट को यह पक्का करना है कि आप इंसान हैं। इसके बाद पैचिंग जारी रहेगी।</string>
     <string name="check_not_challenged">इस बार डाउनलोड साइट ने जाँच नहीं माँगी, लेकिन वह अब भी Reseam Manager को रोक रही है। थोड़ी देर में फिर से कोशिश करें।</string>
+    <string name="hold_body">बटन भरने तक दबाए रखें, फिर छोड़ दें। उसके तुरंत बाद डाउनलोड शुरू होगा।</string>
+    <string name="hold_idle">डाउनलोड के लिए दबाए रखें</string>
+    <string name="hold_holding">दबाए रखें</string>
+    <string name="hold_release">छोड़ दें</string>
+    <string name="hold_early">भरने तक दबाए रखें</string>
+    <string name="hold_late">बहुत देर दबाया। फिर से दबाएँ</string>
+    <string name="hold_verifying">जाँच हो रही है</string>
+    <string name="hold_failed">जाँच लोड नहीं हुई।</string>
     <string name="about_open_source">Reseam Manager ओपन सोर्स है।</string>
     <string name="about_meta">इंजन %1$s · पैच %2$s · AGPL-3.0</string>
     <string name="about_meta_engine">इंजन %1$s · AGPL-3.0</string>

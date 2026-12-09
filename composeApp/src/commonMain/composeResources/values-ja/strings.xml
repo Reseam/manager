@@ -332,6 +332,14 @@
     <string name="check_verify">確認</string>
     <string name="check_body">ダウンロードサイトが、人間であることを確認する必要があります。確認後にパッチの適用を続けます。</string>
     <string name="check_not_challenged">今回はダウンロードサイトから確認を求められませんでしたが、Reseam Manager はまだブロックされています。少し待ってからもう一度お試しください。</string>
+    <string name="hold_body">ボタンがいっぱいになるまで押し続けてから離してください。すぐにダウンロードが始まります。</string>
+    <string name="hold_idle">長押しでダウンロード</string>
+    <string name="hold_holding">そのまま押し続けて</string>
+    <string name="hold_release">離してください</string>
+    <string name="hold_early">いっぱいになるまで押す</string>
+    <string name="hold_late">長すぎます。もう一度押してください</string>
+    <string name="hold_verifying">確認中</string>
+    <string name="hold_failed">確認を読み込めませんでした。</string>
     <string name="about_open_source">Reseam Manager はオープンソースです。</string>
     <string name="about_meta">エンジン %1$s · パッチ %2$s · AGPL-3.0</string>
     <string name="about_meta_engine">エンジン %1$s · AGPL-3.0</string>

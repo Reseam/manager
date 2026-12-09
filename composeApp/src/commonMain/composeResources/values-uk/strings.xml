@@ -392,6 +392,14 @@
     <string name="check_verify">Перевірити</string>
     <string name="check_body">Сайт завантаження має перевірити, що ви людина. Потім патчування продовжиться.</string>
     <string name="check_not_challenged">Цього разу сайт завантаження не попросив перевірки, але все ще блокує Reseam Manager. Спробуйте ще раз трохи згодом.</string>
+    <string name="hold_body">Утримуйте кнопку, доки вона не заповниться, потім відпустіть. Завантаження почнеться одразу після цього.</string>
+    <string name="hold_idle">Утримуйте, щоб завантажити</string>
+    <string name="hold_holding">Утримуйте далі</string>
+    <string name="hold_release">Відпустіть</string>
+    <string name="hold_early">Утримуйте до заповнення</string>
+    <string name="hold_late">Задовго. Утримуйте знову</string>
+    <string name="hold_verifying">Перевірка</string>
+    <string name="hold_failed">Не вдалося завантажити перевірку.</string>
     <string name="about_open_source">Reseam Manager має відкритий код.</string>
     <string name="about_meta">Рушій %1$s · Патчі %2$s · AGPL-3.0</string>
     <string name="about_meta_engine">Рушій %1$s · AGPL-3.0</string>

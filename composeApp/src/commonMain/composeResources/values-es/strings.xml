@@ -352,6 +352,14 @@
     <string name="check_verify">Verificar</string>
     <string name="check_body">El sitio de descarga necesita verificar que eres una persona. Después continúa la aplicación de parches.</string>
     <string name="check_not_challenged">El sitio de descarga no pidió ninguna verificación esta vez, pero sigue bloqueando Reseam Manager. Vuelve a intentarlo en un momento.</string>
+    <string name="hold_body">Mantén pulsado el botón hasta que se llene y suéltalo. La descarga empieza justo después.</string>
+    <string name="hold_idle">Mantén pulsado para descargar</string>
+    <string name="hold_holding">Sigue pulsando</string>
+    <string name="hold_release">Suelta</string>
+    <string name="hold_early">Mantén hasta que se llene</string>
+    <string name="hold_late">Demasiado tiempo. Vuelve a pulsar</string>
+    <string name="hold_verifying">Verificando</string>
+    <string name="hold_failed">No se pudo cargar la verificación.</string>
     <string name="about_open_source">Reseam Manager es de código abierto.</string>
     <string name="about_meta">Motor %1$s · Parches %2$s · AGPL-3.0</string>
     <string name="about_meta_engine">Motor %1$s · AGPL-3.0</string>

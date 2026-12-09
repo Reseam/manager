@@ -332,6 +332,14 @@
     <string name="check_verify">验证</string>
     <string name="check_body">下载网站需要验证你是真人。验证后会继续打补丁。</string>
     <string name="check_not_challenged">下载网站这次没有要求验证，但仍在阻止 Reseam Manager。请稍后再试。</string>
+    <string name="hold_body">按住按钮直到填满，然后松开。下载随即开始。</string>
+    <string name="hold_idle">长按下载</string>
+    <string name="hold_holding">继续按住</string>
+    <string name="hold_release">松开</string>
+    <string name="hold_early">按住直到填满</string>
+    <string name="hold_late">按太久了，请再按一次</string>
+    <string name="hold_verifying">正在验证</string>
+    <string name="hold_failed">无法加载验证。</string>
     <string name="about_open_source">Reseam Manager 是开源软件。</string>
     <string name="about_meta">引擎 %1$s · 补丁 %2$s · AGPL-3.0</string>
     <string name="about_meta_engine">引擎 %1$s · AGPL-3.0</string>

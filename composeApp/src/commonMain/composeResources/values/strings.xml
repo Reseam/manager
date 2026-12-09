@@ -357,6 +357,14 @@
     <string name="check_verify">Verify</string>
     <string name="check_body">The download site needs to verify you're human. Patching continues after.</string>
     <string name="check_not_challenged">The download site didn't ask for a check this time, but it still stops Reseam Manager. Try again in a moment.</string>
+    <string name="hold_body">Hold the button until it fills, then let go. The download starts right after.</string>
+    <string name="hold_idle">Hold to download</string>
+    <string name="hold_holding">Keep holding</string>
+    <string name="hold_release">Let go</string>
+    <string name="hold_early">Hold until it fills</string>
+    <string name="hold_late">Held too long. Hold again</string>
+    <string name="hold_verifying">Verifying</string>
+    <string name="hold_failed">The check didn't load.</string>
     <string name="about_open_source">Reseam Manager is open source.</string>
     <string name="about_meta">Engine %1$s · Patches %2$s · AGPL-3.0</string>
     <string name="about_meta_engine">Engine %1$s · AGPL-3.0</string>

@@ -352,6 +352,14 @@
     <string name="check_verify">تأیید</string>
     <string name="check_body">سایت بارگیری باید تأیید کند که شما انسان هستید. وصله کردن پس از آن ادامه پیدا می‌کند.</string>
     <string name="check_not_challenged">سایت بارگیری این بار تأییدی نخواست، اما هنوز جلوی Reseam Manager را می‌گیرد. کمی بعد دوباره امتحان کنید.</string>
+    <string name="hold_body">دکمه را نگه دارید تا پر شود، بعد رها کنید. دانلود بلافاصله شروع می‌شود.</string>
+    <string name="hold_idle">برای دانلود نگه دارید</string>
+    <string name="hold_holding">همچنان نگه دارید</string>
+    <string name="hold_release">رها کنید</string>
+    <string name="hold_early">نگه دارید تا پر شود</string>
+    <string name="hold_late">زیادی نگه داشتید. دوباره نگه دارید</string>
+    <string name="hold_verifying">در حال تأیید</string>
+    <string name="hold_failed">بررسی بارگیری نشد.</string>
     <string name="about_open_source">Reseam Manager متن‌باز است.</string>
     <string name="about_meta">موتور %1$s · وصله‌ها %2$s · AGPL-3.0</string>
     <string name="about_meta_engine">موتور %1$s · AGPL-3.0</string>

@@ -352,6 +352,14 @@
     <string name="check_verify">تصدیق کریں</string>
     <string name="check_body">ڈاؤن لوڈ سائٹ کو تصدیق کرنی ہے کہ آپ انسان ہیں۔ اس کے بعد پیچنگ جاری رہے گی۔</string>
     <string name="check_not_challenged">اس بار ڈاؤن لوڈ سائٹ نے تصدیق نہیں مانگی، لیکن وہ اب بھی Reseam Manager کو روک رہی ہے۔ تھوڑی دیر بعد دوبارہ کوشش کریں۔</string>
+    <string name="hold_body">بٹن بھرنے تک دبائے رکھیں، پھر چھوڑ دیں۔ ڈاؤن لوڈ فوراً شروع ہو جائے گا۔</string>
+    <string name="hold_idle">ڈاؤن لوڈ کے لیے دبائے رکھیں</string>
+    <string name="hold_holding">دبائے رکھیں</string>
+    <string name="hold_release">چھوڑ دیں</string>
+    <string name="hold_early">بھرنے تک دبائے رکھیں</string>
+    <string name="hold_late">بہت دیر دبایا۔ دوبارہ دبائیں</string>
+    <string name="hold_verifying">تصدیق ہو رہی ہے</string>
+    <string name="hold_failed">تصدیق لوڈ نہیں ہو سکی۔</string>
     <string name="about_open_source">Reseam Manager اوپن سورس ہے۔</string>
     <string name="about_meta">انجن %1$s · پیچز %2$s · AGPL-3.0</string>
     <string name="about_meta_engine">انجن %1$s · AGPL-3.0</string>

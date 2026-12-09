@@ -332,6 +332,14 @@
     <string name="check_verify">Verifikasi</string>
     <string name="check_body">Situs download perlu memverifikasi bahwa Anda manusia. Proses patch berlanjut setelahnya.</string>
     <string name="check_not_challenged">Situs download tidak meminta verifikasi kali ini, tetapi masih memblokir Reseam Manager. Coba lagi sebentar lagi.</string>
+    <string name="hold_body">Tahan tombol sampai penuh, lalu lepaskan. Unduhan dimulai sesudahnya.</string>
+    <string name="hold_idle">Tahan untuk mengunduh</string>
+    <string name="hold_holding">Terus tahan</string>
+    <string name="hold_release">Lepaskan</string>
+    <string name="hold_early">Tahan sampai penuh</string>
+    <string name="hold_late">Terlalu lama. Tahan lagi</string>
+    <string name="hold_verifying">Memverifikasi</string>
+    <string name="hold_failed">Pemeriksaan tidak dapat dimuat.</string>
     <string name="about_open_source">Reseam Manager adalah open source.</string>
     <string name="about_meta">Engine %1$s · Patch %2$s · AGPL-3.0</string>
     <string name="about_meta_engine">Engine %1$s · AGPL-3.0</string>

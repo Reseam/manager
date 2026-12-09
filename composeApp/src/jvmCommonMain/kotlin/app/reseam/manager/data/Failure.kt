@@ -21,6 +21,8 @@ sealed class Failure(val detail: String? = null) : Exception(detail) {
 
     class HumanCheckRequired(val url: String) : Failure()
 
+    class CheckNotPassed : Failure()
+
     class DownloadRefused(message: String) : Failure(message)
 
     class NoFittingBuild : Failure()

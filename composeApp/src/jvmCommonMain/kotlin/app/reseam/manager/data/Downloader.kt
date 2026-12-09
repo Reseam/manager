@@ -82,7 +82,7 @@ private data class Query(
 )
 
 @Serializable
-private data class Ask(val ticket: String, val responses: List<Page>)
+private data class Ask(val ticket: String, val responses: List<Page>? = null, val passed: PassedCheck? = null)
 
 @Serializable
 private data class Request(
@@ -105,6 +105,10 @@ private sealed interface Reply {
     @Serializable
     @SerialName("fetch")
     data class Fetch(val ticket: String, val requests: List<Request>) : Reply
+
+    @Serializable
+    @SerialName("check")
+    data class Check(val ticket: String, val check: HoldCheck) : Reply
 }
 
 @Serializable
@@ -118,7 +122,7 @@ private val ProtocolJson = Json {
 
 private val JsonHeaders = mapOf("Content-Type" to "application/json")
 
-class Downloader(private val baseUrl: String, private val session: SourceSession, val source: String) {
+class Downloader(private val baseUrl: String, private val session: SourceSession, val source: String, private val checks: HoldChecks) {
     /** Questions stay sequential: bursts get the client challenged for a long while. */
     private val lock = Mutex()
 
@@ -144,11 +148,14 @@ class Downloader(private val baseUrl: String, private val session: SourceSession
     private suspend fun <T> ask(query: Query, serializer: DeserializationStrategy<T>): T = lock.withLock {
         withContext(Dispatchers.IO) {
             var reply = post("$baseUrl/query", ProtocolJson.encodeToString(query))
-            while (reply is Reply.Fetch) {
-                val pages = reply.requests.map { fetch(it) }
-                reply = post("$baseUrl/continue", ProtocolJson.encodeToString(Ask(reply.ticket, pages)))
+            while (reply !is Reply.Ok) {
+                val answer = when (reply) {
+                    is Reply.Fetch -> Ask(reply.ticket, responses = reply.requests.map { fetch(it) })
+                    is Reply.Check -> Ask(reply.ticket, passed = checks.pass(reply.check))
+                }
+                reply = post("$baseUrl/continue", ProtocolJson.encodeToString(answer))
             }
-            ProtocolJson.decodeFromJsonElement(serializer, (reply as Reply.Ok).data)
+            ProtocolJson.decodeFromJsonElement(serializer, reply.data)
         }
     }
 

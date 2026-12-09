@@ -352,6 +352,14 @@
     <string name="check_verify">Bestätigen</string>
     <string name="check_body">Die Download-Seite muss prüfen, ob du ein Mensch bist. Danach geht das Patchen weiter.</string>
     <string name="check_not_challenged">Die Download-Seite hat diesmal keine Prüfung verlangt, blockiert Reseam Manager aber weiterhin. Versuche es gleich noch einmal.</string>
+    <string name="hold_body">Halte den Knopf gedrückt, bis er sich füllt, und lass dann los. Der Download startet direkt danach.</string>
+    <string name="hold_idle">Zum Herunterladen halten</string>
+    <string name="hold_holding">Weiter halten</string>
+    <string name="hold_release">Loslassen</string>
+    <string name="hold_early">Halten, bis er sich füllt</string>
+    <string name="hold_late">Zu lange gehalten. Noch einmal halten</string>
+    <string name="hold_verifying">Wird geprüft</string>
+    <string name="hold_failed">Die Prüfung konnte nicht geladen werden.</string>
     <string name="about_open_source">Reseam Manager ist Open Source.</string>
     <string name="about_meta">Engine %1$s · Patches %2$s · AGPL-3.0</string>
     <string name="about_meta_engine">Engine %1$s · AGPL-3.0</string>

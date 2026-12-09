@@ -87,7 +87,7 @@ class AppUpdateWorker(context: Context, parameters: WorkerParameters) : Coroutin
         val stopped = due.mapNotNull { (entries[it.app.key]?.status as? UpdateStatus.Failed)?.error }
         val updated = due.filter { it.app.key !in entries }
         // The site's check needs a person, so it gets its own words: it's the one stop Manager can't retry alone.
-        val body = if (stopped.any { it is Failure.HumanCheckRequired }) Res.string.notify_update_check_body else Res.string.notify_update_failed_body
+        val body = if (stopped.any { it is Failure.HumanCheckRequired || it is Failure.CheckNotPassed }) Res.string.notify_update_check_body else Res.string.notify_update_failed_body
         when {
             stopped.isNotEmpty() -> notifications.appUpdates(getPluralString(Res.plurals.notify_update_failed_title, stopped.size, stopped.size), getString(body))
             updated.isNotEmpty() -> notifications.appUpdates(getPluralString(Res.plurals.notify_updated_title, updated.size, updated.size), updated.joinToString { it.app.name })

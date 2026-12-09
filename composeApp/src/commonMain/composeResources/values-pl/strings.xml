@@ -392,6 +392,14 @@
     <string name="check_verify">Zweryfikuj</string>
     <string name="check_body">Strona pobierania musi potwierdzić, że jesteś człowiekiem. Potem łatanie będzie kontynuowane.</string>
     <string name="check_not_challenged">Tym razem strona pobierania nie poprosiła o weryfikację, ale nadal blokuje Reseam Manager. Spróbuj ponownie za chwilę.</string>
+    <string name="hold_body">Przytrzymaj przycisk, aż się wypełni, a potem puść. Pobieranie zacznie się zaraz potem.</string>
+    <string name="hold_idle">Przytrzymaj, aby pobrać</string>
+    <string name="hold_holding">Trzymaj dalej</string>
+    <string name="hold_release">Puść</string>
+    <string name="hold_early">Trzymaj, aż się wypełni</string>
+    <string name="hold_late">Za długo. Przytrzymaj ponownie</string>
+    <string name="hold_verifying">Weryfikacja</string>
+    <string name="hold_failed">Nie udało się wczytać weryfikacji.</string>
     <string name="about_open_source">Reseam Manager jest oprogramowaniem open source.</string>
     <string name="about_meta">Silnik %1$s · Łatki %2$s · AGPL-3.0</string>
     <string name="about_meta_engine">Silnik %1$s · AGPL-3.0</string>

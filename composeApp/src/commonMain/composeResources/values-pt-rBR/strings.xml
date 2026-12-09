@@ -352,6 +352,14 @@
     <string name="check_verify">Verificar</string>
     <string name="check_body">O site de download precisa confirmar que você é humano. A aplicação dos patches continua em seguida.</string>
     <string name="check_not_challenged">O site de download não pediu verificação desta vez, mas ainda bloqueia o Reseam Manager. Tente de novo em instantes.</string>
+    <string name="hold_body">Segure o botão até ele encher e solte. O download começa logo depois.</string>
+    <string name="hold_idle">Segure para baixar</string>
+    <string name="hold_holding">Continue segurando</string>
+    <string name="hold_release">Solte</string>
+    <string name="hold_early">Segure até encher</string>
+    <string name="hold_late">Tempo demais. Segure de novo</string>
+    <string name="hold_verifying">Verificando</string>
+    <string name="hold_failed">Não foi possível carregar a verificação.</string>
     <string name="about_open_source">O Reseam Manager é de código aberto.</string>
     <string name="about_meta">Engine %1$s · Patches %2$s · AGPL-3.0</string>
     <string name="about_meta_engine">Engine %1$s · AGPL-3.0</string>
