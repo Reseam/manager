@@ -56,7 +56,7 @@ class RunViewModel(private val graph: AppGraph, private val route: Route.Run, pr
 
     init {
         viewModelScope.launch {
-            val names = withContext(Dispatchers.Default) { graph.bundles.active.filterNotNull().first().values.flatten().associate { it.reference to it.text().name } }
+            val names = withContext(Dispatchers.Default) { graph.bundles.patches.filterNotNull().first().values.flatten().associate { it.reference to it.text().name } }
             current.update { state ->
                 state.copy(
                     app = graph.lookOf(packageName),
