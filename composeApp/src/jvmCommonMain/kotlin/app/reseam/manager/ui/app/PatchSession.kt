@@ -8,7 +8,6 @@ import app.reseam.manager.data.Fit
 import app.reseam.manager.data.PatchDraft
 import app.reseam.manager.data.SourceInput
 import app.reseam.manager.data.VersionOption
-import app.reseam.manager.data.bundles
 import app.reseam.manager.data.preferredFor
 import app.reseam.manager.ui.components.AppLook
 import app.reseam.manager.ui.lookOf
@@ -75,17 +74,7 @@ class PatchSession(private val graph: AppGraph, val packageName: String, picked:
     private val mountState = MutableStateFlow(false)
     val mount: StateFlow<Boolean> = mountState.asStateFlow()
 
-    /**
-     * The listed community sources not added yet, by name, for the patches that need a source the app's builds don't load.
-     * Patches name the sources they need, so a name two listed sources share stands for neither.
-     */
-    val addable: StateFlow<Map<String, CommunityBundle>> = combine(graph.community.feed, graph.bundles.bundles) { feed, added ->
-        feed.bundles
-            .filter { listed -> listed.listed && added.none { it.id == listed.publicKey } }
-            .groupBy { it.name }
-            .mapNotNull { (name, sources) -> sources.singleOrNull()?.let { name to it } }
-            .toMap()
-    }.stateIn(scope, SharingStarted.Eagerly, emptyMap())
+    val addable: StateFlow<Map<String, CommunityBundle>> = graph.addableSources().stateIn(scope, SharingStarted.Eagerly, emptyMap())
 
     private val fitState = MutableStateFlow(Fit.Device)
 
