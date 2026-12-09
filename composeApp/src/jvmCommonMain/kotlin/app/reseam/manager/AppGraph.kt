@@ -12,7 +12,6 @@ import app.reseam.manager.data.AppSettingsRepository
 import app.reseam.manager.data.BundleLibrary
 import app.reseam.manager.data.BundleRepository
 import app.reseam.manager.data.BundleSyncer
-import app.reseam.manager.data.Catalog
 import app.reseam.manager.data.CommunityRepository
 import app.reseam.manager.data.CrashLibrary
 import app.reseam.manager.data.CrashReportRepository
@@ -56,14 +55,10 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.receiveAsFlow
-import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.getString
 
@@ -92,10 +87,7 @@ class AppGraph(
     val settings = SettingsRepository(JsonStore(dataDirectory, "settings.json", SettingsSerializer, Settings()))
     val patchedApps = PatchedAppRepository(JsonStore(dataDirectory, "patched.json", PatchedAppLibrary.serializer(), PatchedAppLibrary(), PatchedAppLibrary::migrated), dataDirectory / "patched")
     val patchDrafts = PatchDraftRepository(JsonStore(dataDirectory, "patch-drafts.json", PatchDraftLibrary.serializer(), PatchDraftLibrary()))
-    val bundles = BundleRepository(JsonStore(dataDirectory, "bundles.json", BundleLibrary.serializer(), BundleLibrary()), dataDirectory / "bundles", patchedApps::replaceBundle)
-
-    /** The apps the enabled sources patch, built once off the main thread for every screen. */
-    val catalog: StateFlow<Catalog?> = bundles.catalog.flowOn(Dispatchers.Default).stateIn(scope, SharingStarted.Eagerly, null)
+    val bundles = BundleRepository(scope, JsonStore(dataDirectory, "bundles.json", BundleLibrary.serializer(), BundleLibrary()), dataDirectory / "bundles", patchedApps::replaceBundle)
     val bundleSyncer = BundleSyncer(scope, bundles, settings, notices)
     val sourceImports = SourceImports(scope, bundles)
     val signingKeys = SigningKeyRepository(dataDirectory / "signing")
@@ -109,7 +101,7 @@ class AppGraph(
     val announcements = AnnouncementRepository(settings)
     val community = CommunityRepository(settings)
     val managerUpdates = ManagerUpdater(scope, settings, cacheDirectory / "manager-update", managerInstaller)
-    val appUpdates = AppUpdatePlanner(scope, bundles, catalog, patchedApps, savedApks, settings, installedApps, downloader, androidRequirements, device)
+    val appUpdates = AppUpdatePlanner(scope, bundles, patchedApps, savedApks, settings, installedApps, downloader, androidRequirements, device)
     val appUpdater = AppUpdater(scope, bundles, apkSources, patcher, patchedApps, actions, artifactAction, settings, backgroundRun) { getString(Res.string.notify_updating_title, it) }
     val updateChecks = UpdateChecks(scope, announcements, managerUpdates, bundleSyncer, appUpdates)
     val crashReports = CrashReportRepository(JsonStore(dataDirectory, "crashes.json", CrashLibrary.serializer(), CrashLibrary()), dataDirectory / "crashes")
@@ -160,7 +152,7 @@ class AppGraph(
             }
         }
         scope.launch {
-            catalog.filterNotNull().collectLatest { catalog ->
+            bundles.catalog.filterNotNull().collectLatest { catalog ->
                 val packageNames = catalog.apps.map { it.packageName }
                 val installed = installedApps?.query(packageNames)?.map { it.packageName }.orEmpty().toSet()
                 // Names are a nicety: without one the package name shows, and the next launch asks again.

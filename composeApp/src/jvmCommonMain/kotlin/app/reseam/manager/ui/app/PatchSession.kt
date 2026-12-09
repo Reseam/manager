@@ -52,7 +52,7 @@ class PatchSession(private val graph: AppGraph, val packageName: String, picked:
     private val appState = MutableStateFlow(AppLook(packageName, packageName))
     val app: StateFlow<AppLook> = appState.asStateFlow()
 
-    private val catalogVersions = graph.catalog.filterNotNull().map { it.versions(packageName) }
+    private val catalogVersions = graph.bundles.catalog.filterNotNull().map { it.versions(packageName) }
 
     val versions: StateFlow<List<VersionOption>> = combine(catalogVersions, graph.androidRequirements.known) { options, known ->
         graph.androidRequirements.fit(packageName, options, known)

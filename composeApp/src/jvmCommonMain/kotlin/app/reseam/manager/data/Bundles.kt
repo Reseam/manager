@@ -26,16 +26,20 @@ import io.github.vinceglb.filekit.source
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.getAndUpdate
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -118,6 +122,7 @@ private const val OfficialBundleName = "Official patches"
 private val ZipMagic = byteArrayOf(0x50, 0x4b, 0x03, 0x04)
 
 class BundleRepository(
+    scope: CoroutineScope,
     private val store: JsonStore<BundleLibrary>,
     private val directory: PlatformFile,
     /** Called with the old and new id when a source's next release replaces it under another signer. */
@@ -134,7 +139,6 @@ class BundleRepository(
 
     /** Patches of enabled sources, the ones offered when patching. */
     val active: Flow<Map<String, List<PatchMetadata>>?> get() = combine(patchesState, enabledIds) { patches, enabled -> patches?.filterKeys { it in enabled } }
-    val catalog: Flow<Catalog?> get() = active.map { it?.let { patches -> Catalog.of(patches, official?.id) } }
 
     val official: Bundle? get() = installed().firstOrNull { it.official }
 
@@ -150,6 +154,11 @@ class BundleRepository(
     private val offersState = MutableStateFlow<List<BundleOffer>>(emptyList())
     private val patchesState = MutableStateFlow<Map<String, List<PatchMetadata>>?>(null)
     private val syncLock = Mutex()
+
+    /** The apps the enabled sources patch, built once off the main thread for everything that lists them. */
+    val catalog: StateFlow<Catalog?> = active.map { it?.let { patches -> Catalog.of(patches, official?.id) } }
+        .flowOn(Dispatchers.Default)
+        .stateIn(scope, SharingStarted.Eagerly, null)
 
     suspend fun load(): List<Pair<Bundle, Problem>> {
         val read = installed().map { bundle ->

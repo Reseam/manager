@@ -69,7 +69,6 @@ data class AppUpdate(val app: PatchedApp, val source: AppSource, val reason: Upd
 class AppUpdatePlanner(
     scope: CoroutineScope,
     private val bundles: BundleRepository,
-    private val catalog: Flow<Catalog?>,
     private val patchedApps: PatchedAppRepository,
     private val savedApks: SavedApkRepository,
     private val settings: SettingsRepository,
@@ -100,7 +99,7 @@ class AppUpdatePlanner(
 
     /** One app the service can't answer for keeps what it had; the others still update. */
     suspend fun checkNewest() {
-        val current = catalog.filterNotNull().first()
+        val current = bundles.catalog.filterNotNull().first()
         val apps = patchedApps.apps.first()
         for (app in apps) {
             val newer = current.versions(app.packageName).mapNotNull { it.versionName }.filter { version -> app.versionName?.let { isNewerVersion(version, it) } ?: true }
@@ -123,6 +122,7 @@ class AppUpdatePlanner(
     }
 
     private suspend fun plan(apps: List<PatchedApp>, patches: Map<String, List<PatchMetadata>>, newest: Map<String, String>, known: AndroidRequirementLibrary): List<AppUpdate> {
+        // Built from the patches this plan reads, which the shared catalog can trail.
         val catalog = Catalog.of(patches, bundles.official?.id)
         val saved = savedApks.apks.first()
         val installed = installedApps?.query(apps.flatMap { listOfNotNull(it.packageName, it.installedAs) }.distinct())?.associateBy { it.packageName }
