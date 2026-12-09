@@ -44,6 +44,10 @@ jobs:
           key: deps-${{ hashFiles('**/Cargo.lock', '**/*.gradle.kts', '**/libs.versions.toml', '**/bun.lock', '**/package-lock.json') }}
           restore-keys: deps-
 
-      - run: just check
+      - uses: actions/cache@v6
+        with:
+          path: composeApp/build/tools
+          key: jdks-${{ hashFiles('gradle/libs.versions.toml', 'composeApp/packaging/download-jdk.sh') }}
+          restore-keys: jdks-
 
       - run: just release ${{ github.ref_name }}
