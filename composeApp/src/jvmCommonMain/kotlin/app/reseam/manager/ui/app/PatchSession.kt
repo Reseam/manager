@@ -6,6 +6,7 @@ import app.reseam.manager.data.AppSource
 import app.reseam.manager.data.CommunityBundle
 import app.reseam.manager.data.Fit
 import app.reseam.manager.data.PatchDraft
+import app.reseam.manager.data.SiteListings
 import app.reseam.manager.data.SourceInput
 import app.reseam.manager.data.VersionOption
 import app.reseam.manager.data.preferredFor
@@ -30,6 +31,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.takeWhile
@@ -58,6 +60,10 @@ class PatchSession(private val graph: AppGraph, val packageName: String, picked:
     private val sourceState = MutableStateFlow(picked)
 
     val source: StateFlow<AppSource?> = sourceState.asStateFlow()
+
+    /** What each download site has of the app; null while they're asked. */
+    val listings: StateFlow<SiteListings?> = flow { emit(graph.notices.attempt { graph.apkSources.listings(packageName) } ?: SiteListings(emptyMap())) }
+        .stateIn(scope, SharingStarted.Eagerly, null)
 
     private val editorState = MutableStateFlow<PatchEditor?>(null)
 
@@ -93,16 +99,19 @@ class PatchSession(private val graph: AppGraph, val packageName: String, picked:
             catalogVersions.collectLatest { options -> graph.androidRequirements.check(packageName, options.mapNotNull { it.versionName }) }
         }
         scope.launch {
+            val lastSite = latestBuild()?.downloadSite
             var recommended: AppSource? = null
-            versions.filter { it.isNotEmpty() }
-                .map { it.first().versionName }
+            combine(versions.filter { it.isNotEmpty() }.map { it.first().versionName }, listings) { version, listings -> version to listings }
+                .map { (version, listings) ->
+                    graph.savedApks.apks.first().preferredFor(packageName, version)?.let { AppSource.Saved(it.id, it.versionName) }
+                        ?: AppSource.Download(version, listings?.best(version, lastSite)?.takeIf { it != listings.site(lastSite) }?.id ?: lastSite)
+                }
                 .distinctUntilChanged()
-                .map { version -> graph.savedApks.apks.first().preferredFor(packageName, version)?.let { AppSource.Saved(it.id, it.versionName) } ?: AppSource.Download(version) }
                 .takeWhile { sourceState.compareAndSet(recommended, it) }
                 .collect { recommended = it }
         }
         scope.launch {
-            val build = graph.patchedApps.builds(packageName).first().maxByOrNull { it.patchedAtEpochMs }
+            val build = latestBuild()
             if (!editedState.value) build?.let { fitState.value = it.fit }
             if (graph.patchDrafts.of(packageName) != null) editedState.value = true
             combine(graph.bundles.active.filterNotNull(), sourceState.filterNotNull().map { it.versionName }.distinctUntilChanged()) { patches, version -> patches to version }
@@ -128,6 +137,8 @@ class PatchSession(private val graph: AppGraph, val packageName: String, picked:
             graph.settings.settings.map { it.allowIncompatiblePatches }.distinctUntilChanged().collect { allowed -> replan { it.allow(allowed) } }
         }
     }
+
+    private suspend fun latestBuild() = graph.patchedApps.builds(packageName).first().maxByOrNull { it.patchedAtEpochMs }
 
     fun choose(source: AppSource) {
         sourceState.value = source

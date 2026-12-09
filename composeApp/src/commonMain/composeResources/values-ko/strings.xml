@@ -214,6 +214,8 @@
     <string name="source_installed_warning">%1$s · 이미 패치되었을 수 있음</string>
     <string name="source_any_phone">모든 휴대전화용</string>
     <string name="source_any_phone_supporting">다른 휴대전화에 필요한 것도 남겨 APK를 공유할 수 있습니다. 용량이 더 큽니다.</string>
+    <string name="source_from_site">%1$s · %2$s</string>
+    <string name="source_not_on_site">%1$s에 없음</string>
     <string name="source_saved">저장된 APK</string>
     <string name="source_section_download">다운로드</string>
     <string name="source_section_saved">저장됨</string>

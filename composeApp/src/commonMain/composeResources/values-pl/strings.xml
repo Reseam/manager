@@ -247,6 +247,8 @@
     <string name="source_installed_warning">%1$s · może być już załatana</string>
     <string name="source_any_phone">Na każdy telefon</string>
     <string name="source_any_phone_supporting">Zachowuje to, czego potrzebują inne telefony, by można było udostępnić APK. Zajmuje więcej miejsca.</string>
+    <string name="source_from_site">%1$s · %2$s</string>
+    <string name="source_not_on_site">Brak w %1$s</string>
     <string name="source_saved">Zapisany APK</string>
     <string name="source_section_download">Pobierz</string>
     <string name="source_section_saved">Zapisany</string>

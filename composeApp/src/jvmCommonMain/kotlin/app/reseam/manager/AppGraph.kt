@@ -16,7 +16,6 @@ import app.reseam.manager.data.CommunityRepository
 import app.reseam.manager.data.CrashLibrary
 import app.reseam.manager.data.CrashReportRepository
 import app.reseam.manager.data.DefaultDownloaderBaseUrl
-import app.reseam.manager.data.DefaultSource
 import app.reseam.manager.data.Downloader
 import app.reseam.manager.data.HoldChecks
 import app.reseam.manager.data.JsonStore
@@ -94,7 +93,7 @@ class AppGraph(
     val signingKeys = SigningKeyRepository(dataDirectory / "signing")
     val savedApks = SavedApkRepository(JsonStore(dataDirectory, "saved-apks.json", SavedApkLibrary.serializer(), SavedApkLibrary()), dataDirectory / "saved-apks", appIdentities)
     val holdChecks = HoldChecks()
-    private val downloader = Downloader(DefaultDownloaderBaseUrl, sourceSession, DefaultSource, holdChecks)
+    private val downloader = Downloader(DefaultDownloaderBaseUrl, sourceSession, holdChecks)
     val androidRequirements = AndroidRequirements(JsonStore(cacheDirectory, "android-requirements.json", AndroidRequirementLibrary.serializer(), AndroidRequirementLibrary()), downloader, device)
     val apkSources = ApkSources(appIdentities, downloader, androidRequirements, savedApks, patchedApps, installedApps, mounter, device, cacheDirectory / "originals")
     val appListings = AppListings(JsonStore(cacheDirectory, "app-listings.json", AppListingLibrary.serializer(), AppListingLibrary()), cacheDirectory / "listing-icons", downloader)

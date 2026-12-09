@@ -214,6 +214,8 @@
     <string name="source_installed_warning">%1$s · có thể đã được vá</string>
     <string name="source_any_phone">Cho mọi điện thoại</string>
     <string name="source_any_phone_supporting">Giữ những gì điện thoại khác cần, để chia sẻ APK. Tốn nhiều dung lượng hơn.</string>
+    <string name="source_from_site">%1$s · %2$s</string>
+    <string name="source_not_on_site">Không có trên %1$s</string>
     <string name="source_saved">APK đã lưu</string>
     <string name="source_section_download">Tải xuống</string>
     <string name="source_section_saved">Đã lưu</string>

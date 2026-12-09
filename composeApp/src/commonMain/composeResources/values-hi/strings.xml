@@ -225,6 +225,8 @@
     <string name="source_installed_warning">%1$s · शायद पहले से पैच किया हुआ है</string>
     <string name="source_any_phone">किसी भी फ़ोन के लिए</string>
     <string name="source_any_phone_supporting">दूसरे फ़ोन की ज़रूरत की चीज़ें भी रखता है, ताकि आप APK शेयर कर सकें। ज़्यादा जगह लेता है।</string>
+    <string name="source_from_site">%1$s · %2$s</string>
+    <string name="source_not_on_site">%1$s पर नहीं है</string>
     <string name="source_saved">सेव किया गया APK</string>
     <string name="source_section_download">डाउनलोड करें</string>
     <string name="source_section_saved">सेव किया गया</string>

@@ -5,6 +5,7 @@ import app.reseam.manager.platform.HttpStatusException
 import app.reseam.manager.platform.SourceSession
 import app.reseam.manager.platform.Transfer
 import app.reseam.manager.platform.httpDownload
+import app.reseam.manager.platform.httpGetText
 import app.reseam.manager.platform.httpPostText
 import app.reseam.manager.platform.httpText
 import io.github.vinceglb.filekit.PlatformFile
@@ -20,6 +21,7 @@ import kotlinx.serialization.json.JsonElement
 
 const val DefaultDownloaderBaseUrl = "https://dl.reseam.app/v1"
 
+/** Stands for whichever site the service answers from unless asked another. */
 const val DefaultSource = "default"
 
 /** The most apps the service names in one question. */
@@ -49,6 +51,12 @@ data class Build(
 
 @Serializable
 data class SourceApp(val name: String)
+
+@Serializable
+data class ListedVersion(val version: String)
+
+@Serializable
+data class VersionPage(val versions: List<ListedVersion>, val pages: Int)
 
 /** [best] is the build the service chose, or null when none suits the device. */
 @Serializable
@@ -122,24 +130,36 @@ private val ProtocolJson = Json {
 
 private val JsonHeaders = mapOf("Content-Type" to "application/json")
 
-class Downloader(private val baseUrl: String, private val session: SourceSession, val source: String, private val checks: HoldChecks) {
+class Downloader(private val baseUrl: String, private val session: SourceSession, private val checks: HoldChecks) {
+    private var sites: List<DownloadSite>? = null
+
+    /** The sites users choose from, which stay the same while Manager runs. */
+    suspend fun sites(): List<DownloadSite> = sites ?: ProtocolJson.decodeFromString<List<DownloadSite>>(httpGetText("$baseUrl/sources")).also { sites = it }
+
     /** Questions stay sequential: bursts get the client challenged for a long while. */
     private val lock = Mutex()
 
-    /** The builds of [version], the newest when null, with the one [fit] picks for [device]; without a device, for any phone. */
-    suspend fun builds(packageName: String, version: String?, fit: Fit, device: DeviceProfile?): AppBuilds {
+    /**
+     * The builds of [version], the newest when null, with the one [fit] picks for [device]; without a device, for any
+     * phone. Without a [site], from the service's default.
+     */
+    suspend fun builds(packageName: String, version: String?, fit: Fit, device: DeviceProfile?, site: String? = null): AppBuilds {
         val query = device?.let { DeviceQuery(it.abis, it.sdk, it.densityDpi) }
-        val question = Query(source, "builds", packageName = packageName, version = version, fit = if (query == null) Fit.Any else fit, device = query)
+        val question = Query(site ?: DefaultSource, "builds", packageName = packageName, version = version, fit = if (query == null) Fit.Any else fit, device = query)
         return ask(question, AppBuilds.serializer())
     }
 
+    /** The newest versions [site] lists of the app. */
+    suspend fun versions(packageName: String, site: String): VersionPage =
+        ask(Query(site, "versions", packageName = packageName), VersionPage.serializer())
+
     /** Apps nobody could name are left out. */
     suspend fun apps(packageNames: List<String>): Map<String, AppInfo> = packageNames.chunked(MaxAppsPerQuestion)
-        .flatMap { chunk -> ask(Query(source, "apps", packages = chunk), AppInfos.serializer()).apps.entries }
+        .flatMap { chunk -> ask(Query(DefaultSource, "apps", packages = chunk), AppInfos.serializer()).apps.entries }
         .associate { it.key to it.value }
 
-    suspend fun resolve(build: Build): DownloadTarget =
-        ask(Query(source, "resolve", build = build.id), DownloadTarget.serializer())
+    suspend fun resolve(build: Build, site: String?): DownloadTarget =
+        ask(Query(site ?: DefaultSource, "resolve", build = build.id), DownloadTarget.serializer())
 
     suspend fun download(target: DownloadTarget, into: PlatformFile, onProgress: (Transfer) -> Unit) = challengeable(target.url) {
         httpDownload(target.url, into, sourceHeaders(target.url) + target.headers, onProgress)
@@ -162,7 +182,9 @@ class Downloader(private val baseUrl: String, private val session: SourceSession
     private suspend fun post(url: String, body: String): Reply = try {
         ProtocolJson.decodeFromString(httpPostText(url, body, JsonHeaders))
     } catch (refused: HttpStatusException) {
-        throw refused.serviceMessage()?.let(Failure::DownloadRefused) ?: refused
+        val message = refused.serviceMessage() ?: throw refused
+        // The service answers 404 for what a site doesn't have.
+        throw if (refused.status == 404) Failure.DownloadUnavailable(message) else Failure.DownloadRefused(message)
     }
 
     private suspend fun fetch(request: Request): Page {

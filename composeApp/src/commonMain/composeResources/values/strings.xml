@@ -230,6 +230,8 @@
     <string name="source_installed_warning">%1$s · may already be patched</string>
     <string name="source_any_phone">For any phone</string>
     <string name="source_any_phone_supporting">Keeps what other phones need, for sharing the APK. Takes more space.</string>
+    <string name="source_from_site">%1$s · %2$s</string>
+    <string name="source_not_on_site">Not on %1$s</string>
     <string name="source_saved">Saved APK</string>
     <string name="source_section_download">Download</string>
     <string name="source_section_saved">Saved</string>

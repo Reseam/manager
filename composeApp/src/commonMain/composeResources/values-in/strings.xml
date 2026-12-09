@@ -214,6 +214,8 @@
     <string name="source_installed_warning">%1$s · mungkin sudah di-patch</string>
     <string name="source_any_phone">Untuk ponsel apa pun</string>
     <string name="source_any_phone_supporting">Menyimpan yang dibutuhkan ponsel lain, untuk membagikan APK. Butuh ruang lebih besar.</string>
+    <string name="source_from_site">%1$s · %2$s</string>
+    <string name="source_not_on_site">Tidak ada di %1$s</string>
     <string name="source_saved">APK tersimpan</string>
     <string name="source_section_download">Download</string>
     <string name="source_section_saved">Tersimpan</string>

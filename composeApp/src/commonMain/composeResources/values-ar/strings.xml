@@ -269,6 +269,8 @@
     <string name="source_installed_warning">%1$s · قد يكون معدَّلًا بالفعل</string>
     <string name="source_any_phone">لأي هاتف</string>
     <string name="source_any_phone_supporting">يحتفظ بما تحتاجه الهواتف الأخرى لمشاركة ملف APK. يشغل مساحة أكبر.</string>
+    <string name="source_from_site">%1$s · %2$s</string>
+    <string name="source_not_on_site">غير متوفر على %1$s</string>
     <string name="source_saved">ملف APK محفوظ</string>
     <string name="source_section_download">تنزيل</string>
     <string name="source_section_saved">المحفوظة</string>

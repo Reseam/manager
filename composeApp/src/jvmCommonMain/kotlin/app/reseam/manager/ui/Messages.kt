@@ -32,7 +32,7 @@ private fun Failure.describe(): String = when (this) {
     is Failure.ReleaseUnavailable -> stringResource(Res.string.error_release_unavailable, publisher)
     is Failure.InvalidLink -> stringResource(Res.string.error_invalid_link, url)
     is Failure.HumanCheckRequired, is Failure.CheckNotPassed -> stringResource(Res.string.error_human_check)
-    is Failure.DownloadRefused -> detail.orEmpty()
+    is Failure.DownloadRefused, is Failure.DownloadUnavailable -> detail.orEmpty()
     is Failure.NoFittingBuild -> stringResource(Res.string.error_no_fitting_build)
     is Failure.WrongDownload -> stringResource(Res.string.error_wrong_download, expected)
     is Failure.NoPackageName -> stringResource(Res.string.error_no_package_name)

@@ -62,6 +62,8 @@ fun parseBundleIndex(url: String, json: String): ReleaseIndex {
 /** Semantic version order: numbers first, then a release beats its prereleases, which compare part by part. */
 fun isNewerVersion(candidate: String, current: String): Boolean = compareVersions(candidate, current)?.let { it > 0 } ?: false
 
+val NewestFirst = Comparator<String> { a, b -> if (isNewerVersion(a, b)) -1 else if (isNewerVersion(b, a)) 1 else 0 }
+
 private fun compareVersions(a: String, b: String): Int? {
     fun numbers(version: String): List<Int>? = version.substringBefore('-').split('.').map { it.toIntOrNull() ?: return null }
     val left = numbers(a) ?: return null

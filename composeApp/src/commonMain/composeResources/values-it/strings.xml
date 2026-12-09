@@ -225,6 +225,8 @@
     <string name="source_installed_warning">%1$s · forse ha già le patch</string>
     <string name="source_any_phone">Per qualsiasi telefono</string>
     <string name="source_any_phone_supporting">Tiene ciò che serve agli altri telefoni, per condividere l’APK. Occupa più spazio.</string>
+    <string name="source_from_site">%1$s · %2$s</string>
+    <string name="source_not_on_site">Non presente su %1$s</string>
     <string name="source_saved">APK salvato</string>
     <string name="source_section_download">Scarica</string>
     <string name="source_section_saved">Salvato</string>

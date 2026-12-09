@@ -24,6 +24,7 @@ internal fun ColumnScope.SetupSection(session: PatchSession, canMount: Boolean, 
     val editor by session.editor.collectAsStateWithLifecycle()
     val source by session.source.collectAsStateWithLifecycle()
     val versions by session.versions.collectAsStateWithLifecycle()
+    val listings by session.listings.collectAsStateWithLifecycle()
     val mount by session.mount.collectAsStateWithLifecycle()
     SectionLabel(stringResource(Res.string.app_patches))
     editor?.let { editor ->
@@ -43,7 +44,7 @@ internal fun ColumnScope.SetupSection(session: PatchSession, canMount: Boolean, 
             item { shape ->
                 GroupedItem(
                     title = current.title(),
-                    supporting = current.supporting(versions),
+                    supporting = current.supporting(versions, listings),
                     shape = shape,
                     icon = current.icon,
                     onClick = onChooseSource,

@@ -225,6 +225,8 @@
     <string name="source_installed_warning">%1$s · ممکن است قبلاً وصله شده باشد</string>
     <string name="source_any_phone">برای هر تلفنی</string>
     <string name="source_any_phone_supporting">آنچه تلفن‌های دیگر لازم دارند حفظ می‌شود تا بتوانید APK را هم‌رسانی کنید. فضای بیشتری می‌گیرد.</string>
+    <string name="source_from_site">%1$s · %2$s</string>
+    <string name="source_not_on_site">در %1$s نیست</string>
     <string name="source_saved">APK ذخیره‌شده</string>
     <string name="source_section_download">بارگیری</string>
     <string name="source_section_saved">ذخیره‌شده</string>

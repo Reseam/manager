@@ -214,6 +214,8 @@
     <string name="source_installed_warning">%1$s · 可能已修補過</string>
     <string name="source_any_phone">適用於任何手機</string>
     <string name="source_any_phone_supporting">保留其他手機所需的內容，方便分享 APK。會佔用更多空間。</string>
+    <string name="source_from_site">%1$s · %2$s</string>
+    <string name="source_not_on_site">%1$s 上沒有</string>
     <string name="source_saved">已儲存的 APK</string>
     <string name="source_section_download">下載</string>
     <string name="source_section_saved">已儲存</string>

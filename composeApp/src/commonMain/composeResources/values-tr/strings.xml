@@ -225,6 +225,8 @@
     <string name="source_installed_warning">%1$s · zaten yamalanmış olabilir</string>
     <string name="source_any_phone">Her telefon için</string>
     <string name="source_any_phone_supporting">Diğer telefonların ihtiyaç duyduklarını da tutar, böylece APK paylaşılabilir. Daha fazla yer kaplar.</string>
+    <string name="source_from_site">%1$s · %2$s</string>
+    <string name="source_not_on_site">%1$s üzerinde yok</string>
     <string name="source_saved">Kaydedilen APK</string>
     <string name="source_section_download">İndir</string>
     <string name="source_section_saved">Kaydedildi</string>

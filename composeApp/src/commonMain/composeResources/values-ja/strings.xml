@@ -214,6 +214,8 @@
     <string name="source_installed_warning">%1$s · パッチ適用済みの可能性があります</string>
     <string name="source_any_phone">どのスマートフォンでも</string>
     <string name="source_any_phone_supporting">他のスマートフォンに必要なものも残し、APK を共有できるようにします。容量が増えます。</string>
+    <string name="source_from_site">%1$s · %2$s</string>
+    <string name="source_not_on_site">%1$s にはありません</string>
     <string name="source_saved">保存済みの APK</string>
     <string name="source_section_download">ダウンロード</string>
     <string name="source_section_saved">保存済み</string>

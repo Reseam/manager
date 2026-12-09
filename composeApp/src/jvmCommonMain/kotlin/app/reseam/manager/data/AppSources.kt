@@ -14,6 +14,7 @@ import io.github.vinceglb.filekit.copyTo
 import io.github.vinceglb.filekit.div
 import io.github.vinceglb.filekit.exists
 import io.github.vinceglb.filekit.name
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
@@ -23,8 +24,9 @@ import kotlinx.serialization.Serializable
 sealed interface AppSource {
     val versionName: String?
 
+    /** [site] is the id of the site to download from, or null for the service's default, as before there was a choice. */
     @Serializable
-    data class Download(override val versionName: String?) : AppSource
+    data class Download(override val versionName: String?, val site: String? = null) : AppSource
 
     @Serializable
     data class Installed(override val versionName: String?) : AppSource
@@ -60,8 +62,6 @@ data class VersionOption(val versionName: String?, val patchCount: Int, val sour
 fun List<VersionOption>.recommended(): Set<String?> =
     (take(1) + flatMap { it.sources }.distinct().map { source -> first { source in it.sources } }).map { it.versionName }.toSet()
 
-private val NewestFirst = Comparator<String> { a, b -> if (isNewerVersion(a, b)) -1 else if (isNewerVersion(b, a)) 1 else 0 }
-
 /** The versions the official patches take come first. Patches for any app take every version, so they decide whether the newest is offered but are not counted. */
 fun versionOptions(entries: List<Pair<VersionSource, CompatiblePackage>>, universal: Boolean): List<VersionOption> {
     fun option(version: String?, taking: List<Pair<VersionSource, CompatiblePackage>>) = VersionOption(version, taking.size, taking.map { it.first }.distinct().sortedByDescending { it.official })
@@ -90,11 +90,14 @@ class ApkSources(
      * device's, when the user picked the version anyway.
      */
     suspend fun resolve(packageName: String, source: AppSource, fit: Fit, anyAndroid: Boolean = false, onProgress: (ResolveProgress) -> Unit): ResolvedApk = when (source) {
-        is AppSource.Download -> download(packageName, source.versionName, fit, anyAndroid, onProgress)
+        is AppSource.Download -> download(packageName, source, fit, anyAndroid, onProgress)
         is AppSource.Installed -> installed(packageName)
         is AppSource.Saved -> savedApks.find(source.id)?.let { ResolvedApk(it.path, emptyList(), it) } ?: throw Failure.SourceMissing()
         is AppSource.File -> if (withContext(Dispatchers.IO) { PlatformFile(source.path).exists() }) ResolvedApk(source.path, emptyList(), null, identities.read(source.path)) else throw Failure.SourceMissing()
     }
+
+    /** Each site is asked in turn, like every question to the service. */
+    suspend fun listings(packageName: String): SiteListings = SiteListings(downloader.sites().associateWith { listing(packageName, it) })
 
     suspend fun pick(file: PlatformFile): PickedApp {
         val path = file.enginePath
@@ -113,14 +116,15 @@ class ApkSources(
         }
     }
 
-    private suspend fun download(packageName: String, versionName: String?, fit: Fit, anyAndroid: Boolean, onProgress: (ResolveProgress) -> Unit): ResolvedApk {
+    private suspend fun download(packageName: String, source: AppSource.Download, fit: Fit, anyAndroid: Boolean, onProgress: (ResolveProgress) -> Unit): ResolvedApk {
         onProgress(ResolveProgress.Preparing)
-        val builds = downloader.builds(packageName, versionName, fit, device)
+        val versionName = source.versionName
+        val builds = downloader.builds(packageName, versionName, fit, device, source.site)
         if (versionName != null) requirements.record(packageName, versionName, builds)
         val build = builds.chosen?.takeIf { anyAndroid || it.runsOn(device) } ?: throw Failure.NoFittingBuild()
-        val sourceBuild = SourceBuild(downloader.source, build.id)
+        val sourceBuild = SourceBuild(source.site ?: DefaultSource, build.id)
         val apk = savedApks.downloaded(sourceBuild) ?: run {
-            val target = downloader.resolve(build)
+            val target = downloader.resolve(build, source.site)
             val extension = when (build.container) {
                 BuildContainer.Apk -> "apk"
                 BuildContainer.Bundle -> "apkm"
@@ -134,6 +138,17 @@ class ApkSources(
             throw Failure.WrongDownload(packageName)
         }
         return ResolvedApk(apk.path, emptyList(), apk)
+    }
+
+    private suspend fun listing(packageName: String, site: DownloadSite): SiteListing = try {
+        val page = downloader.versions(packageName, site.id)
+        SiteListing.Listed(page.versions.map { it.version }, complete = page.pages == 1)
+    } catch (_: Failure.DownloadUnavailable) {
+        SiteListing.Missing
+    } catch (cancelled: CancellationException) {
+        throw cancelled
+    } catch (_: Exception) {
+        SiteListing.Unknown
     }
 
     /** A mounted app's paths show the patched APKs, so the originals are copied out from under the mount. */

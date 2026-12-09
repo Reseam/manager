@@ -107,11 +107,10 @@ class AppUpdatePlanner(
         }
         val unpinned = apps
             .filter { !it.followsOriginal && current.versions(it.packageName).first().versionName == null }
-            .map { it.packageName }
-            .distinct()
-        for (packageName in unpinned) {
+            .associate { it.packageName to it.downloadSite }
+        for ((packageName, site) in unpinned) {
             val version = try {
-                downloader.builds(packageName, null, Fit.Device, device).chosen?.takeIf { it.runsOn(device) }?.versionName
+                downloader.builds(packageName, null, Fit.Device, device, site).chosen?.takeIf { it.runsOn(device) }?.versionName
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (_: Exception) {
@@ -166,7 +165,7 @@ class AppUpdatePlanner(
         val bundles = app.patches.map { it.bundle }.toSet()
         val option = fitting.firstOrNull { option -> option.sources.any { it.name in bundles } } ?: fitting.first()
         val target = (if (option.android is AndroidFit.Needs) null else option.versionName ?: newest[app.packageName])?.takeIf { isNewerVersion(it, than) } ?: return null
-        return offer(AppUpdate(app, AppSource.Download(target), UpdateReason.Version(target)), editor(app, target, patches))
+        return offer(AppUpdate(app, AppSource.Download(target, app.downloadSite), UpdateReason.Version(target)), editor(app, target, patches))
     }
 
     private suspend fun patchUpdate(app: PatchedApp, versionName: String, patches: Map<String, List<PatchMetadata>>, saved: List<SavedApk>): AppUpdate? {
@@ -214,7 +213,7 @@ class AppUpdatePlanner(
         if (source is AppSource.Installed && app.followsOriginal) return source
         saved.firstOrNull { it.path == app.sourceApkPath }?.let { return AppSource.Saved(it.id, it.versionName) }
         if (source is AppSource.File && withContext(Dispatchers.IO) { PlatformFile(source.path).exists() }) return source
-        return AppSource.Download(app.versionName)
+        return AppSource.Download(app.versionName, app.downloadSite)
     }
 }
 

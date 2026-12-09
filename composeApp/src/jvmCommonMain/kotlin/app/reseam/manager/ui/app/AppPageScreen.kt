@@ -54,9 +54,6 @@ fun AppPageScreen(viewModel: AppPageViewModel, onBack: () -> Unit, onSelectPatch
     val app by session.app.collectAsStateWithLifecycle()
     val source by session.source.collectAsStateWithLifecycle()
     val editor by session.editor.collectAsStateWithLifecycle()
-    val versions by session.versions.collectAsStateWithLifecycle()
-    val mount by session.mount.collectAsStateWithLifecycle()
-    val fit by session.fit.collectAsStateWithLifecycle()
     val edited by session.edited.collectAsStateWithLifecycle()
     val builds by viewModel.builds.collectAsStateWithLifecycle()
     val canMount by viewModel.canMount.collectAsStateWithLifecycle()
@@ -180,22 +177,7 @@ fun AppPageScreen(viewModel: AppPageViewModel, onBack: () -> Unit, onSelectPatch
             onDismiss = { checking = null },
         )
     }
-    if (choosingSource) {
-        val saved by viewModel.savedApks.collectAsStateWithLifecycle()
-        SourceSheet(
-            current = source,
-            versions = versions,
-            saved = saved,
-            installed = presence as? Presence.Installed,
-            fit = fit.takeIf { viewModel.canChooseFit && !mount },
-            onFit = session::setFit,
-            onChoose = {
-                session.choose(it)
-                choosingSource = false
-            },
-            onDismiss = { choosingSource = false },
-        )
-    }
+    if (choosingSource) SourceSheet(viewModel, onDismiss = { choosingSource = false })
     viewModel.tasks.pending.collectAsStateWithLifecycle().value?.let { ReplaceDialog(app.name, it.conflict.newer, viewModel.tasks::replace, viewModel.tasks::keepInstalled) }
     builds.firstOrNull { it.app.key == removing }?.let { build ->
         ConfirmDialog(

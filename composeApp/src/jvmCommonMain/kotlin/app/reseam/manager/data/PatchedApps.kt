@@ -64,6 +64,9 @@ data class PatchedApp(
 ) {
     val key: PatchedAppKey get() = PatchedAppKey(packageName, installMethod)
 
+    /** The id of the site it was last downloaded from, which its downloads keep; null for the service's default. */
+    val downloadSite: String? get() = (source as? AppSource.Download)?.site
+
     /** The user's choice this build was made with, which patching it again keeps. */
     val choice: PatchSelection? get() = record?.selection ?: selection
 }

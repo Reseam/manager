@@ -25,6 +25,8 @@ sealed class Failure(val detail: String? = null) : Exception(detail) {
 
     class DownloadRefused(message: String) : Failure(message)
 
+    class DownloadUnavailable(message: String) : Failure(message)
+
     class NoFittingBuild : Failure()
 
     class WrongDownload(val expected: String) : Failure()

@@ -225,6 +225,8 @@
     <string name="source_installed_warning">%1$s · شاید پہلے سے پیچ شدہ ہے</string>
     <string name="source_any_phone">کسی بھی فون کے لیے</string>
     <string name="source_any_phone_supporting">دوسرے فونز کے لیے درکار حصے بھی رکھتا ہے تاکہ APK شیئر کی جا سکے۔ زیادہ جگہ لیتا ہے۔</string>
+    <string name="source_from_site">%1$s · %2$s</string>
+    <string name="source_not_on_site">%1$s پر دستیاب نہیں</string>
     <string name="source_saved">محفوظ کردہ APK</string>
     <string name="source_section_download">ڈاؤن لوڈ کریں</string>
     <string name="source_section_saved">محفوظ کردہ</string>

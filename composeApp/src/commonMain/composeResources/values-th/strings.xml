@@ -214,6 +214,8 @@
     <string name="source_installed_warning">%1$s · อาจแพตช์แล้ว</string>
     <string name="source_any_phone">สำหรับโทรศัพท์ทุกเครื่อง</string>
     <string name="source_any_phone_supporting">เก็บสิ่งที่โทรศัพท์เครื่องอื่นต้องใช้ไว้ด้วย เพื่อแชร์ APK ได้ ใช้พื้นที่มากขึ้น</string>
+    <string name="source_from_site">%1$s · %2$s</string>
+    <string name="source_not_on_site">ไม่มีใน %1$s</string>
     <string name="source_saved">APK ที่บันทึกไว้</string>
     <string name="source_section_download">ดาวน์โหลด</string>
     <string name="source_section_saved">บันทึกแล้ว</string>
