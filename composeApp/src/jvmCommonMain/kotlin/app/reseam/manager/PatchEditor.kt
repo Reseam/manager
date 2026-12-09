@@ -125,6 +125,9 @@ class PatchEditor private constructor(
     /** The rows in the order the user reads them. */
     val listed: List<PatchRow> by lazy { rows.sortedByName { it.text }.sortedBy { it.meta.universal } }
 
+    /** Reads every patch's text and orders the rows now, for callers that do it off the main thread. */
+    fun prepared(): PatchEditor = apply { listed }
+
     val sources: List<PatchSource> = bundles.mapNotNull { (id, patches) ->
         patches.firstOrNull { !it.spec.hidden && (it.universal || it.declared.any { declared -> declared.`package` == app.packageName }) }
             ?.let { PatchSource(id, it.spec.bundle, id !in unused) }
