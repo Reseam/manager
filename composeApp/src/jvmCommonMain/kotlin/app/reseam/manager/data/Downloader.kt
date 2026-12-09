@@ -27,13 +27,20 @@ const val DefaultSource = "default"
 /** The most apps the service names in one question. */
 private const val MaxAppsPerQuestion = 100
 
+/** The kind of file a build downloads as, which is also its [extension]. */
 @Serializable
-enum class BuildContainer {
+enum class BuildFormat(val extension: String) {
     @SerialName("apk")
-    Apk,
+    Apk("apk"),
 
-    @SerialName("bundle")
-    Bundle,
+    @SerialName("apkm")
+    Apkm("apkm"),
+
+    @SerialName("apks")
+    Apks("apks"),
+
+    @SerialName("xapk")
+    Xapk("xapk"),
 }
 
 /** [sdk] is the lowest API level it installs on, and [android] the release it stands for, such as `8.1`. */
@@ -41,7 +48,7 @@ enum class BuildContainer {
 data class Build(
     val id: String,
     val versionName: String,
-    val container: BuildContainer,
+    val format: BuildFormat,
     val sdk: Int? = null,
     val android: String? = null,
 ) {

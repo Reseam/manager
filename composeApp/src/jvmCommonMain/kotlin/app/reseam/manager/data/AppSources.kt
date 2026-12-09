@@ -125,11 +125,7 @@ class ApkSources(
         val sourceBuild = SourceBuild(source.site ?: DefaultSource, build.id)
         val apk = savedApks.downloaded(sourceBuild) ?: run {
             val target = downloader.resolve(build, source.site)
-            val extension = when (build.container) {
-                BuildContainer.Apk -> "apk"
-                BuildContainer.Bundle -> "apkm"
-            }
-            savedApks.save(extension, SavedApkOrigin.Download, sourceBuild) { file ->
+            savedApks.save(build.format.extension, SavedApkOrigin.Download, sourceBuild) { file ->
                 downloader.download(target, file) { onProgress(ResolveProgress.Downloading(it)) }
             }
         }
