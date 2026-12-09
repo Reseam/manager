@@ -50,4 +50,6 @@ jobs:
           key: jdks-${{ hashFiles('gradle/libs.versions.toml', 'composeApp/packaging/download-jdk.sh') }}
           restore-keys: jdks-
 
+      - run: just check
+
       - run: just release ${{ github.ref_name }}
