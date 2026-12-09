@@ -22,6 +22,7 @@ import app.reseam.sdk.PatchRef
 import app.reseam.sdk.RunEvent
 import kotlin.time.TimeSource
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -32,6 +33,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.getString
 
 private const val StartedKey = "started"
@@ -54,7 +56,7 @@ class RunViewModel(private val graph: AppGraph, private val route: Route.Run, pr
 
     init {
         viewModelScope.launch {
-            val names = graph.bundles.patches.filterNotNull().first().values.flatten().associate { it.reference to it.text().name }
+            val names = withContext(Dispatchers.Default) { graph.bundles.patches.filterNotNull().first().values.flatten().associate { it.reference to it.text().name } }
             current.update { state ->
                 state.copy(
                     app = graph.lookOf(packageName),

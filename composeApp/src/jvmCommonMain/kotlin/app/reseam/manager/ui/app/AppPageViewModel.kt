@@ -23,6 +23,7 @@ import io.github.vinceglb.filekit.exists
 import kotlin.time.Clock
 import kotlin.time.ExperimentalTime
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -127,16 +128,24 @@ class AppPageViewModel(private val graph: AppGraph, val session: PatchSession) :
                     }
                 } ?: return@launch
                 session.editor.filterNotNull().first { current -> current.waiting.none { row -> row.missingSources.any(sources::contains) } }
-                run()?.let(onRun) ?: onOptionsNeeded()
+                route()?.let(onRun) ?: onOptionsNeeded()
             } finally {
                 addingState.value = null
             }
         }
     }
 
-    fun run(): Route.Run? {
+    private var starting: Job? = null
+
+    /** Starts the run once the patch edits already made have planned. */
+    fun run(onRun: (Route.Run) -> Unit) {
+        if (starting?.isActive == true) return
+        starting = viewModelScope.launch { route()?.let(onRun) }
+    }
+
+    private suspend fun route(): Route.Run? {
+        val editor = session.settled()?.takeIf { it.runnable } ?: return null
         val source = session.source.value ?: return null
-        val editor = session.editor.value?.takeIf { it.runnable } ?: return null
         return Route.Run(packageName, source, editor.selection(), editor.enabled.map { it.reference.text }, session.mount.value, session.fit.value, editor.unused, Clock.System.now().toEpochMilliseconds())
     }
 

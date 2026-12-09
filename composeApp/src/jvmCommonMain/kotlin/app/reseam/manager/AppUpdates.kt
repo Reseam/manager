@@ -26,16 +26,20 @@ import app.reseam.sdk.changes
 import io.github.vinceglb.filekit.PlatformFile
 import io.github.vinceglb.filekit.exists
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapLatest
+import kotlinx.coroutines.flow.shareIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.withContext
 
@@ -63,6 +67,7 @@ data class AppUpdate(val app: PatchedApp, val source: AppSource, val reason: Upd
  */
 @OptIn(ExperimentalCoroutinesApi::class)
 class AppUpdatePlanner(
+    scope: CoroutineScope,
     private val bundles: BundleRepository,
     private val patchedApps: PatchedAppRepository,
     private val savedApks: SavedApkRepository,
@@ -77,10 +82,12 @@ class AppUpdatePlanner(
 
     private val rechecks = MutableStateFlow(0)
 
-    /** Every update found, held ones included. */
-    val found: Flow<List<AppUpdate>> = combine(patchedApps.apps, bundles.active.filterNotNull(), newest, requirements.known, rechecks) { apps, patches, newest, known, _ ->
+    /** Every update found, held ones included, planned once for all the screens that show them. */
+    val found: SharedFlow<List<AppUpdate>> = combine(patchedApps.apps, bundles.active.filterNotNull(), newest, requirements.known, rechecks) { apps, patches, newest, known, _ ->
         PlanInputs(apps, patches, newest, known)
-    }.mapLatest { (apps, patches, newest, known) -> plan(apps, patches, newest, known) }.flowOn(Dispatchers.Default)
+    }.mapLatest { (apps, patches, newest, known) -> plan(apps, patches, newest, known) }
+        .flowOn(Dispatchers.Default)
+        .shareIn(scope, SharingStarted.WhileSubscribed(5_000, replayExpirationMillis = 0), replay = 1)
 
     /** The updates to offer. */
     val updates: Flow<List<AppUpdate>> = found.map { found -> found.filterNot { it.held } }
@@ -92,14 +99,14 @@ class AppUpdatePlanner(
 
     /** One app the service can't answer for keeps what it had; the others still update. */
     suspend fun checkNewest() {
-        val catalog = bundles.catalog.filterNotNull().first()
+        val current = bundles.catalog.filterNotNull().first()
         val apps = patchedApps.apps.first()
         for (app in apps) {
-            val newer = catalog.versions(app.packageName).mapNotNull { it.versionName }.filter { version -> app.versionName?.let { isNewerVersion(version, it) } ?: true }
+            val newer = current.versions(app.packageName).mapNotNull { it.versionName }.filter { version -> app.versionName?.let { isNewerVersion(version, it) } ?: true }
             requirements.check(app.packageName, newer)
         }
         val unpinned = apps
-            .filter { !it.followsOriginal && catalog.versions(it.packageName).first().versionName == null }
+            .filter { !it.followsOriginal && current.versions(it.packageName).first().versionName == null }
             .map { it.packageName }
             .distinct()
         for (packageName in unpinned) {
@@ -115,6 +122,7 @@ class AppUpdatePlanner(
     }
 
     private suspend fun plan(apps: List<PatchedApp>, patches: Map<String, List<PatchMetadata>>, newest: Map<String, String>, known: AndroidRequirementLibrary): List<AppUpdate> {
+        // Built from the patches this plan reads, which the shared catalog can trail.
         val catalog = Catalog.of(patches, bundles.official?.id)
         val saved = savedApks.apks.first()
         val installed = installedApps?.query(apps.flatMap { listOfNotNull(it.packageName, it.installedAs) }.distinct())?.associateBy { it.packageName }

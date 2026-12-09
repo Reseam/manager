@@ -87,7 +87,7 @@ class AppGraph(
     val settings = SettingsRepository(JsonStore(dataDirectory, "settings.json", SettingsSerializer, Settings()))
     val patchedApps = PatchedAppRepository(JsonStore(dataDirectory, "patched.json", PatchedAppLibrary.serializer(), PatchedAppLibrary(), PatchedAppLibrary::migrated), dataDirectory / "patched")
     val patchDrafts = PatchDraftRepository(JsonStore(dataDirectory, "patch-drafts.json", PatchDraftLibrary.serializer(), PatchDraftLibrary()))
-    val bundles = BundleRepository(JsonStore(dataDirectory, "bundles.json", BundleLibrary.serializer(), BundleLibrary()), dataDirectory / "bundles", patchedApps::replaceBundle)
+    val bundles = BundleRepository(scope, JsonStore(dataDirectory, "bundles.json", BundleLibrary.serializer(), BundleLibrary()), dataDirectory / "bundles", patchedApps::replaceBundle)
     val bundleSyncer = BundleSyncer(scope, bundles, settings, notices)
     val sourceImports = SourceImports(scope, bundles)
     val signingKeys = SigningKeyRepository(dataDirectory / "signing")
@@ -101,7 +101,7 @@ class AppGraph(
     val announcements = AnnouncementRepository(settings)
     val community = CommunityRepository(settings)
     val managerUpdates = ManagerUpdater(scope, settings, cacheDirectory / "manager-update", managerInstaller)
-    val appUpdates = AppUpdatePlanner(bundles, patchedApps, savedApks, settings, installedApps, downloader, androidRequirements, device)
+    val appUpdates = AppUpdatePlanner(scope, bundles, patchedApps, savedApks, settings, installedApps, downloader, androidRequirements, device)
     val appUpdater = AppUpdater(scope, bundles, apkSources, patcher, patchedApps, actions, artifactAction, settings, backgroundRun) { getString(Res.string.notify_updating_title, it) }
     val updateChecks = UpdateChecks(scope, announcements, managerUpdates, bundleSyncer, appUpdates)
     val crashReports = CrashReportRepository(JsonStore(dataDirectory, "crashes.json", CrashLibrary.serializer(), CrashLibrary()), dataDirectory / "crashes")

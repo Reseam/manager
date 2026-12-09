@@ -1,6 +1,6 @@
 package app.reseam.manager.data
 
-import app.reseam.manager.platform.httpGetText
+import app.reseam.manager.platform.httpGetDecoded
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -48,4 +48,4 @@ class AnnouncementRepository(private val settings: SettingsRepository) {
 }
 
 private suspend fun fetchAnnouncements(serverUrl: String): List<Announcement> =
-    ApiJson.decodeFromString(httpGetText("${serverUrl.trimEnd('/')}/v1/announcements"))
+    httpGetDecoded("${serverUrl.trimEnd('/')}/v1/announcements") { ApiJson.decodeFromString<List<Announcement>>(it) }

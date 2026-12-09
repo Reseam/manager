@@ -9,6 +9,9 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.RectangleShape
@@ -55,8 +58,9 @@ fun AppList(
     val notInstalledSupporting = stringResource(Res.string.home_not_installed_supporting)
     val othersTitle = stringResource(Res.string.home_others)
     val list = rememberLazyListState()
+    val atTop by remember { derivedStateOf { list.firstVisibleItemIndex == 0 && list.firstVisibleItemScrollOffset == 0 } }
     // Updates arrive after the list first draws and go above it; a list at the top stays there so they show.
-    if (list.firstVisibleItemIndex == 0 && list.firstVisibleItemScrollOffset == 0) list.requestScrollToItem(0)
+    if (atTop) list.requestScrollToItem(0)
     LazyColumn(
         state = list,
         modifier = Modifier.fillMaxSize(),
@@ -81,7 +85,7 @@ fun AppList(
                     action?.invoke()
                 }
             }
-            itemsIndexed(apps, key = { _, app -> key + ":" + look(app).packageName }) { index, app ->
+            itemsIndexed(apps, key = { _, app -> key + ":" + look(app).packageName }, contentType = { _, _ -> key }) { index, app ->
                 Box(Modifier.padding(top = if (index == 0) Space.sm else Space.md)) { entry(app) }
             }
         }

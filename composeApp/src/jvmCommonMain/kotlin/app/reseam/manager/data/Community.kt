@@ -1,6 +1,6 @@
 package app.reseam.manager.data
 
-import app.reseam.manager.platform.httpGetText
+import app.reseam.manager.platform.httpGetDecoded
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -45,7 +45,7 @@ class CommunityRepository(private val settings: SettingsRepository) {
     suspend fun refresh() {
         if (feedState.value is CommunityFeed.Failed) feedState.value = CommunityFeed.Loading
         feedState.value = try {
-            CommunityFeed.Loaded(ApiJson.decodeFromString(httpGetText("$serverUrl/v1/community")))
+            CommunityFeed.Loaded(httpGetDecoded("$serverUrl/v1/community") { ApiJson.decodeFromString<List<CommunityBundle>>(it) })
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (error: Exception) {
@@ -59,7 +59,7 @@ class CommunityRepository(private val settings: SettingsRepository) {
     }
 
     suspend fun readme(slug: String): String? =
-        ApiJson.decodeFromString<CommunityDetail>(httpGetText("$serverUrl/v1/community/$slug")).readme?.let(::readmeMarkdown)
+        httpGetDecoded("$serverUrl/v1/community/$slug") { ApiJson.decodeFromString<CommunityDetail>(it).readme?.let(::readmeMarkdown) }
 }
 
 private val HtmlTag = Regex("<[^>]*>")

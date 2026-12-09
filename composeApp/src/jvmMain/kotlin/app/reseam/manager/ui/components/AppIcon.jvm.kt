@@ -24,9 +24,9 @@ actual fun rememberAppIcon(packageName: String, iconPath: String?): Painter? {
     val key = iconPath ?: return null
     cachedIcon(key)?.let { return it }
     val painter by produceState<Painter?>(null, key) {
-        value = withContext(Dispatchers.IO) { File(key).takeIf(File::exists)?.readBytes() }
-            ?.let { bytes -> BitmapPainter(Image.makeFromEncoded(bytes).toComposeImageBitmap()) }
-            ?.also { painter -> synchronized(iconCache) { iconCache[key] = painter } }
+        value = withContext(Dispatchers.IO) {
+            File(key).takeIf(File::exists)?.readBytes()?.let { bytes -> BitmapPainter(Image.makeFromEncoded(bytes).toComposeImageBitmap()) }
+        }?.also { painter -> synchronized(iconCache) { iconCache[key] = painter } }
     }
     return painter
 }

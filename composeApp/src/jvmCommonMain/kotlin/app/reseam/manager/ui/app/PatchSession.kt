@@ -2,7 +2,6 @@ package app.reseam.manager.ui.app
 
 import app.reseam.manager.AppGraph
 import app.reseam.manager.PatchEditor
-import app.reseam.manager.data.AndroidFit
 import app.reseam.manager.data.AppSource
 import app.reseam.manager.data.CommunityBundle
 import app.reseam.manager.data.Fit
@@ -19,6 +18,7 @@ import app.reseam.sdk.PatchPreset
 import app.reseam.sdk.PatchRef
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -28,13 +28,16 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
-import kotlinx.coroutines.flow.update
-import kotlinx.coroutines.flow.updateAndGet
+import kotlinx.coroutines.flow.takeWhile
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 
 /**
  * Starts from the version most patches support that runs on the device, never the installed copy: it may already be
@@ -53,8 +56,6 @@ class PatchSession(private val graph: AppGraph, val packageName: String, picked:
         graph.androidRequirements.fit(packageName, options, known)
     }.stateIn(scope, SharingStarted.Eagerly, emptyList())
 
-    private val checked = MutableStateFlow(false)
-
     private val sourceState = MutableStateFlow(picked)
 
     val source: StateFlow<AppSource?> = sourceState.asStateFlow()
@@ -62,6 +63,9 @@ class PatchSession(private val graph: AppGraph, val packageName: String, picked:
     private val editorState = MutableStateFlow<PatchEditor?>(null)
 
     val editor: StateFlow<PatchEditor?> = editorState.asStateFlow()
+
+    /** Held while the editor is built or an edit plans, so neither overwrites the other. */
+    private val editing = Mutex()
 
     private val editedState = MutableStateFlow(picked != null)
 
@@ -94,22 +98,19 @@ class PatchSession(private val graph: AppGraph, val packageName: String, picked:
         scope.launch {
             val mounted = graph.patchedApps.builds(packageName).first().firstOrNull()?.installMethod == InstallMethod.MOUNT
             mountState.value = mounted && graph.settings.settings.value.mountWithRoot
-            edit { it.mount(mountState.value) }
+            replan { it.mount(mountState.value) }
         }
         scope.launch {
-            catalogVersions.collectLatest { options ->
-                graph.androidRequirements.check(packageName, options.mapNotNull { it.versionName })
-                checked.value = true
-            }
+            catalogVersions.collectLatest { options -> graph.androidRequirements.check(packageName, options.mapNotNull { it.versionName }) }
         }
         scope.launch {
-            if (sourceState.value != null) return@launch
-            val options = combine(versions, checked, ::Pair)
-                .first { (options, checked) -> options.isNotEmpty() && (checked || options.first().android != AndroidFit.Unknown) }
-                .first
-            val recommended = options.first().versionName
-            val saved = graph.savedApks.apks.first().preferredFor(packageName, recommended)
-            sourceState.update { it ?: saved?.let { apk -> AppSource.Saved(apk.id, apk.versionName) } ?: AppSource.Download(recommended) }
+            var recommended: AppSource? = null
+            versions.filter { it.isNotEmpty() }
+                .map { it.first().versionName }
+                .distinctUntilChanged()
+                .map { version -> graph.savedApks.apks.first().preferredFor(packageName, version)?.let { AppSource.Saved(it.id, it.versionName) } ?: AppSource.Download(version) }
+                .takeWhile { sourceState.compareAndSet(recommended, it) }
+                .collect { recommended = it }
         }
         scope.launch {
             val build = graph.patchedApps.builds(packageName).first().maxByOrNull { it.patchedAtEpochMs }
@@ -117,11 +118,15 @@ class PatchSession(private val graph: AppGraph, val packageName: String, picked:
             if (graph.patchDrafts.of(packageName) != null) editedState.value = true
             combine(graph.bundles.active.filterNotNull(), sourceState.filterNotNull().map { it.versionName }.distinctUntilChanged()) { patches, version -> patches to version }
                 .collect { (patches, version) ->
-                    val allowed = graph.settings.settings.value.allowIncompatiblePatches
-                    val editor = graph.patchDrafts.of(packageName)?.let { PatchEditor.of(it, patches, version, allowed) }
-                        ?: build?.let { PatchEditor.of(it, patches, version, allowed) }
-                        ?: PatchEditor.from(patches, packageName, version, allowed)
-                    editorState.value = editor.mount(mountState.value)
+                    editing.withLock {
+                        val allowed = graph.settings.settings.value.allowIncompatiblePatches
+                        val draft = graph.patchDrafts.of(packageName)
+                        editorState.value = withContext(Dispatchers.Default) {
+                            (draft?.let { PatchEditor.of(it, patches, version, allowed) }
+                                ?: build?.let { PatchEditor.of(it, patches, version, allowed) }
+                                ?: PatchEditor.from(patches, packageName, version, allowed)).mount(mountState.value).prepared()
+                        }
+                    }
                 }
         }
         scope.launch {
@@ -131,7 +136,7 @@ class PatchSession(private val graph: AppGraph, val packageName: String, picked:
             }
         }
         scope.launch {
-            graph.settings.settings.map { it.allowIncompatiblePatches }.distinctUntilChanged().collect { allowed -> edit { it.allow(allowed) } }
+            graph.settings.settings.map { it.allowIncompatiblePatches }.distinctUntilChanged().collect { allowed -> replan { it.allow(allowed) } }
         }
     }
 
@@ -147,8 +152,8 @@ class PatchSession(private val graph: AppGraph, val packageName: String, picked:
 
     fun setMount(mount: Boolean) {
         mountState.value = mount
-        edit { it.mount(mount) }
         editedState.value = true
+        scope.launch { replan { it.mount(mount) } }
     }
 
     fun toggle(reference: PatchRef, enabled: Boolean) = userEdit { it.toggle(reference, enabled) }
@@ -163,14 +168,26 @@ class PatchSession(private val graph: AppGraph, val packageName: String, picked:
 
     fun review(source: CommunityBundle) = graph.sourceImports.open(SourceInput.Link(source.indexUrl))
 
+    /** The editor once the builds and edits already asked for have planned. */
+    suspend fun settled(): PatchEditor? = editing.withLock { editorState.value }
+
     /** The choice outlives the page, so leaving it keeps what the user picked. */
     private fun userEdit(transform: (PatchEditor) -> PatchEditor) {
-        val editor = editorState.updateAndGet { it?.let(transform) } ?: return
+        if (editorState.value == null) return
         editedState.value = true
-        scope.launch { graph.patchDrafts.save(PatchDraft(packageName, editor.selection(), editor.unused)) }
+        scope.launch {
+            withContext(NonCancellable) {
+                val editor = replan(transform) ?: return@withContext
+                graph.patchDrafts.save(PatchDraft(packageName, editor.selection(), editor.unused))
+            }
+        }
     }
 
-    private fun edit(transform: (PatchEditor) -> PatchEditor) = editorState.update { it?.let(transform) }
+    /** Plans [transform] of the editor off the main thread, after the builds and edits asked for before it. */
+    private suspend fun replan(transform: (PatchEditor) -> PatchEditor): PatchEditor? = editing.withLock {
+        val editor = editorState.value ?: return@withLock null
+        withContext(Dispatchers.Default) { transform(editor).prepared() }.also { editorState.value = it }
+    }
 
     override fun close() = scope.cancel()
 }

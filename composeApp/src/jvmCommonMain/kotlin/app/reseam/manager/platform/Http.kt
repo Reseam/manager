@@ -75,6 +75,9 @@ suspend fun httpText(url: String, headers: Map<String, String> = emptyMap(), bod
 
 suspend fun httpGetText(url: String, headers: Map<String, String> = emptyMap()): String = httpText(url, headers).body
 
+/** [url]'s text as [decode] reads it, off the main thread. */
+suspend fun <T> httpGetDecoded(url: String, decode: (String) -> T): T = withContext(Dispatchers.Default) { decode(httpGetText(url)) }
+
 suspend fun httpPostText(url: String, body: String, headers: Map<String, String> = emptyMap()): String = httpText(url, headers, body).body
 
 suspend fun httpDownload(
