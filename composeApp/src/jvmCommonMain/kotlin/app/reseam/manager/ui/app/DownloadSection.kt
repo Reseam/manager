@@ -60,7 +60,7 @@ internal fun DownloadSection(current: AppSource?, versions: List<VersionOption>,
                 val version = option.versionName ?: stringResource(Res.string.source_newest)
                 SourceItem(
                     source = source,
-                    title = if (mixed && option.sources.isNotEmpty()) stringResource(Res.string.source_version_from, version, option.sources.joinToString { it.name }) else version,
+                    title = if (mixed && option.sources.isNotEmpty()) stringResource(Res.string.source_version_from, version, option.sources.joinToString()) else version,
                     supporting = when {
                         site != null && missing -> stringResource(Res.string.source_not_on_site, site.name)
                         android is AndroidFit.Needs -> stringResource(Res.string.source_needs_android_count, android.android, count)

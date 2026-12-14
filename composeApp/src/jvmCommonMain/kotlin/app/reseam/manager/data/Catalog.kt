@@ -9,18 +9,16 @@ data class CatalogApp(val packageName: String, val patchCount: Int, val versions
 data class Catalog(val sources: Int, val apps: List<CatalogApp>, val universal: Int) {
     fun find(packageName: String): CatalogApp? = apps.firstOrNull { it.packageName == packageName }
 
-    fun versions(packageName: String): List<VersionOption> = find(packageName)?.versions ?: versionOptions(emptyList(), universal > 0)
+    fun versions(packageName: String): List<VersionOption> = find(packageName)?.versions ?: listOf(VersionOption(null, 0, emptyList()))
 
     companion object {
         /** [official] is the id of the official source. */
         fun of(patches: Map<String, List<PatchMetadata>>, official: String?): Catalog {
             val visible = patches.values.flatten().filter { !it.spec.hidden }
-            val universal = visible.count { it.universal }
-            val apps = patches.flatMap { (id, own) -> own.filter { !it.spec.hidden }.flatMap { patch -> patch.declared.map { VersionSource(id, patch.spec.bundle, id == official) to it } } }
-                .groupBy { (_, app) -> app.`package` }
-                .map { (packageName, entries) -> CatalogApp(packageName, entries.size, versionOptions(entries, universal > 0)) }
+            val apps = visible.flatMap { it.declared }.groupingBy { it.`package` }.eachCount()
+                .map { (packageName, count) -> CatalogApp(packageName, count, versionOptions(patches, packageName, official)) }
                 .sortedByDescending { it.patchCount }
-            return Catalog(patches.size, apps, universal)
+            return Catalog(patches.size, apps, visible.count { it.universal })
         }
     }
 }

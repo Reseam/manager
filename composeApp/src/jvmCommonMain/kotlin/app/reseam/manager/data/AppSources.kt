@@ -5,8 +5,13 @@ import app.reseam.manager.platform.DeviceProfile
 import app.reseam.manager.platform.InstalledApps
 import app.reseam.manager.platform.Transfer
 import app.reseam.manager.platform.enginePath
-import app.reseam.sdk.CompatiblePackage
+import app.reseam.manager.sdk.declared
+import app.reseam.manager.sdk.universal
+import app.reseam.sdk.AppVersion
 import app.reseam.sdk.InstallMethod
+import app.reseam.sdk.PatchMetadata
+import app.reseam.sdk.VersionsRequest
+import app.reseam.sdk.versions
 import app.reseam.sdk.writeSplitArchive
 import io.github.vinceglb.filekit.PlatformFile
 import io.github.vinceglb.filekit.absolutePath
@@ -53,23 +58,21 @@ sealed interface AndroidFit {
     data class Needs(val android: String) : AndroidFit
 }
 
-data class VersionSource(val id: String, val name: String, val official: Boolean)
-
-/** A version the patches of [sources] take. */
-data class VersionOption(val versionName: String?, val patchCount: Int, val sources: List<VersionSource>, val android: AndroidFit = AndroidFit.Unknown)
+/** No [version] stands for any version. */
+data class VersionOption(val version: AppVersion?, val patchCount: Int, val sources: List<String>, val android: AndroidFit = AndroidFit.Unknown) {
+    val versionName: String? get() = version?.name
+}
 
 /** The versions to recommend: the first overall, and the first of each source. */
 fun List<VersionOption>.recommended(): Set<String?> =
     (take(1) + flatMap { it.sources }.distinct().map { source -> first { source in it.sources } }).map { it.versionName }.toSet()
 
-/** The versions the official patches take come first. Patches for any app take every version, so they decide whether the newest is offered but are not counted. */
-fun versionOptions(entries: List<Pair<VersionSource, CompatiblePackage>>, universal: Boolean): List<VersionOption> {
-    fun option(version: String?, taking: List<Pair<VersionSource, CompatiblePackage>>) = VersionOption(version, taking.size, taking.map { it.first }.distinct().sortedByDescending { it.official })
-    val anyVersion = entries.filter { (_, app) -> app.versions.isEmpty() }
-    val pinned = entries.flatMap { entry -> entry.second.versions.map { it to entry } }.groupBy({ it.first }, { it.second }).entries
-        .map { (version, taking) -> option(version, taking + anyVersion) }
-        .sortedWith(compareByDescending<VersionOption> { option -> option.sources.any { it.official } }.thenByDescending { it.patchCount }.thenBy(NewestFirst) { it.versionName.orEmpty() })
-    return pinned + listOfNotNull(option(null, anyVersion).takeIf { anyVersion.isNotEmpty() || universal || pinned.isEmpty() })
+/** While the app uses the [official] source, it alone decides the recommendation. */
+fun versionOptions(patches: Map<String, List<PatchMetadata>>, packageName: String, official: String?, unused: Set<String> = emptySet()): List<VersionOption> {
+    val used = patches.filterKeys { it !in unused }
+    val preferred = (used[official] ?: used.values.flatten()).map { it.spec.bundle }.distinct()
+    val relevant = patches.values.flatten().filter { it.universal || it.declared.any { app -> app.`package` == packageName } }
+    return versions(VersionsRequest(relevant, packageName, preferred)).map { VersionOption(it.version, it.patches.toInt(), it.bundles) }
 }
 
 data class PickedApp(val packageName: String, val source: AppSource)

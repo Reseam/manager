@@ -6,10 +6,10 @@ import app.reseam.manager.data.AppSource
 import app.reseam.manager.data.CommunityBundle
 import app.reseam.manager.data.Fit
 import app.reseam.manager.data.PatchDraft
+import app.reseam.manager.data.PatchedAppRepository
 import app.reseam.manager.data.SiteListings
 import app.reseam.manager.data.SourceInput
 import app.reseam.manager.data.VersionOption
-import app.reseam.manager.data.preferredFor
 import app.reseam.manager.ui.components.AppLook
 import app.reseam.manager.ui.lookOf
 import app.reseam.sdk.InstallMethod
@@ -25,16 +25,13 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
-import kotlinx.coroutines.flow.takeWhile
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -51,23 +48,18 @@ class PatchSession(private val graph: AppGraph, val packageName: String, picked:
     private val appState = MutableStateFlow(AppLook(packageName, packageName))
     val app: StateFlow<AppLook> = appState.asStateFlow()
 
-    private val catalogVersions = graph.bundles.catalog.filterNotNull().map { it.versions(packageName) }
-
-    val versions: StateFlow<List<VersionOption>> = combine(catalogVersions, graph.androidRequirements.known) { options, known ->
-        graph.androidRequirements.fit(packageName, options, known)
-    }.stateIn(scope, SharingStarted.Eagerly, emptyList())
-
-    private val sourceState = MutableStateFlow(picked)
-
-    val source: StateFlow<AppSource?> = sourceState.asStateFlow()
-
-    /** What each download site has of the app; null while they're asked. */
-    val listings: StateFlow<SiteListings?> = flow { emit(graph.notices.attempt { graph.apkSources.listings(packageName) } ?: SiteListings(emptyMap())) }
-        .stateIn(scope, SharingStarted.Eagerly, null)
-
     private val editorState = MutableStateFlow<PatchEditor?>(null)
 
     val editor: StateFlow<PatchEditor?> = editorState.asStateFlow()
+
+    private val unusedSources = editorState.filterNotNull().map { it.unused }
+        .onStart { emit(graph.patchDrafts.of(packageName)?.unusedBundles ?: latestBuild()?.unusedBundles.orEmpty()) }
+        .distinctUntilChanged()
+
+    private val apk = ApkChoice(scope, graph, packageName, picked, unusedSources)
+    val versions: StateFlow<List<VersionOption>> = apk.versions
+    val source: StateFlow<AppSource?> = apk.source
+    val listings: StateFlow<SiteListings?> = apk.listings
 
     /** Held while the editor is built or an edit plans, so neither overwrites the other. */
     private val editing = Mutex()
@@ -96,25 +88,10 @@ class PatchSession(private val graph: AppGraph, val packageName: String, picked:
             replan { it.mount(mountState.value) }
         }
         scope.launch {
-            catalogVersions.collectLatest { options -> graph.androidRequirements.check(packageName, options.mapNotNull { it.versionName }) }
-        }
-        scope.launch {
-            val lastSite = latestBuild()?.downloadSite
-            var recommended: AppSource? = null
-            combine(versions.filter { it.isNotEmpty() }.map { it.first().versionName }, listings) { version, listings -> version to listings }
-                .map { (version, listings) ->
-                    graph.savedApks.apks.first().preferredFor(packageName, version)?.let { AppSource.Saved(it.id, it.versionName) }
-                        ?: AppSource.Download(version, listings?.best(version, lastSite)?.takeIf { it != listings.site(lastSite) }?.id ?: lastSite)
-                }
-                .distinctUntilChanged()
-                .takeWhile { sourceState.compareAndSet(recommended, it) }
-                .collect { recommended = it }
-        }
-        scope.launch {
             val build = latestBuild()
             if (!editedState.value) build?.let { fitState.value = it.fit }
             if (graph.patchDrafts.of(packageName) != null) editedState.value = true
-            combine(graph.bundles.active.filterNotNull(), sourceState.filterNotNull().map { it.versionName }.distinctUntilChanged()) { patches, version -> patches to version }
+            combine(graph.bundles.active.filterNotNull(), source.filterNotNull().map { it.versionName }.distinctUntilChanged()) { patches, version -> patches to version }
                 .collect { (patches, version) ->
                     editing.withLock {
                         val allowed = graph.settings.settings.value.allowIncompatiblePatches
@@ -128,20 +105,14 @@ class PatchSession(private val graph: AppGraph, val packageName: String, picked:
                 }
         }
         scope.launch {
-            graph.savedApks.apks.collect { apks ->
-                val saved = sourceState.value as? AppSource.Saved ?: return@collect
-                if (apks.none { it.id == saved.id }) sourceState.value = AppSource.Download(saved.versionName)
-            }
-        }
-        scope.launch {
             graph.settings.settings.map { it.allowIncompatiblePatches }.distinctUntilChanged().collect { allowed -> replan { it.allow(allowed) } }
         }
     }
 
-    private suspend fun latestBuild() = graph.patchedApps.builds(packageName).first().maxByOrNull { it.patchedAtEpochMs }
+    private suspend fun latestBuild() = graph.patchedApps.latest(packageName)
 
     fun choose(source: AppSource) {
-        sourceState.value = source
+        apk.choose(source)
         editedState.value = true
     }
 
@@ -191,3 +162,5 @@ class PatchSession(private val graph: AppGraph, val packageName: String, picked:
 
     override fun close() = scope.cancel()
 }
+
+internal suspend fun PatchedAppRepository.latest(packageName: String) = builds(packageName).first().maxByOrNull { it.patchedAtEpochMs }

@@ -1,5 +1,7 @@
 package app.reseam.manager.data
 
+import app.reseam.sdk.AppVersion
+import app.reseam.sdk.compareAppVersions
 import kotlinx.serialization.Serializable
 
 /** A site downloads come from, as the downloader service lists it. [default] is the one it answers for unless asked another. */
@@ -21,11 +23,11 @@ sealed interface SiteListing {
 
     /** The versions of its newest uploads, all of them when [complete]. */
     data class Listed(val versions: List<String>, val complete: Boolean) : SiteListing {
-        val newest: String? get() = versions.minWithOrNull(NewestFirst)
+        val newest: String? get() = versions.minWithOrNull(NewestVersionFirst)
 
         /** Sites list newest first, so a version newer than the newest listed isn't further down. */
         override fun has(version: String?) =
-            version == null || version in versions || (!complete && newest.let { it == null || !isNewerVersion(version, it) })
+            version == null || version in versions || (!complete && newest.let { it == null || compareAppVersions(AppVersion(version, null), AppVersion(it, null)) <= 0 })
     }
 }
 
@@ -43,10 +45,12 @@ class SiteListings(private val bySite: Map<DownloadSite, SiteListing>) {
      */
     fun best(version: String?, preferred: String?): DownloadSite? {
         val having = offered.filter { bySite.getValue(it).has(version) }
-        val newest = having.mapNotNull(::newestOf).minWithOrNull(NewestFirst)
+        val newest = having.mapNotNull(::newestOf).minWithOrNull(NewestVersionFirst)
         val candidates = if (version == null) having.filter { newestOf(it) == newest } else having
         return candidates.firstOrNull { it == site(preferred) } ?: candidates.firstOrNull()
     }
 
     private fun newestOf(site: DownloadSite): String? = (bySite[site] as? SiteListing.Listed)?.newest
 }
+
+private val NewestVersionFirst = Comparator<String> { a, b -> compareAppVersions(AppVersion(b, null), AppVersion(a, null)) }
