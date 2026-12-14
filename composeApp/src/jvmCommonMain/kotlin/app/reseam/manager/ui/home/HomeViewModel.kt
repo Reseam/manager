@@ -129,7 +129,9 @@ class HomeViewModel(private val graph: AppGraph) : ViewModel() {
 
     fun updateAllApps() = graph.appUpdater.start(appUpdates.value.filter { it.joinsUpdateAll }.map { it.update })
 
-    fun installUpdate() = graph.managerUpdates.install()
+    fun installUpdate() {
+        graph.managerUpdates.install()
+    }
 
     fun cancelUpdate() = graph.managerUpdates.cancel()
 }

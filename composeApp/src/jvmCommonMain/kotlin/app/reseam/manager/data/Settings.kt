@@ -17,6 +17,7 @@ data class Settings(
     val serverUrl: String = DefaultServerUrl,
     val autoUpdateBundles: Boolean = true,
     val autoUpdateApps: Boolean = false,
+    val autoUpdateManager: Boolean = true,
     val managerPrereleases: Boolean = false,
     val allowIncompatiblePatches: Boolean = false,
     val installer: Installer = Installer.Android,
@@ -31,6 +32,8 @@ data class Settings(
     val seenAnnouncement: Long = 0,
     /** The Manager version the background check last told about. */
     val notifiedManagerUpdate: String? = null,
+    /** The Manager version the background check installed, until that version starts and says so. */
+    val autoInstalledManager: String? = null,
     /** The patched apps it last said could update, by package. */
     val notifiedAppUpdates: Set<String> = emptySet(),
 )

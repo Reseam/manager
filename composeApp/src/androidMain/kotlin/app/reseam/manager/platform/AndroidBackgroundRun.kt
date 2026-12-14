@@ -29,6 +29,8 @@ class AndroidBackgroundRun(private val application: Application) : BackgroundRun
 
     private val lock = checkNotNull(application.getSystemService<PowerManager>()).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "reseam:patch")
 
+    override val idle: Boolean get() = started == 0 && titles.isEmpty()
+
     init {
         application.registerActivityLifecycleCallbacks(object : Application.ActivityLifecycleCallbacks {
             override fun onActivityStarted(activity: Activity) {

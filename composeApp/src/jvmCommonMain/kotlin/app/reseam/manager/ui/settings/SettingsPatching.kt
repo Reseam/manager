@@ -8,6 +8,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalUriHandler
 import app.reseam.manager.data.Settings
 import app.reseam.manager.platform.Permission
@@ -54,8 +55,19 @@ fun LazyListScope.patchingSection(
             val supporting = if (settings.autoUpdateBundles) Res.string.settings_update_supporting else Res.string.settings_update_supporting_off
             SwitchItem(stringResource(Res.string.settings_update), settings.autoUpdateBundles, viewModel::setAutoUpdateBundles, shape, supporting = stringResource(supporting), icon = Icons.Refresh)
         }
-        if (viewModel.canAutoUpdateApps) {
-            item { shape -> AutoUpdateAppsItem(settings.autoUpdateApps, permissions, onAutoUpdateApps, shape) }
+        if (viewModel.updatesInBackground) {
+            item { shape ->
+                NotifyingSwitchItem(
+                    stringResource(Res.string.settings_update_apps),
+                    settings.autoUpdateApps,
+                    permissions,
+                    onAutoUpdateApps,
+                    shape,
+                    supportingOn = stringResource(Res.string.settings_update_apps_supporting),
+                    supportingOff = stringResource(Res.string.settings_update_apps_supporting_off),
+                    icon = Icons.Patch,
+                )
+            }
             if (settings.autoUpdateApps && asksBeforeUpdates) {
                 item { shape ->
                     val uriHandler = LocalUriHandler.current
@@ -68,6 +80,18 @@ fun LazyListScope.patchingSection(
                         trailing = { ExternalMark() },
                     )
                 }
+            }
+            item { shape ->
+                NotifyingSwitchItem(
+                    stringResource(Res.string.settings_update_manager),
+                    settings.autoUpdateManager,
+                    permissions,
+                    viewModel::setAutoUpdateManager,
+                    shape,
+                    supportingOn = stringResource(Res.string.settings_update_apps_supporting),
+                    supportingOff = stringResource(Res.string.settings_update_manager_supporting_off),
+                    icon = Icons.Package,
+                )
             }
         }
         item { shape ->
@@ -100,9 +124,18 @@ fun PlayProtectDialog(onDismiss: () -> Unit) {
     )
 }
 
-/** Apps that change in the background have to be able to say so: the switch turns on once notifications are allowed. */
+/** What changes in the background has to be able to say so: the switch turns on once notifications are allowed. */
 @Composable
-private fun AutoUpdateAppsItem(enabled: Boolean, permissions: Permissions?, onChange: (Boolean) -> Unit, shape: Shape) {
+private fun NotifyingSwitchItem(
+    title: String,
+    enabled: Boolean,
+    permissions: Permissions?,
+    onChange: (Boolean) -> Unit,
+    shape: Shape,
+    supportingOn: String,
+    supportingOff: String,
+    icon: ImageVector,
+) {
     val notifying = permissions == null || Permission.Notifications in permissions.granted
     var onWhenAllowed by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(notifying, onWhenAllowed) {
@@ -113,7 +146,7 @@ private fun AutoUpdateAppsItem(enabled: Boolean, permissions: Permissions?, onCh
     }
     val on = enabled && notifying
     SwitchItem(
-        stringResource(Res.string.settings_update_apps),
+        title,
         on,
         { turnOn ->
             if (turnOn && !notifying) {
@@ -124,7 +157,7 @@ private fun AutoUpdateAppsItem(enabled: Boolean, permissions: Permissions?, onCh
             }
         },
         shape,
-        supporting = stringResource(if (on) Res.string.settings_update_apps_supporting else Res.string.settings_update_apps_supporting_off),
-        icon = Icons.Patch,
+        supporting = if (on) supportingOn else supportingOff,
+        icon = icon,
     )
 }

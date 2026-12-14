@@ -12,14 +12,12 @@ import app.reseam.manager.UpdateStatus
 import app.reseam.manager.data.AppSource
 import app.reseam.manager.data.Failure
 import app.reseam.manager.resources.Res
-import app.reseam.manager.resources.notify_manager_update_body
 import app.reseam.manager.resources.notify_update_check_body
 import app.reseam.manager.resources.notify_update_failed_body
 import app.reseam.manager.resources.notify_update_failed_title
 import app.reseam.manager.resources.notify_updated_title
 import app.reseam.manager.resources.notify_updates_available_title
 import app.reseam.manager.resources.notify_updates_ready_title
-import app.reseam.manager.resources.update_available
 import app.reseam.sdk.InstallMethod
 import kotlinx.coroutines.flow.first
 import org.jetbrains.compose.resources.getPluralString
@@ -27,9 +25,9 @@ import org.jetbrains.compose.resources.getString
 
 /**
  * Checks for a new Manager, new patches and new app versions, as opening Manager does. With auto-update on and
- * notifications allowed, so no app changes without the user hearing, patched apps update; when installing would ask
- * first (Play Protect), they get ready and wait for one tap. Otherwise the user hears they can update. Each finding is
- * told once. Mounted builds' crashes are told here too: they reach Manager only when it reads Android's logs.
+ * notifications allowed, so nothing changes without the user hearing, Manager and patched apps update; when installing
+ * would ask first (Play Protect), they get ready and wait for one tap. Otherwise the user hears they can update. Each
+ * finding is told once. Mounted builds' crashes are told here too: they reach Manager only when it reads Android's logs.
  */
 class AppUpdateWorker(context: Context, parameters: WorkerParameters) : CoroutineWorker(context, parameters) {
     private val notifications = UpdateNotifications(context)
@@ -37,7 +35,7 @@ class AppUpdateWorker(context: Context, parameters: WorkerParameters) : Coroutin
     override suspend fun doWork(): Result {
         val graph = (applicationContext as ReseamApplication).graph
         graph.updateChecks.refresh()
-        tellManagerUpdate(graph)
+        BackgroundManagerUpdate(graph, notifications).run(metered)
         val updates = graph.appUpdates.updates.first()
         when {
             !graph.settings.settings.value.autoUpdateApps || !notifications.enabled -> tellAppUpdates(graph, updates) { count, names ->
@@ -52,14 +50,6 @@ class AppUpdateWorker(context: Context, parameters: WorkerParameters) : Coroutin
         }
         graph.mountedCrashes?.collect()?.forEach { (app, report) -> applicationContext.notifyCrash(app, report) }
         return Result.success()
-    }
-
-    private suspend fun tellManagerUpdate(graph: AppGraph) {
-        val version = graph.managerUpdates.update.value?.version ?: return
-        if (graph.settings.settings.value.notifiedManagerUpdate == version) return
-        if (notifications.managerUpdate(getString(Res.string.update_available, version), getString(Res.string.notify_manager_update_body))) {
-            graph.settings.update { it.copy(notifiedManagerUpdate = version) }
-        }
     }
 
     /** Tells again only when an app joins the ones already told about; apps that updated are forgotten. */
@@ -95,8 +85,7 @@ class AppUpdateWorker(context: Context, parameters: WorkerParameters) : Coroutin
     }
 
     /** A new app version downloads only on a connection that isn't metered. */
-    private fun due(updates: List<AppUpdate>): List<AppUpdate> {
-        val metered = checkNotNull(applicationContext.getSystemService<ConnectivityManager>()).isActiveNetworkMetered
-        return updates.filter { !metered || it.source !is AppSource.Download }
-    }
+    private fun due(updates: List<AppUpdate>): List<AppUpdate> = updates.filter { !metered || it.source !is AppSource.Download }
+
+    private val metered: Boolean get() = checkNotNull(applicationContext.getSystemService<ConnectivityManager>()).isActiveNetworkMetered
 }

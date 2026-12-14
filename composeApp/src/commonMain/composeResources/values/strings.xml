@@ -315,6 +315,10 @@
         <item quantity="other">%1$d patched apps can update</item>
     </plurals>
     <string name="notify_manager_update_body">Open Reseam Manager to update</string>
+    <string name="notify_manager_update_ready_body">Tap to install</string>
+    <string name="notify_manager_update_failed_title">Reseam Manager couldn't update</string>
+    <string name="notify_manager_updated_title">Reseam Manager updated</string>
+    <string name="notify_manager_updated_body">Now on version %1$s</string>
     <string name="notify_crash_title">%1$s crashed</string>
     <string name="notify_crash_body">Tap to see the crash report</string>
     <plurals name="notify_updates_ready_title">
@@ -394,6 +398,8 @@
     <string name="settings_update_apps">Auto-update patched apps</string>
     <string name="settings_update_apps_supporting">Every few hours</string>
     <string name="settings_update_apps_supporting_off">Notifies when apps can update</string>
+    <string name="settings_update_manager">Auto-update Reseam Manager</string>
+    <string name="settings_update_manager_supporting_off">Notifies when it can update</string>
     <string name="settings_play_protect">Play Protect asks before each update</string>
     <string name="settings_play_protect_supporting">You'll get a notification when updates are ready. To skip the prompt, open Play Protect, tap the gear, and turn off “Scan apps with Play Protect”.</string>
     <string name="play_protect_dialog_body">With Play Protect on, updates can't install on their own. Reseam Manager prepares them in the background and lets you know, so you can install them with a tap.\n\nTo update automatically, open Play Protect, tap the gear, and turn off “Scan apps with Play Protect”.</string>

@@ -16,6 +16,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.reseam.manager.platform.CrashIdExtra
 import app.reseam.manager.platform.ShowCrashAction
 import app.reseam.manager.platform.UpdateAppsAction
+import app.reseam.manager.platform.UpdateManagerAction
 import app.reseam.manager.platform.sourceInput
 import app.reseam.manager.ui.ReseamApp
 import app.reseam.manager.ui.theme.Opacity
@@ -61,6 +62,7 @@ class MainActivity : ComponentActivity() {
     private fun handle(intent: Intent) {
         when (intent.action) {
             UpdateAppsAction -> graph.updateAllApps()
+            UpdateManagerAction -> graph.managerUpdates.install()
             ShowCrashAction -> intent.getStringExtra(CrashIdExtra)?.let(graph::showCrash)
         }
         intent.sourceInput()?.let(graph.sourceImports::open)

@@ -4,6 +4,7 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
+import android.content.Intent
 import android.content.res.Configuration
 import android.os.Build
 import androidx.core.app.NotificationCompat
@@ -49,27 +50,25 @@ fun createNotificationChannels(context: Context) {
 /** Opens Manager and starts every update it found. */
 const val UpdateAppsAction = "app.reseam.manager.action.UPDATE_APPS"
 
-internal fun updateApps(context: Context): PendingIntent = PendingIntent.getActivity(
-    context,
-    0,
-    checkNotNull(context.packageManager.getLaunchIntentForPackage(context.packageName)).setAction(UpdateAppsAction),
-    PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
-)
+internal fun updateApps(context: Context): PendingIntent = launchManager(context) { setAction(UpdateAppsAction) }
+
+/** Opens Manager and installs the Manager update it downloaded. */
+const val UpdateManagerAction = "app.reseam.manager.action.UPDATE_MANAGER"
+
+internal fun updateManager(context: Context): PendingIntent = launchManager(context) { setAction(UpdateManagerAction) }
 
 const val ShowCrashAction = "app.reseam.manager.action.SHOW_CRASH"
 const val CrashIdExtra = "app.reseam.manager.extra.CRASH_ID"
 
-internal fun showCrash(context: Context, id: String): PendingIntent = PendingIntent.getActivity(
-    context,
-    id.hashCode(),
-    checkNotNull(context.packageManager.getLaunchIntentForPackage(context.packageName)).setAction(ShowCrashAction).putExtra(CrashIdExtra, id),
-    PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
-)
+internal fun showCrash(context: Context, id: String): PendingIntent =
+    launchManager(context, id.hashCode()) { setAction(ShowCrashAction).putExtra(CrashIdExtra, id) }
 
-internal fun openManager(context: Context): PendingIntent = PendingIntent.getActivity(
+internal fun openManager(context: Context): PendingIntent = launchManager(context) { this }
+
+private fun launchManager(context: Context, requestCode: Int = 0, intent: Intent.() -> Intent): PendingIntent = PendingIntent.getActivity(
     context,
-    0,
-    context.packageManager.getLaunchIntentForPackage(context.packageName),
+    requestCode,
+    checkNotNull(context.packageManager.getLaunchIntentForPackage(context.packageName)).intent(),
     PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
 )
 

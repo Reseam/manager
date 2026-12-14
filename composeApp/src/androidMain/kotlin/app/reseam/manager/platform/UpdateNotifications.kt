@@ -12,6 +12,9 @@ class UpdateNotifications(private val context: Context) {
 
     fun managerUpdate(title: String, text: String): Boolean = post(ManagerUpdateNotificationId, title, text, openManager(context))
 
+    /** A downloaded Manager update that waits only for the user: tapping installs it. */
+    fun readyManagerUpdate(title: String, text: String): Boolean = post(ManagerUpdateNotificationId, title, text, updateManager(context))
+
     /** Patched apps that can update, updated, or couldn't: the newest replaces the one before. */
     fun appUpdates(title: String, text: String): Boolean = post(AppUpdatesNotificationId, title, text, openManager(context))
 

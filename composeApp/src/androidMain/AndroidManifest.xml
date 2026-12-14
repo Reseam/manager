@@ -82,6 +82,14 @@
             android:name=".platform.InstallResultReceiver"
             android:exported="false" />
 
+        <receiver
+            android:name=".platform.ManagerReplacedReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
         <service
             android:name=".platform.PatchingService"
             android:exported="false"
