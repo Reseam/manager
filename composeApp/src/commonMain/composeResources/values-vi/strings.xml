@@ -295,6 +295,10 @@
         <item quantity="other">%1$d ứng dụng đã vá có thể cập nhật</item>
     </plurals>
     <string name="notify_manager_update_body">Mở Reseam Manager để cập nhật</string>
+    <string name="notify_manager_update_ready_body">Nhấn để cài đặt</string>
+    <string name="notify_manager_update_failed_title">Không cập nhật được Reseam Manager</string>
+    <string name="notify_manager_updated_title">Đã cập nhật Reseam Manager</string>
+    <string name="notify_manager_updated_body">Hiện là phiên bản %1$s</string>
     <string name="notify_crash_title">%1$s đã gặp sự cố</string>
     <string name="notify_crash_body">Chạm để xem báo cáo sự cố</string>
     <plurals name="notify_updates_ready_title">
@@ -369,6 +373,8 @@
     <string name="settings_update_apps">Tự động cập nhật ứng dụng đã vá</string>
     <string name="settings_update_apps_supporting">Vài giờ một lần</string>
     <string name="settings_update_apps_supporting_off">Thông báo khi ứng dụng có thể cập nhật</string>
+    <string name="settings_update_manager">Tự động cập nhật Reseam Manager</string>
+    <string name="settings_update_manager_supporting_off">Thông báo khi có thể cập nhật</string>
     <string name="settings_play_protect">Play Protect hỏi trước mỗi lần cập nhật</string>
     <string name="settings_play_protect_supporting">Bạn sẽ nhận được thông báo khi bản cập nhật đã sẵn sàng. Để bỏ qua lời nhắc, hãy mở Play Protect, nhấn vào biểu tượng bánh răng rồi tắt “Quét ứng dụng bằng Play Protect”.</string>
     <string name="play_protect_dialog_body">Khi Play Protect đang bật, bản cập nhật không thể tự cài đặt. Reseam Manager chuẩn bị bản cập nhật trong nền và thông báo cho bạn, để bạn cài đặt chỉ với một lần nhấn.\n\nĐể tự động cập nhật, hãy mở Play Protect, nhấn vào biểu tượng bánh răng rồi tắt “Quét ứng dụng bằng Play Protect”.</string>

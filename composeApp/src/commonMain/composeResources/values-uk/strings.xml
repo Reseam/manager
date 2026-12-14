@@ -340,6 +340,10 @@
         <item quantity="other">%1$d пропатченого застосунку можна оновити</item>
     </plurals>
     <string name="notify_manager_update_body">Відкрийте Reseam Manager, щоб оновити</string>
+    <string name="notify_manager_update_ready_body">Торкніться, щоб встановити</string>
+    <string name="notify_manager_update_failed_title">Не вдалося оновити Reseam Manager</string>
+    <string name="notify_manager_updated_title">Reseam Manager оновлено</string>
+    <string name="notify_manager_updated_body">Тепер версія %1$s</string>
     <string name="notify_crash_title">%1$s аварійно завершився</string>
     <string name="notify_crash_body">Торкніться, щоб переглянути звіт про збій</string>
     <plurals name="notify_updates_ready_title">
@@ -429,6 +433,8 @@
     <string name="settings_update_apps">Автоматично оновлювати пропатчені застосунки</string>
     <string name="settings_update_apps_supporting">Кожні кілька годин</string>
     <string name="settings_update_apps_supporting_off">Сповіщає, коли застосунки можна оновити</string>
+    <string name="settings_update_manager">Автоматично оновлювати Reseam Manager</string>
+    <string name="settings_update_manager_supporting_off">Сповіщає, коли можна оновити</string>
     <string name="settings_play_protect">Play Захист запитує перед кожним оновленням</string>
     <string name="settings_play_protect_supporting">Ви отримаєте сповіщення, коли оновлення будуть готові. Щоб пропускати запит, відкрийте Play Захист, торкніться значка шестірні й вимкніть «Сканувати застосунки за допомогою Play Захисту».</string>
     <string name="play_protect_dialog_body">Поки Play Захист увімкнено, оновлення не можуть встановлюватися самі. Reseam Manager готує їх у фоні й повідомляє вас, щоб ви встановили їх одним торканням.\n\nЩоб оновлювати автоматично, відкрийте Play Захист, торкніться значка шестірні й вимкніть «Сканувати застосунки за допомогою Play Захисту».</string>

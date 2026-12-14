@@ -310,6 +310,10 @@
         <item quantity="other">%1$d पैच किए गए ऐप अपडेट हो सकते हैं</item>
     </plurals>
     <string name="notify_manager_update_body">अपडेट करने के लिए Reseam Manager खोलें</string>
+    <string name="notify_manager_update_ready_body">इंस्टॉल करने के लिए टैप करें</string>
+    <string name="notify_manager_update_failed_title">Reseam Manager अपडेट नहीं हो सका</string>
+    <string name="notify_manager_updated_title">Reseam Manager अपडेट हो गया</string>
+    <string name="notify_manager_updated_body">अब वर्शन %1$s पर</string>
     <string name="notify_crash_title">%1$s क्रैश हो गया</string>
     <string name="notify_crash_body">क्रैश रिपोर्ट देखने के लिए टैप करें</string>
     <plurals name="notify_updates_ready_title">
@@ -389,6 +393,8 @@
     <string name="settings_update_apps">पैच किए गए ऐप अपने-आप अपडेट करें</string>
     <string name="settings_update_apps_supporting">हर कुछ घंटे में</string>
     <string name="settings_update_apps_supporting_off">ऐप अपडेट हो सकें तो सूचना देता है</string>
+    <string name="settings_update_manager">Reseam Manager अपने-आप अपडेट करें</string>
+    <string name="settings_update_manager_supporting_off">अपडेट उपलब्ध होने पर सूचना देता है</string>
     <string name="settings_play_protect">Play Protect हर अपडेट से पहले पूछता है</string>
     <string name="settings_play_protect_supporting">अपडेट तैयार होने पर आपको नोटिफ़िकेशन मिलेगा। यह पूछना बंद करने के लिए Play Protect खोलें, गियर पर टैप करें और “Play Protect की मदद से ऐप्लिकेशन स्कैन करें” बंद कर दें।</string>
     <string name="play_protect_dialog_body">Play Protect चालू होने पर अपडेट अपने-आप इंस्टॉल नहीं हो सकते। Reseam Manager उन्हें बैकग्राउंड में तैयार करता है और आपको बताता है, ताकि आप एक टैप में उन्हें इंस्टॉल कर सकें।\n\nअपने-आप अपडेट करने के लिए Play Protect खोलें, गियर पर टैप करें और “Play Protect की मदद से ऐप्लिकेशन स्कैन करें” बंद कर दें।</string>

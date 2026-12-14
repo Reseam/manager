@@ -310,6 +310,10 @@
         <item quantity="other">%1$d پیچ شدہ ایپس اپ ڈیٹ ہو سکتی ہیں</item>
     </plurals>
     <string name="notify_manager_update_body">اپ ڈیٹ کرنے کے لیے Reseam Manager کھولیں</string>
+    <string name="notify_manager_update_ready_body">انسٹال کرنے کے لیے تھپتھپائیں</string>
+    <string name="notify_manager_update_failed_title">Reseam Manager اپ ڈیٹ نہیں ہو سکا</string>
+    <string name="notify_manager_updated_title">Reseam Manager اپ ڈیٹ ہو گیا</string>
+    <string name="notify_manager_updated_body">اب ورژن %1$s</string>
     <string name="notify_crash_title">%1$s کریش ہو گیا</string>
     <string name="notify_crash_body">کریش رپورٹ دیکھنے کے لیے تھپتھپائیں</string>
     <plurals name="notify_updates_ready_title">
@@ -389,6 +393,8 @@
     <string name="settings_update_apps">پیچ شدہ ایپس خودکار طور پر اپ ڈیٹ کریں</string>
     <string name="settings_update_apps_supporting">ہر چند گھنٹے بعد</string>
     <string name="settings_update_apps_supporting_off">ایپ اپ ڈیٹس دستیاب ہونے پر اطلاع دیتا ہے</string>
+    <string name="settings_update_manager">Reseam Manager خودکار طور پر اپ ڈیٹ کریں</string>
+    <string name="settings_update_manager_supporting_off">اپ ڈیٹ دستیاب ہونے پر اطلاع دیتا ہے</string>
     <string name="settings_play_protect">Play Protect ہر اپ ڈیٹ سے پہلے پوچھتا ہے</string>
     <string name="settings_play_protect_supporting">اپ ڈیٹس تیار ہونے پر آپ کو اطلاع ملے گی۔ یہ پرامپٹ ختم کرنے کے لیے Play Protect کھولیں، گیئر پر تھپتھپائیں، اور “Play Protect کے ساتھ ایپس اسکین کریں” آف کریں۔</string>
     <string name="play_protect_dialog_body">Play Protect آن ہونے پر اپ ڈیٹس خود بخود انسٹال نہیں ہو سکتیں۔ Reseam Manager انہیں پس منظر میں تیار کر کے آپ کو بتاتا ہے، تاکہ آپ ایک بار تھپتھپا کر انہیں انسٹال کر سکیں۔\n\nخودکار طور پر اپ ڈیٹ کرنے کے لیے Play Protect کھولیں، گیئر پر تھپتھپائیں، اور “Play Protect کے ساتھ ایپس اسکین کریں” آف کریں۔</string>

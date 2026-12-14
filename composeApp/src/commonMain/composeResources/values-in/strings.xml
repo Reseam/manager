@@ -295,6 +295,10 @@
         <item quantity="other">%1$d aplikasi yang di-patch dapat diupdate</item>
     </plurals>
     <string name="notify_manager_update_body">Buka Reseam Manager untuk mengupdate</string>
+    <string name="notify_manager_update_ready_body">Ketuk untuk memasang</string>
+    <string name="notify_manager_update_failed_title">Reseam Manager tidak dapat diupdate</string>
+    <string name="notify_manager_updated_title">Reseam Manager telah diupdate</string>
+    <string name="notify_manager_updated_body">Sekarang versi %1$s</string>
     <string name="notify_crash_title">%1$s mengalami kerusakan</string>
     <string name="notify_crash_body">Ketuk untuk melihat laporan kerusakan</string>
     <plurals name="notify_updates_ready_title">
@@ -369,6 +373,8 @@
     <string name="settings_update_apps">Update aplikasi yang di-patch otomatis</string>
     <string name="settings_update_apps_supporting">Setiap beberapa jam</string>
     <string name="settings_update_apps_supporting_off">Memberi tahu saat aplikasi dapat diupdate</string>
+    <string name="settings_update_manager">Update Reseam Manager otomatis</string>
+    <string name="settings_update_manager_supporting_off">Memberi tahu saat dapat diupdate</string>
     <string name="settings_play_protect">Play Protect bertanya sebelum setiap update</string>
     <string name="settings_play_protect_supporting">Anda akan mendapat notifikasi saat update siap. Untuk melewati konfirmasi, buka Play Protect, ketuk ikon roda gigi, lalu nonaktifkan “Pindai aplikasi dengan Play Protect”.</string>
     <string name="play_protect_dialog_body">Saat Play Protect aktif, update tidak bisa terpasang sendiri. Reseam Manager menyiapkannya di latar belakang dan memberi tahu Anda, sehingga Anda bisa memasangnya dengan sekali ketuk.\n\nUntuk mengupdate otomatis, buka Play Protect, ketuk ikon roda gigi, lalu nonaktifkan “Pindai aplikasi dengan Play Protect”.</string>

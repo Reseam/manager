@@ -295,6 +295,10 @@
         <item quantity="other">%1$d 件のパッチ適用済みアプリをアップデートできます</item>
     </plurals>
     <string name="notify_manager_update_body">アップデートするには Reseam Manager を開いてください</string>
+    <string name="notify_manager_update_ready_body">タップしてインストール</string>
+    <string name="notify_manager_update_failed_title">Reseam Manager をアップデートできませんでした</string>
+    <string name="notify_manager_updated_title">Reseam Manager をアップデートしました</string>
+    <string name="notify_manager_updated_body">バージョン %1$s になりました</string>
     <string name="notify_crash_title">%1$s がクラッシュしました</string>
     <string name="notify_crash_body">タップしてクラッシュレポートを表示</string>
     <plurals name="notify_updates_ready_title">
@@ -369,6 +373,8 @@
     <string name="settings_update_apps">パッチ適用済みアプリを自動アップデート</string>
     <string name="settings_update_apps_supporting">数時間ごと</string>
     <string name="settings_update_apps_supporting_off">アプリをアップデートできるときに通知します</string>
+    <string name="settings_update_manager">Reseam Manager を自動アップデート</string>
+    <string name="settings_update_manager_supporting_off">アップデートできるときに通知します</string>
     <string name="settings_play_protect">Play プロテクトがアップデートのたびに確認します</string>
     <string name="settings_play_protect_supporting">アップデートの準備ができると通知が届きます。確認を省くには、Play プロテクトを開いて歯車をタップし、「Play プロテクトによるアプリのスキャン」をオフにしてください。</string>
     <string name="play_protect_dialog_body">Play プロテクトがオンの場合、アップデートは自動でインストールできません。Reseam Manager がバックグラウンドで準備して知らせるので、タップするだけでインストールできます。\n\n自動でアップデートするには、Play プロテクトを開いて歯車をタップし、「Play プロテクトによるアプリのスキャン」をオフにしてください。</string>

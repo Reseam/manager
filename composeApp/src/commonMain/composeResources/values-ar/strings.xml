@@ -370,6 +370,10 @@
         <item quantity="other">تتوفر تحديثات لـ %1$d تطبيق معدَّل</item>
     </plurals>
     <string name="notify_manager_update_body">افتح Reseam Manager للتحديث</string>
+    <string name="notify_manager_update_ready_body">انقر للتثبيت</string>
+    <string name="notify_manager_update_failed_title">تعذّر تحديث Reseam Manager</string>
+    <string name="notify_manager_updated_title">تم تحديث Reseam Manager</string>
+    <string name="notify_manager_updated_body">يعمل الآن بالإصدار %1$s</string>
     <string name="notify_crash_title">تعطّل %1$s</string>
     <string name="notify_crash_body">اضغط لرؤية تقرير العطل</string>
     <plurals name="notify_updates_ready_title">
@@ -469,6 +473,8 @@
     <string name="settings_update_apps">تحديث التطبيقات المعدَّلة تلقائيًا</string>
     <string name="settings_update_apps_supporting">كل بضع ساعات</string>
     <string name="settings_update_apps_supporting_off">يُعلمك عندما تتوفر تحديثات للتطبيقات</string>
+    <string name="settings_update_manager">تحديث Reseam Manager تلقائيًا</string>
+    <string name="settings_update_manager_supporting_off">يُعلمك عندما يتوفر تحديث</string>
     <string name="settings_play_protect">يسأل Play Protect قبل كل تحديث</string>
     <string name="settings_play_protect_supporting">سيصلك إشعار عندما تصبح التحديثات جاهزة. لتخطي هذا الطلب، افتح Play Protect، وانقر على رمز الترس، ثم أوقف «فحص التطبيقات باستخدام Play Protect».</string>
     <string name="play_protect_dialog_body">عند تفعيل Play Protect، لا يمكن تثبيت التحديثات تلقائيًا. يجهّزها Reseam Manager في الخلفية ثم يُعلمك، لتثبّتها بنقرة واحدة.\n\nللتحديث تلقائيًا، افتح Play Protect، وانقر على رمز الترس، ثم أوقف «فحص التطبيقات باستخدام Play Protect».</string>

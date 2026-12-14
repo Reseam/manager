@@ -310,6 +310,10 @@
         <item quantity="other">%1$d yamalanmış uygulama güncellenebilir</item>
     </plurals>
     <string name="notify_manager_update_body">Güncellemek için Reseam Manager'ı açın</string>
+    <string name="notify_manager_update_ready_body">Yüklemek için dokunun</string>
+    <string name="notify_manager_update_failed_title">Reseam Manager güncellenemedi</string>
+    <string name="notify_manager_updated_title">Reseam Manager güncellendi</string>
+    <string name="notify_manager_updated_body">Artık %1$s sürümünde</string>
     <string name="notify_crash_title">%1$s çöktü</string>
     <string name="notify_crash_body">Çökme raporunu görmek için dokun</string>
     <plurals name="notify_updates_ready_title">
@@ -389,6 +393,8 @@
     <string name="settings_update_apps">Yamalanmış uygulamaları otomatik güncelle</string>
     <string name="settings_update_apps_supporting">Birkaç saatte bir</string>
     <string name="settings_update_apps_supporting_off">Uygulamalar güncellenebildiğinde bildirir</string>
+    <string name="settings_update_manager">Reseam Manager'ı otomatik güncelle</string>
+    <string name="settings_update_manager_supporting_off">Güncellenebildiğinde bildirir</string>
     <string name="settings_play_protect">Play Protect her güncellemeden önce sorar</string>
     <string name="settings_play_protect_supporting">Güncellemeler hazır olduğunda bildirim alırsınız. İstemi atlamak için Play Protect'i açın, dişli simgesine dokunun ve “Uygulamaları Play Protect ile tara” seçeneğini kapatın.</string>
     <string name="play_protect_dialog_body">Play Protect açıkken güncellemeler kendiliğinden yüklenemez. Reseam Manager bunları arka planda hazırlar ve size haber verir, böylece tek dokunuşla yükleyebilirsiniz.\n\nOtomatik güncellemek için Play Protect'i açın, dişli simgesine dokunun ve “Uygulamaları Play Protect ile tara” seçeneğini kapatın.</string>

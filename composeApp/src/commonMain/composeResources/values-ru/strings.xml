@@ -340,6 +340,10 @@
         <item quantity="other">Можно обновить %1$d пропатченного приложения</item>
     </plurals>
     <string name="notify_manager_update_body">Откройте Reseam Manager, чтобы обновить</string>
+    <string name="notify_manager_update_ready_body">Нажмите, чтобы установить</string>
+    <string name="notify_manager_update_failed_title">Не удалось обновить Reseam Manager</string>
+    <string name="notify_manager_updated_title">Reseam Manager обновлён</string>
+    <string name="notify_manager_updated_body">Теперь версия %1$s</string>
     <string name="notify_crash_title">%1$s завершился сбоем</string>
     <string name="notify_crash_body">Нажмите, чтобы посмотреть отчёт о сбое</string>
     <plurals name="notify_updates_ready_title">
@@ -429,6 +433,8 @@
     <string name="settings_update_apps">Автообновление пропатченных приложений</string>
     <string name="settings_update_apps_supporting">Каждые несколько часов</string>
     <string name="settings_update_apps_supporting_off">Уведомляет, когда приложения можно обновить</string>
+    <string name="settings_update_manager">Автообновление Reseam Manager</string>
+    <string name="settings_update_manager_supporting_off">Уведомляет, когда можно обновить</string>
     <string name="settings_play_protect">Play Защита спрашивает перед каждым обновлением</string>
     <string name="settings_play_protect_supporting">Вы получите уведомление, когда обновления будут готовы. Чтобы запроса не было, откройте Play Защиту, нажмите на шестерёнку и отключите «Проверять приложения в Play Защите».</string>
     <string name="play_protect_dialog_body">Когда Play Защита включена, обновления не могут устанавливаться сами. Reseam Manager готовит их в фоне и сообщает вам, чтобы вы установили их одним нажатием.\n\nЧтобы обновлять автоматически, откройте Play Защиту, нажмите на шестерёнку и отключите «Проверять приложения в Play Защите».</string>

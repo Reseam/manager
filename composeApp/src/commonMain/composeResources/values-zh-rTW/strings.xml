@@ -295,6 +295,10 @@
         <item quantity="other">%1$d 個已修補的應用程式可以更新</item>
     </plurals>
     <string name="notify_manager_update_body">開啟 Reseam Manager 進行更新</string>
+    <string name="notify_manager_update_ready_body">輕觸即可安裝</string>
+    <string name="notify_manager_update_failed_title">Reseam Manager 無法更新</string>
+    <string name="notify_manager_updated_title">Reseam Manager 已更新</string>
+    <string name="notify_manager_updated_body">目前版本 %1$s</string>
     <string name="notify_crash_title">%1$s 已當機</string>
     <string name="notify_crash_body">輕觸以查看當機報告</string>
     <plurals name="notify_updates_ready_title">
@@ -369,6 +373,8 @@
     <string name="settings_update_apps">自動更新已修補的應用程式</string>
     <string name="settings_update_apps_supporting">每隔幾小時</string>
     <string name="settings_update_apps_supporting_off">應用程式可以更新時發出通知</string>
+    <string name="settings_update_manager">自動更新 Reseam Manager</string>
+    <string name="settings_update_manager_supporting_off">可以更新時發出通知</string>
     <string name="settings_play_protect">每次更新前 Play 安全防護都會詢問</string>
     <string name="settings_play_protect_supporting">更新準備就緒時你會收到通知。如要略過提示，請開啟 Play 安全防護，輕觸齒輪圖示，然後關閉「使用 Play 安全防護掃描應用程式」。</string>
     <string name="play_protect_dialog_body">開啟 Play 安全防護時，更新無法自動安裝。Reseam Manager 會在背景準備好更新並通知你，你只要輕觸一下即可安裝。\n\n如要自動更新，請開啟 Play 安全防護，輕觸齒輪圖示，然後關閉「使用 Play 安全防護掃描應用程式」。</string>

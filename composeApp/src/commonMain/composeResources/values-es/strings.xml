@@ -310,6 +310,10 @@
         <item quantity="other">%1$d apps parcheadas se pueden actualizar</item>
     </plurals>
     <string name="notify_manager_update_body">Abre Reseam Manager para actualizar</string>
+    <string name="notify_manager_update_ready_body">Toca para instalar</string>
+    <string name="notify_manager_update_failed_title">No se pudo actualizar Reseam Manager</string>
+    <string name="notify_manager_updated_title">Reseam Manager se actualizó</string>
+    <string name="notify_manager_updated_body">Ahora en la versión %1$s</string>
     <string name="notify_crash_title">%1$s falló</string>
     <string name="notify_crash_body">Toca para ver el informe de fallo</string>
     <plurals name="notify_updates_ready_title">
@@ -389,6 +393,8 @@
     <string name="settings_update_apps">Actualizar apps parcheadas automáticamente</string>
     <string name="settings_update_apps_supporting">Cada pocas horas</string>
     <string name="settings_update_apps_supporting_off">Avisa cuando hay apps que se pueden actualizar</string>
+    <string name="settings_update_manager">Actualizar Reseam Manager automáticamente</string>
+    <string name="settings_update_manager_supporting_off">Avisa cuando se puede actualizar</string>
     <string name="settings_play_protect">Play Protect pregunta antes de cada actualización</string>
     <string name="settings_play_protect_supporting">Recibirás una notificación cuando las actualizaciones estén listas. Para evitar la pregunta, abre Play Protect, toca el engranaje y desactiva “Analizar apps con Play Protect”.</string>
     <string name="play_protect_dialog_body">Con Play Protect activado, las actualizaciones no se pueden instalar solas. Reseam Manager las prepara en segundo plano y te avisa, para que las instales con un toque.\n\nPara actualizar automáticamente, abre Play Protect, toca el engranaje y desactiva “Analizar apps con Play Protect”.</string>

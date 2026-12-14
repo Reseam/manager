@@ -295,6 +295,10 @@
         <item quantity="other">%1$d 个打过补丁的应用可以更新</item>
     </plurals>
     <string name="notify_manager_update_body">打开 Reseam Manager 进行更新</string>
+    <string name="notify_manager_update_ready_body">点按即可安装</string>
+    <string name="notify_manager_update_failed_title">Reseam Manager 无法更新</string>
+    <string name="notify_manager_updated_title">Reseam Manager 已更新</string>
+    <string name="notify_manager_updated_body">当前版本 %1$s</string>
     <string name="notify_crash_title">%1$s 已崩溃</string>
     <string name="notify_crash_body">点按查看崩溃报告</string>
     <plurals name="notify_updates_ready_title">
@@ -369,6 +373,8 @@
     <string name="settings_update_apps">自动更新已打补丁的应用</string>
     <string name="settings_update_apps_supporting">每隔几小时</string>
     <string name="settings_update_apps_supporting_off">应用可以更新时发出通知</string>
+    <string name="settings_update_manager">自动更新 Reseam Manager</string>
+    <string name="settings_update_manager_supporting_off">可以更新时发出通知</string>
     <string name="settings_play_protect">每次更新前 Play 保护机制都会询问</string>
     <string name="settings_play_protect_supporting">更新准备就绪时你会收到通知。如需跳过提示，请打开 Play 保护机制，点按齿轮图标，然后关闭“使用 Play 保护机制扫描应用”。</string>
     <string name="play_protect_dialog_body">开启 Play 保护机制时，更新无法自动安装。Reseam Manager 会在后台准备好更新并通知你，你只需点按一下即可安装。\n\n如需自动更新，请打开 Play 保护机制，点按齿轮图标，然后关闭“使用 Play 保护机制扫描应用”。</string>

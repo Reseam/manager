@@ -295,6 +295,10 @@
         <item quantity="other">แอปที่แพตช์แล้ว %1$d แอปอัปเดตได้</item>
     </plurals>
     <string name="notify_manager_update_body">เปิด Reseam Manager เพื่ออัปเดต</string>
+    <string name="notify_manager_update_ready_body">แตะเพื่อติดตั้ง</string>
+    <string name="notify_manager_update_failed_title">อัปเดต Reseam Manager ไม่ได้</string>
+    <string name="notify_manager_updated_title">อัปเดต Reseam Manager แล้ว</string>
+    <string name="notify_manager_updated_body">ตอนนี้เป็นเวอร์ชัน %1$s</string>
     <string name="notify_crash_title">%1$s ขัดข้อง</string>
     <string name="notify_crash_body">แตะเพื่อดูรายงานข้อขัดข้อง</string>
     <plurals name="notify_updates_ready_title">
@@ -369,6 +373,8 @@
     <string name="settings_update_apps">อัปเดตแอปที่แพตช์แล้วอัตโนมัติ</string>
     <string name="settings_update_apps_supporting">ทุกๆ สองสามชั่วโมง</string>
     <string name="settings_update_apps_supporting_off">แจ้งเตือนเมื่อแอปอัปเดตได้</string>
+    <string name="settings_update_manager">อัปเดต Reseam Manager อัตโนมัติ</string>
+    <string name="settings_update_manager_supporting_off">แจ้งเตือนเมื่ออัปเดตได้</string>
     <string name="settings_play_protect">Play Protect จะถามก่อนอัปเดตทุกครั้ง</string>
     <string name="settings_play_protect_supporting">คุณจะได้รับการแจ้งเตือนเมื่ออัปเดตพร้อม หากต้องการข้ามการถาม ให้เปิด Play Protect แตะไอคอนรูปเฟือง แล้วปิด “สแกนแอปด้วย Play Protect”</string>
     <string name="play_protect_dialog_body">เมื่อเปิด Play Protect อยู่ อัปเดตจะติดตั้งเองไม่ได้ Reseam Manager จะเตรียมอัปเดตในเบื้องหลังและแจ้งให้คุณทราบ เพื่อให้คุณติดตั้งได้ด้วยการแตะครั้งเดียว\n\nหากต้องการอัปเดตอัตโนมัติ ให้เปิด Play Protect แตะไอคอนรูปเฟือง แล้วปิด “สแกนแอปด้วย Play Protect”</string>

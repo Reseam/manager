@@ -310,6 +310,10 @@
         <item quantity="other">به‌روزرسانی برای %1$d برنامهٔ وصله‌شده در دسترس است</item>
     </plurals>
     <string name="notify_manager_update_body">برای به‌روزرسانی، Reseam Manager را باز کنید</string>
+    <string name="notify_manager_update_ready_body">برای نصب ضربه بزنید</string>
+    <string name="notify_manager_update_failed_title">Reseam Manager به‌روز نشد</string>
+    <string name="notify_manager_updated_title">Reseam Manager به‌روز شد</string>
+    <string name="notify_manager_updated_body">اکنون نسخهٔ %1$s</string>
     <string name="notify_crash_title">%1$s خراب شد</string>
     <string name="notify_crash_body">برای دیدن گزارش خرابی بزنید</string>
     <plurals name="notify_updates_ready_title">
@@ -389,6 +393,8 @@
     <string name="settings_update_apps">به‌روزرسانی خودکار برنامه‌های وصله‌شده</string>
     <string name="settings_update_apps_supporting">هر چند ساعت یک بار</string>
     <string name="settings_update_apps_supporting_off">وقتی برنامه‌ها به‌روزرسانی داشته باشند اطلاع می‌دهد</string>
+    <string name="settings_update_manager">به‌روزرسانی خودکار Reseam Manager</string>
+    <string name="settings_update_manager_supporting_off">وقتی به‌روزرسانی داشته باشد اطلاع می‌دهد</string>
     <string name="settings_play_protect">Play Protect پیش از هر به‌روزرسانی می‌پرسد</string>
     <string name="settings_play_protect_supporting">وقتی به‌روزرسانی‌ها آماده باشند، اعلان دریافت می‌کنید. برای رد شدن از این درخواست، Play Protect را باز کنید، روی چرخ‌دنده ضربه بزنید و «اسکن کردن برنامه‌ها با Play Protect» را خاموش کنید.</string>
     <string name="play_protect_dialog_body">وقتی Play Protect روشن است، به‌روزرسانی‌ها نمی‌توانند خودکار نصب شوند. Reseam Manager آن‌ها را در پس‌زمینه آماده می‌کند و به شما خبر می‌دهد تا با یک ضربه نصبشان کنید.\n\nبرای به‌روزرسانی خودکار، Play Protect را باز کنید، روی چرخ‌دنده ضربه بزنید و «اسکن کردن برنامه‌ها با Play Protect» را خاموش کنید.</string>

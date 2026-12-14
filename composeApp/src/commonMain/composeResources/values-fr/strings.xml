@@ -311,6 +311,10 @@
         <item quantity="other">%1$d applications patchées peuvent être mises à jour</item>
     </plurals>
     <string name="notify_manager_update_body">Ouvrez Reseam Manager pour mettre à jour</string>
+    <string name="notify_manager_update_ready_body">Touchez pour installer</string>
+    <string name="notify_manager_update_failed_title">Impossible de mettre à jour Reseam Manager</string>
+    <string name="notify_manager_updated_title">Reseam Manager a été mis à jour</string>
+    <string name="notify_manager_updated_body">Désormais en version %1$s</string>
     <string name="notify_crash_title">%1$s a planté</string>
     <string name="notify_crash_body">Appuyez pour voir le rapport de plantage</string>
     <plurals name="notify_updates_ready_title">
@@ -390,6 +394,8 @@
     <string name="settings_update_apps">Mettre à jour les applications patchées automatiquement</string>
     <string name="settings_update_apps_supporting">Toutes les quelques heures</string>
     <string name="settings_update_apps_supporting_off">Prévient quand des applications peuvent être mises à jour</string>
+    <string name="settings_update_manager">Mettre à jour Reseam Manager automatiquement</string>
+    <string name="settings_update_manager_supporting_off">Prévient quand une mise à jour est disponible</string>
     <string name="settings_play_protect">Play Protect demande avant chaque mise à jour</string>
     <string name="settings_play_protect_supporting">Vous recevrez une notification quand des mises à jour seront prêtes. Pour éviter la demande, ouvrez Play Protect, touchez la roue dentée et désactivez « Analyser les applications avec Play Protect ».</string>
     <string name="play_protect_dialog_body">Quand Play Protect est activé, les mises à jour ne peuvent pas s’installer toutes seules. Reseam Manager les prépare en arrière-plan et vous prévient, pour que vous les installiez d’un geste.\n\nPour mettre à jour automatiquement, ouvrez Play Protect, touchez la roue dentée et désactivez « Analyser les applications avec Play Protect ».</string>

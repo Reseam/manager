@@ -310,6 +310,10 @@
         <item quantity="other">%1$d gepatchte Apps können aktualisiert werden</item>
     </plurals>
     <string name="notify_manager_update_body">Öffne Reseam Manager zum Aktualisieren</string>
+    <string name="notify_manager_update_ready_body">Zum Installieren tippen</string>
+    <string name="notify_manager_update_failed_title">Reseam Manager konnte nicht aktualisiert werden</string>
+    <string name="notify_manager_updated_title">Reseam Manager wurde aktualisiert</string>
+    <string name="notify_manager_updated_body">Jetzt auf Version %1$s</string>
     <string name="notify_crash_title">%1$s ist abgestürzt</string>
     <string name="notify_crash_body">Tippe, um den Absturzbericht zu sehen</string>
     <plurals name="notify_updates_ready_title">
@@ -389,6 +393,8 @@
     <string name="settings_update_apps">Gepatchte Apps automatisch aktualisieren</string>
     <string name="settings_update_apps_supporting">Alle paar Stunden</string>
     <string name="settings_update_apps_supporting_off">Benachrichtigt, wenn Apps aktualisiert werden können</string>
+    <string name="settings_update_manager">Reseam Manager automatisch aktualisieren</string>
+    <string name="settings_update_manager_supporting_off">Benachrichtigt, wenn ein Update verfügbar ist</string>
     <string name="settings_play_protect">Play Protect fragt vor jedem Update</string>
     <string name="settings_play_protect_supporting">Du bekommst eine Benachrichtigung, wenn Updates bereit sind. Um die Nachfrage zu vermeiden, öffne Play Protect, tippe auf das Zahnrad und schalte „Apps mit Play Protect scannen“ aus.</string>
     <string name="play_protect_dialog_body">Wenn Play Protect an ist, können sich Updates nicht von selbst installieren. Reseam Manager bereitet sie im Hintergrund vor und sagt dir Bescheid, sodass du sie mit einem Tippen installieren kannst.\n\nFür automatische Updates öffne Play Protect, tippe auf das Zahnrad und schalte „Apps mit Play Protect scannen“ aus.</string>

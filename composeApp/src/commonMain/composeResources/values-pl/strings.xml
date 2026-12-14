@@ -340,6 +340,10 @@
         <item quantity="other">%1$d załatanej aplikacji może zostać zaktualizowane</item>
     </plurals>
     <string name="notify_manager_update_body">Otwórz Reseam Manager, aby zaktualizować</string>
+    <string name="notify_manager_update_ready_body">Dotknij, aby zainstalować</string>
+    <string name="notify_manager_update_failed_title">Nie udało się zaktualizować Reseam Manager</string>
+    <string name="notify_manager_updated_title">Zaktualizowano Reseam Manager</string>
+    <string name="notify_manager_updated_body">Teraz wersja %1$s</string>
     <string name="notify_crash_title">%1$s uległ awarii</string>
     <string name="notify_crash_body">Dotknij, aby zobaczyć raport awarii</string>
     <plurals name="notify_updates_ready_title">
@@ -429,6 +433,8 @@
     <string name="settings_update_apps">Automatycznie aktualizuj załatane aplikacje</string>
     <string name="settings_update_apps_supporting">Co kilka godzin</string>
     <string name="settings_update_apps_supporting_off">Powiadamia, gdy aplikacje można zaktualizować</string>
+    <string name="settings_update_manager">Automatycznie aktualizuj Reseam Manager</string>
+    <string name="settings_update_manager_supporting_off">Powiadamia, gdy można zaktualizować</string>
     <string name="settings_play_protect">Play Protect pyta przed każdą aktualizacją</string>
     <string name="settings_play_protect_supporting">Dostaniesz powiadomienie, gdy aktualizacje będą gotowe. Aby pominąć pytanie, otwórz Play Protect, dotknij ikony koła zębatego i wyłącz „Skanuj aplikacje za pomocą Play Protect”.</string>
     <string name="play_protect_dialog_body">Gdy Play Protect jest włączony, aktualizacje nie mogą instalować się same. Reseam Manager przygotowuje je w tle i daje ci znać, abyś mógł je zainstalować jednym dotknięciem.\n\nAby aktualizować automatycznie, otwórz Play Protect, dotknij ikony koła zębatego i wyłącz „Skanuj aplikacje za pomocą Play Protect”.</string>

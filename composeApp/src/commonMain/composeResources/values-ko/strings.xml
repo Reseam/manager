@@ -295,6 +295,10 @@
         <item quantity="other">패치된 앱 %1$d개를 업데이트할 수 있습니다</item>
     </plurals>
     <string name="notify_manager_update_body">업데이트하려면 Reseam Manager를 여세요</string>
+    <string name="notify_manager_update_ready_body">탭하여 설치</string>
+    <string name="notify_manager_update_failed_title">Reseam Manager를 업데이트할 수 없습니다</string>
+    <string name="notify_manager_updated_title">Reseam Manager 업데이트됨</string>
+    <string name="notify_manager_updated_body">현재 버전 %1$s</string>
     <string name="notify_crash_title">%1$s이(가) 비정상 종료됨</string>
     <string name="notify_crash_body">탭하여 비정상 종료 보고서 보기</string>
     <plurals name="notify_updates_ready_title">
@@ -369,6 +373,8 @@
     <string name="settings_update_apps">패치된 앱 자동 업데이트</string>
     <string name="settings_update_apps_supporting">몇 시간마다</string>
     <string name="settings_update_apps_supporting_off">앱을 업데이트할 수 있으면 알립니다</string>
+    <string name="settings_update_manager">Reseam Manager 자동 업데이트</string>
+    <string name="settings_update_manager_supporting_off">업데이트할 수 있으면 알립니다</string>
     <string name="settings_play_protect">업데이트할 때마다 Play 프로텍트가 묻습니다</string>
     <string name="settings_play_protect_supporting">업데이트가 준비되면 알림을 받습니다. 확인 창을 건너뛰려면 Play 프로텍트를 열고 톱니바퀴를 탭한 후 ‘Play 프로텍트로 앱 검사’를 끄세요.</string>
     <string name="play_protect_dialog_body">Play 프로텍트가 켜져 있으면 업데이트가 자동으로 설치되지 않습니다. Reseam Manager가 백그라운드에서 업데이트를 준비하고 알려 주므로 한 번만 탭하면 설치할 수 있습니다.\n\n자동으로 업데이트하려면 Play 프로텍트를 열고 톱니바퀴를 탭한 후 ‘Play 프로텍트로 앱 검사’를 끄세요.</string>
