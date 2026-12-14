@@ -75,13 +75,14 @@ class PatchedAppActions(
     }
 
     /**
-     * Uninstalls the [conflicting] app, then installs the patched one in its place. A mount over it would outlive the
-     * uninstall, so it comes off first; only Manager mounts, so without its mount record there is none to ask root about.
+     * Uninstalls the [conflicting] app, then installs the patched one in its place. A mount over it, or one waiting for
+     * its version, would outlive the uninstall, so it comes off first; only Manager mounts, so without its mount record
+     * there is none to ask root about.
      */
     suspend fun replace(key: PatchedAppKey, artifact: PlatformFile, conflicting: String): Delivery {
         val uninstalled = notices.attempt {
             if (patchedApps.find(PatchedAppKey(conflicting, InstallMethod.MOUNT)).first() != null) {
-                mounter?.takeIf { it.isMounted(conflicting) }?.unmount(conflicting)
+                mounter?.unmount(conflicting)
                 patchedApps.markInstalled(PatchedAppKey(conflicting, InstallMethod.MOUNT), null)
             }
             artifactAction.uninstall(conflicting, installer)
@@ -116,7 +117,7 @@ class PatchedAppActions(
 
     /** Forgets the patched build and deletes it, unmounting it first. It finishes even when the page that started it closes. */
     suspend fun remove(key: PatchedAppKey): Boolean = withContext(NonCancellable) {
-        val unmounted = key.installMethod != InstallMethod.MOUNT || !isMounted(key.packageName) || unmount(key.packageName)
+        val unmounted = key.installMethod != InstallMethod.MOUNT || mounter == null || unmount(key.packageName)
         unmounted && notices.attempt { patchedApps.remove(key) } != null
     }
 

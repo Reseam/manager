@@ -16,6 +16,7 @@ interface AppMounter {
      */
     suspend fun mount(packageName: String, apks: ApkSet)
 
+    /** Removes the build from the device, mounted or waiting for its version; nothing happens without one. */
     suspend fun unmount(packageName: String)
 
     suspend fun isMounted(packageName: String): Boolean
