@@ -13,6 +13,7 @@ sealed interface Notice {
     data object InstallTimedOut : Notice
     data object AppMounted : Notice
     data object AppUnmounted : Notice
+    data class LinksOpened(val appName: String) : Notice
     data object RootRefused : Notice
     data class Saved(val fileName: String) : Notice
     data class BundleRemoved(val name: String, val problem: Problem) : Notice

@@ -70,6 +70,16 @@
     <string name="notice_install_timed_out">El instalador no respondió. Comprueba si la app se instaló.</string>
     <string name="notice_mounted">App parcheada montada</string>
     <string name="notice_unmounted">App original restaurada</string>
+    <string name="notice_links_opened">Los enlaces ahora se abren en %1$s.</string>
+    <string name="links_title">¿Abrir enlaces en %1$s?</string>
+    <string name="links_body">Los enlaces como %1$s se abren en tu navegador. En los ajustes de %2$s, toca «Añadir enlace» y selecciónalos.</string>
+    <string name="links_body_held">Los enlaces como %1$s se abren en %2$s. En los ajustes de %2$s, haz que se abran «En el navegador» y vuelve aquí.</string>
+    <string name="links_body_root">Los enlaces como %1$s se abren en tu navegador. ¿Abrirlos en %2$s?</string>
+    <string name="links_body_root_held">Los enlaces como %1$s se abren en %2$s. ¿Abrirlos en %3$s? %2$s dejará de abrirlos.</string>
+    <string name="links_open_in">Abrir en %1$s</string>
+    <string name="links_open_settings">Abrir ajustes</string>
+    <string name="links_open_settings_of">Abrir ajustes de %1$s</string>
+    <string name="links_not_now">Ahora no</string>
     <string name="notice_saved">Guardado como %1$s</string>
     <string name="notice_bundle_removed">Se quitó %1$s. %2$s</string>
     <string name="notice_signer">%1$s tiene una nueva clave de firma. Revísala en Ajustes › Fuentes de parches.</string>

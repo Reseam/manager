@@ -72,6 +72,16 @@
     <string name="notice_install_timed_out">Instalator nie odpowiedział. Sprawdź, czy aplikacja się zainstalowała.</string>
     <string name="notice_mounted">Zamontowano załataną aplikację</string>
     <string name="notice_unmounted">Przywrócono oryginalną aplikację</string>
+    <string name="notice_links_opened">Linki otwierają się teraz w %1$s.</string>
+    <string name="links_title">Otwierać linki w %1$s?</string>
+    <string name="links_body">Linki takie jak %1$s otwierają się w przeglądarce. W ustawieniach %2$s kliknij „Dodaj link” i je zaznacz.</string>
+    <string name="links_body_held">Linki takie jak %1$s otwierają się w %2$s. W ustawieniach %2$s ustaw, by otwierały się „W przeglądarce”, a potem wróć tutaj.</string>
+    <string name="links_body_root">Linki takie jak %1$s otwierają się w przeglądarce. Otwierać je zamiast tego w %2$s?</string>
+    <string name="links_body_root_held">Linki takie jak %1$s otwierają się w %2$s. Otwierać je zamiast tego w %3$s? %2$s przestanie je otwierać.</string>
+    <string name="links_open_in">Otwórz w %1$s</string>
+    <string name="links_open_settings">Otwórz ustawienia</string>
+    <string name="links_open_settings_of">Otwórz ustawienia %1$s</string>
+    <string name="links_not_now">Nie teraz</string>
     <string name="notice_saved">Zapisano jako %1$s</string>
     <string name="notice_bundle_removed">Usunięto %1$s. %2$s</string>
     <string name="notice_signer">%1$s ma nowy klucz podpisywania. Sprawdź go w Ustawienia › Źródła łatek.</string>

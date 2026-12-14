@@ -21,12 +21,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.reseam.manager.PatchEditor
 import app.reseam.manager.data.CommunityBundle
 import app.reseam.manager.data.PatchedAppKey
 import app.reseam.manager.resources.*
 import app.reseam.manager.ui.HumanCheckSheet
+import app.reseam.manager.ui.LinkDialog
 import app.reseam.manager.ui.ReplaceDialog
 import app.reseam.manager.ui.UpdateStoppedDialog
 import app.reseam.manager.ui.components.AppHeader
@@ -179,6 +181,11 @@ fun AppPageScreen(viewModel: AppPageViewModel, onBack: () -> Unit, onSelectPatch
     }
     if (choosingSource) SourceSheet(viewModel, onDismiss = { choosingSource = false })
     viewModel.tasks.pending.collectAsStateWithLifecycle().value?.let { ReplaceDialog(app.name, it.conflict.newer, viewModel.tasks::replace, viewModel.tasks::keepInstalled) }
+    viewModel.tasks.links.asking.collectAsStateWithLifecycle().value?.let { LinkDialog(it, viewModel.tasks.links::accept, viewModel.tasks.links::dismiss) }
+    LifecycleResumeEffect(viewModel) {
+        viewModel.tasks.links.recheck()
+        onPauseOrDispose {}
+    }
     builds.firstOrNull { it.app.key == removing }?.let { build ->
         ConfirmDialog(
             headline = stringResource(Res.string.remove_title, app.name),

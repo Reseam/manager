@@ -69,6 +69,16 @@
     <string name="notice_install_timed_out">安装程序没有响应。请检查应用是否已安装。</string>
     <string name="notice_mounted">已挂载打好补丁的应用</string>
     <string name="notice_unmounted">已恢复原版应用</string>
+    <string name="notice_links_opened">链接现在会在 %1$s 中打开。</string>
+    <string name="links_title">要在 %1$s 中打开链接吗？</string>
+    <string name="links_body">%1$s 等链接会在浏览器中打开。请在 %2$s 的设置中点按“添加链接”，然后选中这些链接。</string>
+    <string name="links_body_held">%1$s 等链接会在 %2$s 中打开。请在 %2$s 的设置中将其设为“在浏览器中”打开，然后返回此处。</string>
+    <string name="links_body_root">%1$s 等链接会在浏览器中打开。要改为在 %2$s 中打开吗？</string>
+    <string name="links_body_root_held">%1$s 等链接会在 %2$s 中打开。要改为在 %3$s 中打开吗？%2$s 将不再打开这些链接。</string>
+    <string name="links_open_in">在 %1$s 中打开</string>
+    <string name="links_open_settings">打开设置</string>
+    <string name="links_open_settings_of">打开 %1$s 设置</string>
+    <string name="links_not_now">以后再说</string>
     <string name="notice_saved">已保存为 %1$s</string>
     <string name="notice_bundle_removed">已移除 %1$s。%2$s</string>
     <string name="notice_signer">%1$s 有新的签名密钥。请在“设置 › 补丁来源”中查看。</string>

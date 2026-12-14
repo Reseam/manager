@@ -94,6 +94,7 @@ fun Notice.text(): String = when (this) {
     Notice.InstallTimedOut -> stringResource(Res.string.notice_install_timed_out)
     Notice.AppMounted -> stringResource(Res.string.notice_mounted)
     Notice.AppUnmounted -> stringResource(Res.string.notice_unmounted)
+    is Notice.LinksOpened -> stringResource(Res.string.notice_links_opened, appName)
     Notice.RootRefused -> stringResource(Res.string.notice_root_refused)
     is Notice.Saved -> stringResource(Res.string.notice_saved, fileName)
     is Notice.BundleRemoved -> stringResource(Res.string.notice_bundle_removed, name, problem.describe(name).orEmpty()).trim()

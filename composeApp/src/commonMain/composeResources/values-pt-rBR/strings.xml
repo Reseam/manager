@@ -70,6 +70,16 @@
     <string name="notice_install_timed_out">O instalador não respondeu. Confira se o app foi instalado.</string>
     <string name="notice_mounted">App com patches montado</string>
     <string name="notice_unmounted">App original restaurado</string>
+    <string name="notice_links_opened">Agora os links abrem no %1$s.</string>
+    <string name="links_title">Abrir links no %1$s?</string>
+    <string name="links_body">Links como %1$s abrem no seu navegador. Nas configurações do %2$s, toque em “Adicionar link” e selecione-os.</string>
+    <string name="links_body_held">Links como %1$s abrem no %2$s. Nas configurações do %2$s, faça com que abram “No navegador” e depois volte aqui.</string>
+    <string name="links_body_root">Links como %1$s abrem no seu navegador. Abrir no %2$s?</string>
+    <string name="links_body_root_held">Links como %1$s abrem no %2$s. Abrir no %3$s? O %2$s vai deixar de abri-los.</string>
+    <string name="links_open_in">Abrir no %1$s</string>
+    <string name="links_open_settings">Abrir configurações</string>
+    <string name="links_open_settings_of">Abrir configurações do %1$s</string>
+    <string name="links_not_now">Agora não</string>
     <string name="notice_saved">Salvo como %1$s</string>
     <string name="notice_bundle_removed">%1$s foi removida. %2$s</string>
     <string name="notice_signer">%1$s tem uma nova chave de assinatura. Revise-a em Configurações › Fontes de patches.</string>

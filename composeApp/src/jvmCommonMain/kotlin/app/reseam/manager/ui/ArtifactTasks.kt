@@ -1,11 +1,9 @@
 package app.reseam.manager.ui
 
 import app.reseam.manager.Delivery
-import app.reseam.manager.Notices
-import app.reseam.manager.PatchedAppActions
+import app.reseam.manager.AppGraph
 import app.reseam.manager.data.PatchedApp
 import app.reseam.manager.data.PatchedAppKey
-import app.reseam.manager.data.PatchedAppRepository
 import io.github.vinceglb.filekit.PlatformFile
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -23,12 +21,14 @@ data class PendingReplace(val build: PatchedAppKey, val conflict: Delivery.Confl
 /** Acts on patched builds, one task at a time; [onSettled] gets the package a task installed, if any. */
 class ArtifactTasks(
     scope: CoroutineScope,
-    notices: Notices,
-    private val actions: PatchedAppActions,
-    private val patchedApps: PatchedAppRepository,
+    graph: AppGraph,
     private val onSettled: suspend (installedAs: String?) -> Unit,
 ) {
-    private val tasks = SingleTask<ArtifactJob>(scope, notices)
+    private val actions = graph.actions
+    private val patchedApps = graph.patchedApps
+    private val tasks = SingleTask<ArtifactJob>(scope, graph.notices)
+
+    val links = LinkOffer(scope, graph)
     val busy: StateFlow<ArtifactJob?> = tasks.running
 
     private val pendingState = MutableStateFlow<PendingReplace?>(null)
@@ -78,5 +78,6 @@ class ArtifactTasks(
         } finally {
             onSettled(installed)
         }
+        installed?.let { links.check(it, build.packageName) }
     }
 }

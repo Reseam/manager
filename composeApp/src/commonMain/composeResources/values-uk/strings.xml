@@ -72,6 +72,16 @@
     <string name="notice_install_timed_out">Інсталятор не відповів. Перевірте, чи встановився застосунок.</string>
     <string name="notice_mounted">Пропатчений застосунок змонтовано</string>
     <string name="notice_unmounted">Оригінальний застосунок відновлено</string>
+    <string name="notice_links_opened">Тепер посилання відкриваються в %1$s.</string>
+    <string name="links_title">Відкривати посилання в %1$s?</string>
+    <string name="links_body">Посилання на кшталт %1$s відкриваються у вебпереглядачі. У налаштуваннях %2$s натисніть «Додати посилання» й виберіть їх.</string>
+    <string name="links_body_held">Посилання на кшталт %1$s відкриваються в %2$s. У налаштуваннях %2$s виберіть «У вебпереглядачі», а потім поверніться сюди.</string>
+    <string name="links_body_root">Посилання на кшталт %1$s відкриваються у вебпереглядачі. Відкривати їх у %2$s?</string>
+    <string name="links_body_root_held">Посилання на кшталт %1$s відкриваються в %2$s. Відкривати їх у %3$s? %2$s більше не відкриватиме їх.</string>
+    <string name="links_open_in">Відкрити в %1$s</string>
+    <string name="links_open_settings">Відкрити налаштування</string>
+    <string name="links_open_settings_of">Відкрити налаштування %1$s</string>
+    <string name="links_not_now">Не зараз</string>
     <string name="notice_saved">Збережено як %1$s</string>
     <string name="notice_bundle_removed">%1$s видалено. %2$s</string>
     <string name="notice_signer">%1$s має новий ключ підпису. Перевірте його в «Налаштування › Джерела патчів».</string>

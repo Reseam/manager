@@ -69,6 +69,16 @@
     <string name="notice_install_timed_out">설치 프로그램이 응답하지 않았습니다. 앱이 설치되었는지 확인하세요.</string>
     <string name="notice_mounted">패치된 앱을 마운트했습니다</string>
     <string name="notice_unmounted">원래 앱을 복원했습니다</string>
+    <string name="notice_links_opened">이제 링크가 %1$s에서 열립니다.</string>
+    <string name="links_title">%1$s에서 링크를 열까요?</string>
+    <string name="links_body">%1$s 같은 링크는 브라우저에서 열립니다. %2$s 설정에서 ‘링크 추가’를 탭하고 링크를 선택하세요.</string>
+    <string name="links_body_held">%1$s 같은 링크는 %2$s에서 열립니다. %2$s 설정에서 ‘브라우저에서’ 열리도록 설정한 다음 여기로 돌아오세요.</string>
+    <string name="links_body_root">%1$s 같은 링크는 브라우저에서 열립니다. 대신 %2$s에서 열까요?</string>
+    <string name="links_body_root_held">%1$s 같은 링크는 %2$s에서 열립니다. 대신 %3$s에서 열까요? %2$s에서는 더 이상 열리지 않습니다.</string>
+    <string name="links_open_in">%1$s에서 열기</string>
+    <string name="links_open_settings">설정 열기</string>
+    <string name="links_open_settings_of">%1$s 설정 열기</string>
+    <string name="links_not_now">나중에</string>
     <string name="notice_saved">%1$s(으)로 저장했습니다</string>
     <string name="notice_bundle_removed">%1$s을(를) 삭제했습니다. %2$s</string>
     <string name="notice_signer">%1$s에 새 서명 키가 있습니다. 설정 › 패치 소스에서 확인하세요.</string>

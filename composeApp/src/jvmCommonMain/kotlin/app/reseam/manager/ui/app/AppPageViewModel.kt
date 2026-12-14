@@ -99,7 +99,7 @@ class AppPageViewModel(private val graph: AppGraph, val session: PatchSession) :
 
     val presence: StateFlow<Presence?> = presenceState.asStateFlow()
 
-    val tasks = ArtifactTasks(viewModelScope, graph.notices, graph.actions, graph.patchedApps) { refresh() }
+    val tasks = ArtifactTasks(viewModelScope, graph) { refresh() }
 
     init {
         viewModelScope.launch { refresh() }

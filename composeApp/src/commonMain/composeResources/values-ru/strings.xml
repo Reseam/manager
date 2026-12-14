@@ -72,6 +72,16 @@
     <string name="notice_install_timed_out">Установщик не ответил. Проверьте, установилось ли приложение.</string>
     <string name="notice_mounted">Пропатченное приложение смонтировано</string>
     <string name="notice_unmounted">Оригинальное приложение восстановлено</string>
+    <string name="notice_links_opened">Теперь ссылки открываются в %1$s.</string>
+    <string name="links_title">Открывать ссылки в %1$s?</string>
+    <string name="links_body">Ссылки вроде %1$s открываются в браузере. В настройках %2$s нажмите «Добавить ссылку» и выберите их.</string>
+    <string name="links_body_held">Ссылки вроде %1$s открываются в %2$s. В настройках %2$s выберите вариант «В браузере», затем вернитесь сюда.</string>
+    <string name="links_body_root">Ссылки вроде %1$s открываются в браузере. Открывать их в %2$s?</string>
+    <string name="links_body_root_held">Ссылки вроде %1$s открываются в %2$s. Открывать их в %3$s? %2$s перестанет их открывать.</string>
+    <string name="links_open_in">Открыть в %1$s</string>
+    <string name="links_open_settings">Открыть настройки</string>
+    <string name="links_open_settings_of">Открыть настройки %1$s</string>
+    <string name="links_not_now">Не сейчас</string>
     <string name="notice_saved">Сохранено как %1$s</string>
     <string name="notice_bundle_removed">%1$s удалён. %2$s</string>
     <string name="notice_signer">У %1$s новый ключ подписи. Проверьте его в разделе Настройки › Источники патчей.</string>

@@ -69,6 +69,16 @@
     <string name="notice_install_timed_out">Trình cài đặt không phản hồi. Hãy kiểm tra xem ứng dụng đã được cài chưa.</string>
     <string name="notice_mounted">Đã gắn ứng dụng đã vá</string>
     <string name="notice_unmounted">Đã khôi phục ứng dụng gốc</string>
+    <string name="notice_links_opened">Giờ đây đường liên kết sẽ mở trong %1$s.</string>
+    <string name="links_title">Mở đường liên kết trong %1$s?</string>
+    <string name="links_body">Các đường liên kết như %1$s đang mở trên trình duyệt. Trong phần cài đặt của %2$s, hãy nhấn vào “Thêm đường liên kết” rồi chọn chúng.</string>
+    <string name="links_body_held">Các đường liên kết như %1$s đang mở trong %2$s. Trong phần cài đặt của %2$s, hãy đặt chúng mở “Trên trình duyệt”, rồi quay lại đây.</string>
+    <string name="links_body_root">Các đường liên kết như %1$s đang mở trên trình duyệt. Mở chúng trong %2$s?</string>
+    <string name="links_body_root_held">Các đường liên kết như %1$s đang mở trong %2$s. Mở chúng trong %3$s? %2$s sẽ không mở chúng nữa.</string>
+    <string name="links_open_in">Mở trong %1$s</string>
+    <string name="links_open_settings">Mở cài đặt</string>
+    <string name="links_open_settings_of">Mở cài đặt của %1$s</string>
+    <string name="links_not_now">Để sau</string>
     <string name="notice_saved">Đã lưu thành %1$s</string>
     <string name="notice_bundle_removed">Đã xóa %1$s. %2$s</string>
     <string name="notice_signer">%1$s có khóa ký mới. Hãy xem lại trong Cài đặt › Nguồn bản vá.</string>

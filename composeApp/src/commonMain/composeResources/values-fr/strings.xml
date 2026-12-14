@@ -70,6 +70,16 @@
     <string name="notice_install_timed_out">L’installateur n’a pas répondu. Vérifiez si l’application est installée.</string>
     <string name="notice_mounted">Application patchée montée</string>
     <string name="notice_unmounted">Application d’origine rétablie</string>
+    <string name="notice_links_opened">Les liens s’ouvrent désormais dans %1$s.</string>
+    <string name="links_title">Ouvrir les liens dans %1$s ?</string>
+    <string name="links_body">Les liens comme %1$s s’ouvrent dans votre navigateur. Dans les paramètres de %2$s, appuyez sur « Ajouter un lien » et sélectionnez-les.</string>
+    <string name="links_body_held">Les liens comme %1$s s’ouvrent dans %2$s. Dans les paramètres de %2$s, choisissez de les ouvrir « Dans votre navigateur », puis revenez ici.</string>
+    <string name="links_body_root">Les liens comme %1$s s’ouvrent dans votre navigateur. Les ouvrir plutôt dans %2$s ?</string>
+    <string name="links_body_root_held">Les liens comme %1$s s’ouvrent dans %2$s. Les ouvrir plutôt dans %3$s ? %2$s ne les ouvrira plus.</string>
+    <string name="links_open_in">Ouvrir dans %1$s</string>
+    <string name="links_open_settings">Ouvrir les paramètres</string>
+    <string name="links_open_settings_of">Ouvrir les paramètres de %1$s</string>
+    <string name="links_not_now">Pas maintenant</string>
     <string name="notice_saved">Enregistré sous %1$s</string>
     <string name="notice_bundle_removed">%1$s a été retiré. %2$s</string>
     <string name="notice_signer">%1$s a une nouvelle clé de signature. Vérifiez-la dans Paramètres › Sources de patchs.</string>

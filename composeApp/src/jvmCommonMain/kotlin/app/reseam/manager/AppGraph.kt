@@ -40,6 +40,7 @@ import app.reseam.manager.platform.BackgroundRun
 import app.reseam.manager.platform.BackgroundUpdates
 import app.reseam.manager.platform.DeviceProfile
 import app.reseam.manager.platform.InstalledApps
+import app.reseam.manager.platform.LinkHandling
 import app.reseam.manager.platform.ManagerInstaller
 import app.reseam.manager.platform.ReportShare
 import app.reseam.manager.platform.SourceSession
@@ -80,6 +81,7 @@ class AppGraph(
     crashLogs: SystemCrashLogs?,
     /** Null where Manager can't mount, as on desktop. */
     mountedSettings: MountedSettings?,
+    val linkHandling: LinkHandling?,
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val appIdentities = AppIdentityReader(cacheDirectory / "icons", presentation)

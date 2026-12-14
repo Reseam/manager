@@ -70,6 +70,16 @@
     <string name="notice_install_timed_out">نصب‌کننده پاسخ نداد. بررسی کنید برنامه نصب شده است یا نه.</string>
     <string name="notice_mounted">برنامهٔ وصله‌شده سوار شد</string>
     <string name="notice_unmounted">برنامهٔ اصلی بازیابی شد</string>
+    <string name="notice_links_opened">پیوندها اکنون در %1$s باز می‌شوند.</string>
+    <string name="links_title">پیوندها در %1$s باز شوند؟</string>
+    <string name="links_body">پیوندهایی مانند %1$s در مرورگر باز می‌شوند. در تنظیمات %2$s، روی «افزودن پیوند» ضربه بزنید و آن‌ها را انتخاب کنید.</string>
+    <string name="links_body_held">پیوندهایی مانند %1$s در %2$s باز می‌شوند. در تنظیمات %2$s، آن‌ها را روی «در مرورگر» تنظیم کنید و سپس به اینجا برگردید.</string>
+    <string name="links_body_root">پیوندهایی مانند %1$s در مرورگر باز می‌شوند. به‌جای آن در %2$s باز شوند؟</string>
+    <string name="links_body_root_held">پیوندهایی مانند %1$s در %2$s باز می‌شوند. به‌جای آن در %3$s باز شوند؟ %2$s دیگر آن‌ها را باز نمی‌کند.</string>
+    <string name="links_open_in">باز کردن در %1$s</string>
+    <string name="links_open_settings">باز کردن تنظیمات</string>
+    <string name="links_open_settings_of">باز کردن تنظیمات %1$s</string>
+    <string name="links_not_now">اکنون نه</string>
     <string name="notice_saved">با نام %1$s ذخیره شد</string>
     <string name="notice_bundle_removed">%1$s حذف شد. %2$s</string>
     <string name="notice_signer">%1$s کلید امضای جدیدی دارد. آن را در تنظیمات › منابع وصله بررسی کنید.</string>

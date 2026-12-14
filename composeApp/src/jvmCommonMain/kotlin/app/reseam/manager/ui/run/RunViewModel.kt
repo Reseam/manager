@@ -50,7 +50,7 @@ class RunViewModel(private val graph: AppGraph, private val route: Route.Run, pr
     val build = PatchedAppKey(packageName, installMethod)
     val artifactKind: ArtifactAction.Kind = graph.actions.kind
 
-    val tasks = ArtifactTasks(viewModelScope, graph.notices, graph.actions, graph.patchedApps) { installed ->
+    val tasks = ArtifactTasks(viewModelScope, graph) { installed ->
         installed?.let { current.update { state -> state.copy(installedAs = it) } }
     }
 

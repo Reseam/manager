@@ -69,6 +69,16 @@
     <string name="notice_install_timed_out">ตัวติดตั้งไม่ตอบสนอง ตรวจสอบว่าแอปติดตั้งแล้วหรือไม่</string>
     <string name="notice_mounted">เมานต์แอปที่แพตช์แล้ว</string>
     <string name="notice_unmounted">คืนค่าแอปต้นฉบับแล้ว</string>
+    <string name="notice_links_opened">ตอนนี้ลิงก์จะเปิดใน %1$s</string>
+    <string name="links_title">เปิดลิงก์ใน %1$s ไหม</string>
+    <string name="links_body">ลิงก์อย่าง %1$s จะเปิดในเบราว์เซอร์ ในการตั้งค่าของ %2$s ให้แตะ “เพิ่มลิงก์” แล้วเลือกลิงก์เหล่านั้น</string>
+    <string name="links_body_held">ลิงก์อย่าง %1$s จะเปิดใน %2$s ในการตั้งค่าของ %2$s ให้ตั้งค่าให้เปิด “ในเบราว์เซอร์” แล้วกลับมาที่นี่</string>
+    <string name="links_body_root">ลิงก์อย่าง %1$s จะเปิดในเบราว์เซอร์ เปิดใน %2$s แทนไหม</string>
+    <string name="links_body_root_held">ลิงก์อย่าง %1$s จะเปิดใน %2$s เปิดใน %3$s แทนไหม %2$s จะไม่เปิดลิงก์เหล่านี้อีก</string>
+    <string name="links_open_in">เปิดใน %1$s</string>
+    <string name="links_open_settings">เปิดการตั้งค่า</string>
+    <string name="links_open_settings_of">เปิดการตั้งค่าของ %1$s</string>
+    <string name="links_not_now">ไว้ทีหลัง</string>
     <string name="notice_saved">บันทึกเป็น %1$s แล้ว</string>
     <string name="notice_bundle_removed">นำ %1$s ออกแล้ว %2$s</string>
     <string name="notice_signer">%1$s มีคีย์การลงนามใหม่ ตรวจสอบได้ในการตั้งค่า › แหล่งแพตช์</string>

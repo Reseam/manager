@@ -74,6 +74,16 @@
     <string name="notice_install_timed_out">لم تستجب أداة التثبيت. تحقق مما إذا كان التطبيق قد ثُبِّت.</string>
     <string name="notice_mounted">تم ربط التطبيق المعدَّل</string>
     <string name="notice_unmounted">تمت استعادة التطبيق الأصلي</string>
+    <string name="notice_links_opened">تُفتح الروابط الآن في %1$s.</string>
+    <string name="links_title">هل تريد فتح الروابط في %1$s؟</string>
+    <string name="links_body">تُفتح روابط مثل %1$s في المتصفِّح. في إعدادات %2$s، اضغط على «إضافة رابط» واختر الروابط.</string>
+    <string name="links_body_held">تُفتح روابط مثل %1$s في %2$s. في إعدادات %2$s، اضبطها لتُفتح «في المتصفِّح»، ثم ارجع إلى هنا.</string>
+    <string name="links_body_root">تُفتح روابط مثل %1$s في المتصفِّح. هل تريد فتحها في %2$s بدلًا من ذلك؟</string>
+    <string name="links_body_root_held">تُفتح روابط مثل %1$s في %2$s. هل تريد فتحها في %3$s بدلًا من ذلك؟ سيتوقف %2$s عن فتحها.</string>
+    <string name="links_open_in">فتح في %1$s</string>
+    <string name="links_open_settings">فتح الإعدادات</string>
+    <string name="links_open_settings_of">فتح إعدادات %1$s</string>
+    <string name="links_not_now">ليس الآن</string>
     <string name="notice_saved">تم الحفظ باسم %1$s</string>
     <string name="notice_bundle_removed">تمت إزالة %1$s. %2$s</string>
     <string name="notice_signer">لدى %1$s مفتاح توقيع جديد. راجعه في الإعدادات › مصادر التعديلات.</string>

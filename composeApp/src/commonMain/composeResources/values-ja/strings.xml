@@ -69,6 +69,16 @@
     <string name="notice_install_timed_out">インストーラーから応答がありませんでした。アプリがインストールされたか確認してください。</string>
     <string name="notice_mounted">パッチ適用済みアプリをマウントしました</string>
     <string name="notice_unmounted">元のアプリに戻しました</string>
+    <string name="notice_links_opened">リンクが %1$s で開くようになりました。</string>
+    <string name="links_title">リンクを %1$s で開きますか？</string>
+    <string name="links_body">%1$s などのリンクはブラウザで開きます。%2$s の設定で「リンクを追加」をタップして、リンクを選択してください。</string>
+    <string name="links_body_held">%1$s などのリンクは %2$s で開きます。%2$s の設定で「ブラウザ内」で開くように設定してから、ここに戻ってください。</string>
+    <string name="links_body_root">%1$s などのリンクはブラウザで開きます。代わりに %2$s で開きますか？</string>
+    <string name="links_body_root_held">%1$s などのリンクは %2$s で開きます。代わりに %3$s で開きますか？%2$s では開かなくなります。</string>
+    <string name="links_open_in">%1$s で開く</string>
+    <string name="links_open_settings">設定を開く</string>
+    <string name="links_open_settings_of">%1$s の設定を開く</string>
+    <string name="links_not_now">後で</string>
     <string name="notice_saved">%1$s として保存しました</string>
     <string name="notice_bundle_removed">%1$s を削除しました。%2$s</string>
     <string name="notice_signer">%1$s の署名鍵が変わりました。設定 › パッチソースで確認してください。</string>

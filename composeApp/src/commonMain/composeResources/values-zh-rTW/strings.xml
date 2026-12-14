@@ -69,6 +69,16 @@
     <string name="notice_install_timed_out">安裝程式沒有回應。請檢查應用程式是否已安裝。</string>
     <string name="notice_mounted">已掛載修補後的應用程式</string>
     <string name="notice_unmounted">已還原原版應用程式</string>
+    <string name="notice_links_opened">連結現在會在 %1$s 中開啟。</string>
+    <string name="links_title">要在 %1$s 中開啟連結嗎？</string>
+    <string name="links_body">%1$s 等連結會在瀏覽器中開啟。請在 %2$s 的設定中輕觸「新增連結」，然後選取這些連結。</string>
+    <string name="links_body_held">%1$s 等連結會在 %2$s 中開啟。請在 %2$s 的設定中將其設為「在瀏覽器中開啟」，然後返回這裡。</string>
+    <string name="links_body_root">%1$s 等連結會在瀏覽器中開啟。要改為在 %2$s 中開啟嗎？</string>
+    <string name="links_body_root_held">%1$s 等連結會在 %2$s 中開啟。要改為在 %3$s 中開啟嗎？%2$s 將不再開啟這些連結。</string>
+    <string name="links_open_in">在 %1$s 中開啟</string>
+    <string name="links_open_settings">開啟設定</string>
+    <string name="links_open_settings_of">開啟 %1$s 設定</string>
+    <string name="links_not_now">稍後再說</string>
     <string name="notice_saved">已儲存為 %1$s</string>
     <string name="notice_bundle_removed">已移除 %1$s。%2$s</string>
     <string name="notice_signer">%1$s 有新的簽署金鑰。請在「設定 › 修補程式來源」中查看。</string>

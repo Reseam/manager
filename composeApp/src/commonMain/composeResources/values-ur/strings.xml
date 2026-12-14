@@ -70,6 +70,16 @@
     <string name="notice_install_timed_out">انسٹالر نے جواب نہیں دیا۔ چیک کریں کہ ایپ انسٹال ہوئی یا نہیں۔</string>
     <string name="notice_mounted">پیچ شدہ ایپ ماؤنٹ ہو گئی</string>
     <string name="notice_unmounted">اصل ایپ بحال ہو گئی</string>
+    <string name="notice_links_opened">لنکس اب %1$s میں کھلیں گے۔</string>
+    <string name="links_title">لنکس %1$s میں کھولیں؟</string>
+    <string name="links_body">%1$s جیسے لنکس آپ کے براؤزر میں کھلتے ہیں۔ %2$s کی ترتیبات میں «لنک شامل کریں» پر ٹیپ کریں اور انہیں منتخب کریں۔</string>
+    <string name="links_body_held">%1$s جیسے لنکس %2$s میں کھلتے ہیں۔ %2$s کی ترتیبات میں انہیں «آپ کے براؤزر میں» کھلنے پر سیٹ کریں، پھر یہاں واپس آئیں۔</string>
+    <string name="links_body_root">%1$s جیسے لنکس آپ کے براؤزر میں کھلتے ہیں۔ اس کے بجائے انہیں %2$s میں کھولیں؟</string>
+    <string name="links_body_root_held">%1$s جیسے لنکس %2$s میں کھلتے ہیں۔ اس کے بجائے انہیں %3$s میں کھولیں؟ %2$s انہیں کھولنا بند کر دے گا۔</string>
+    <string name="links_open_in">%1$s میں کھولیں</string>
+    <string name="links_open_settings">ترتیبات کھولیں</string>
+    <string name="links_open_settings_of">%1$s کی ترتیبات کھولیں</string>
+    <string name="links_not_now">ابھی نہیں</string>
     <string name="notice_saved">بطور %1$s محفوظ ہو گیا</string>
     <string name="notice_bundle_removed">%1$s ہٹا دیا گیا۔ %2$s</string>
     <string name="notice_signer">%1$s کی سائننگ کلید تبدیل ہو گئی ہے۔ ترتیبات › پیچ سورسز میں اس کا جائزہ لیں۔</string>

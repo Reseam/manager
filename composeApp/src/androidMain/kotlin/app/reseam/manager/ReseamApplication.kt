@@ -6,6 +6,7 @@ import android.system.Os
 import app.reseam.manager.platform.AndroidApkPresentationReader
 import app.reseam.manager.platform.AndroidBackgroundRun
 import app.reseam.manager.platform.AndroidInstalledApps
+import app.reseam.manager.platform.AndroidLinkHandling
 import app.reseam.manager.platform.AndroidInstaller
 import app.reseam.manager.platform.AndroidPatchDevice
 import app.reseam.manager.platform.AndroidReportShare
@@ -55,6 +56,7 @@ class ReseamApplication : Application() {
             reportShare = AndroidReportShare(this),
             crashLogs = RootCrashLogs(),
             mountedSettings = RootMountedSettings(),
+            linkHandling = AndroidLinkHandling(this),
         )
         // Background work has no screen to set the language, and its notifications use it.
         applyLanguage(graph.settings.settings.value.language, resources.configuration)

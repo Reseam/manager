@@ -59,6 +59,7 @@ private fun runManager(directories: DesktopDirectories, activations: Flow<List<S
         reportShare = null,
         crashLogs = null,
         mountedSettings = null,
+        linkHandling = null,
         managerInstaller = if (DesktopOperatingSystem.current == DesktopOperatingSystem.Windows) WindowsManagerInstaller { exitRequested.complete(Unit) } else null,
     )
     application {

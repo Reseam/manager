@@ -70,6 +70,16 @@
     <string name="notice_install_timed_out">Yükleyici yanıt vermedi. Uygulamanın yüklenip yüklenmediğini kontrol edin.</string>
     <string name="notice_mounted">Yamalanmış uygulama bağlandı</string>
     <string name="notice_unmounted">Orijinal uygulama geri yüklendi</string>
+    <string name="notice_links_opened">Bağlantılar artık %1$s içinde açılıyor.</string>
+    <string name="links_title">Bağlantılar %1$s içinde açılsın mı?</string>
+    <string name="links_body">%1$s gibi bağlantılar tarayıcınızda açılıyor. %2$s ayarlarında “Bağlantı ekle” seçeneğine dokunup bağlantıları seçin.</string>
+    <string name="links_body_held">%1$s gibi bağlantılar %2$s içinde açılıyor. %2$s ayarlarında bağlantıların “Tarayıcınızda” açılmasını seçin, ardından buraya dönün.</string>
+    <string name="links_body_root">%1$s gibi bağlantılar tarayıcınızda açılıyor. Bunun yerine %2$s içinde açılsın mı?</string>
+    <string name="links_body_root_held">%1$s gibi bağlantılar %2$s içinde açılıyor. Bunun yerine %3$s içinde açılsın mı? %2$s artık bunları açmaz.</string>
+    <string name="links_open_in">%1$s içinde aç</string>
+    <string name="links_open_settings">Ayarları aç</string>
+    <string name="links_open_settings_of">%1$s ayarlarını aç</string>
+    <string name="links_not_now">Şimdi değil</string>
     <string name="notice_saved">%1$s olarak kaydedildi</string>
     <string name="notice_bundle_removed">%1$s kaldırıldı. %2$s</string>
     <string name="notice_signer">%1$s için yeni bir imzalama anahtarı var. Ayarlar › Yama kaynakları bölümünden inceleyin.</string>

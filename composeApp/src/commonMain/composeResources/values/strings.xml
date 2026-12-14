@@ -73,6 +73,16 @@
     <string name="notice_install_timed_out">The installer didn't respond. Check if the app installed.</string>
     <string name="notice_mounted">Patched app mounted</string>
     <string name="notice_unmounted">Original app restored</string>
+    <string name="notice_links_opened">Links open in %1$s now.</string>
+    <string name="links_title">Open links in %1$s?</string>
+    <string name="links_body">Links like %1$s open in your browser. In the settings of %2$s, tap Add link and select them.</string>
+    <string name="links_body_held">Links like %1$s open in %2$s. In the settings of %2$s, set them to open in your browser, then come back here.</string>
+    <string name="links_body_root">Links like %1$s open in your browser. Open them in %2$s instead?</string>
+    <string name="links_body_root_held">Links like %1$s open in %2$s. Open them in %3$s instead? %2$s stops opening them.</string>
+    <string name="links_open_in">Open in %1$s</string>
+    <string name="links_open_settings">Open settings</string>
+    <string name="links_open_settings_of">Open %1$s settings</string>
+    <string name="links_not_now">Not now</string>
     <string name="notice_saved">Saved as %1$s</string>
     <string name="notice_bundle_removed">%1$s was removed. %2$s</string>
     <string name="notice_signer">%1$s has a new signing key. Review it in Settings › Patch sources.</string>

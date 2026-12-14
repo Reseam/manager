@@ -70,6 +70,16 @@
     <string name="notice_install_timed_out">इंस्टॉलर ने जवाब नहीं दिया। जाँचें कि ऐप इंस्टॉल हुआ या नहीं।</string>
     <string name="notice_mounted">पैच किया गया ऐप माउंट हो गया</string>
     <string name="notice_unmounted">मूल ऐप वापस आ गया</string>
+    <string name="notice_links_opened">लिंक अब %1$s में खुलेंगे।</string>
+    <string name="links_title">लिंक %1$s में खोलें?</string>
+    <string name="links_body">%1$s जैसे लिंक आपके ब्राउज़र में खुलते हैं। %2$s की सेटिंग में “लिंक जोड़ें” पर टैप करें और उन्हें चुनें।</string>
+    <string name="links_body_held">%1$s जैसे लिंक %2$s में खुलते हैं। %2$s की सेटिंग में उन्हें “आपके ब्राउज़र में” खुलने के लिए सेट करें, फिर यहां वापस आएं।</string>
+    <string name="links_body_root">%1$s जैसे लिंक आपके ब्राउज़र में खुलते हैं। इसके बजाय उन्हें %2$s में खोलें?</string>
+    <string name="links_body_root_held">%1$s जैसे लिंक %2$s में खुलते हैं। इसके बजाय उन्हें %3$s में खोलें? इसके बाद %2$s उन्हें नहीं खोलेगा।</string>
+    <string name="links_open_in">%1$s में खोलें</string>
+    <string name="links_open_settings">सेटिंग खोलें</string>
+    <string name="links_open_settings_of">%1$s की सेटिंग खोलें</string>
+    <string name="links_not_now">अभी नहीं</string>
     <string name="notice_saved">%1$s के नाम से सेव किया गया</string>
     <string name="notice_bundle_removed">%1$s हटा दिया गया। %2$s</string>
     <string name="notice_signer">%1$s की साइनिंग कुंजी बदल गई है। इसे सेटिंग › पैच सोर्स में जाँचें।</string>

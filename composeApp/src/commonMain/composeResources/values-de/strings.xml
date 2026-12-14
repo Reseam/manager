@@ -70,6 +70,16 @@
     <string name="notice_install_timed_out">Der Installer hat nicht geantwortet. Prüfe, ob die App installiert wurde.</string>
     <string name="notice_mounted">Gepatchte App gemountet</string>
     <string name="notice_unmounted">Original-App wiederhergestellt</string>
+    <string name="notice_links_opened">Links werden jetzt in %1$s geöffnet.</string>
+    <string name="links_title">Links in %1$s öffnen?</string>
+    <string name="links_body">Links wie %1$s werden in deinem Browser geöffnet. Tippe in den Einstellungen von %2$s auf „Link hinzufügen“ und wähle sie aus.</string>
+    <string name="links_body_held">Links wie %1$s werden in %2$s geöffnet. Stelle in den Einstellungen von %2$s ein, dass sie „In deinem Browser“ geöffnet werden, und komm dann hierher zurück.</string>
+    <string name="links_body_root">Links wie %1$s werden in deinem Browser geöffnet. Stattdessen in %2$s öffnen?</string>
+    <string name="links_body_root_held">Links wie %1$s werden in %2$s geöffnet. Stattdessen in %3$s öffnen? %2$s öffnet sie dann nicht mehr.</string>
+    <string name="links_open_in">In %1$s öffnen</string>
+    <string name="links_open_settings">Einstellungen öffnen</string>
+    <string name="links_open_settings_of">Einstellungen von %1$s öffnen</string>
+    <string name="links_not_now">Nicht jetzt</string>
     <string name="notice_saved">Gespeichert als %1$s</string>
     <string name="notice_bundle_removed">%1$s wurde entfernt. %2$s</string>
     <string name="notice_signer">%1$s hat einen neuen Signaturschlüssel. Prüfe ihn unter Einstellungen › Patch-Quellen.</string>

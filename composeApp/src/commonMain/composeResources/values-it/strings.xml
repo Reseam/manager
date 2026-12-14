@@ -70,6 +70,16 @@
     <string name="notice_install_timed_out">Il programma di installazione non ha risposto. Controlla se l’app è stata installata.</string>
     <string name="notice_mounted">App con patch montata</string>
     <string name="notice_unmounted">App originale ripristinata</string>
+    <string name="notice_links_opened">Ora i link si aprono in %1$s.</string>
+    <string name="links_title">Aprire i link in %1$s?</string>
+    <string name="links_body">I link come %1$s si aprono nel browser. Nelle impostazioni di %2$s, tocca «Aggiungi link» e selezionali.</string>
+    <string name="links_body_held">I link come %1$s si aprono in %2$s. Nelle impostazioni di %2$s, fai in modo che si aprano «Nel browser», poi torna qui.</string>
+    <string name="links_body_root">I link come %1$s si aprono nel browser. Aprirli invece in %2$s?</string>
+    <string name="links_body_root_held">I link come %1$s si aprono in %2$s. Aprirli invece in %3$s? %2$s smetterà di aprirli.</string>
+    <string name="links_open_in">Apri in %1$s</string>
+    <string name="links_open_settings">Apri le impostazioni</string>
+    <string name="links_open_settings_of">Apri impostazioni di %1$s</string>
+    <string name="links_not_now">Non ora</string>
     <string name="notice_saved">Salvato come %1$s</string>
     <string name="notice_bundle_removed">%1$s è stato rimosso. %2$s</string>
     <string name="notice_signer">%1$s ha una nuova chiave di firma. Controllala in Impostazioni › Sorgenti di patch.</string>
