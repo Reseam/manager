@@ -70,7 +70,7 @@ class AndroidInstaller(private val context: Context) : ArtifactAction {
     }
 
     private suspend fun splitArchive(artifact: PlatformFile): File {
-        val file = File(context.cacheDir, "share").apply { mkdirs() }.resolve("${artifact.name}.apks")
+        val file = context.sharedFolder().resolve("${artifact.name}.apks")
         exportArtifact(artifact, PlatformFile(file))
         return file
     }
