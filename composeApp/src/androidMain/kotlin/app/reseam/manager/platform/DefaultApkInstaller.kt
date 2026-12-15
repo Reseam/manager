@@ -5,10 +5,6 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
-import android.content.pm.PackageInfo
-import android.content.pm.PackageManager
-import android.content.pm.Signature
-import android.os.Build
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import androidx.core.content.pm.PackageInfoCompat
@@ -25,14 +21,7 @@ class DefaultApkInstaller(private val context: Context) {
      */
     suspend fun install(file: File, base: File = file): ArtifactOutcome? {
         val type = if (file.extension == "apks") "application/octet-stream" else ApkMimeType
-        // Android 9, 10 and 13 read an archive's certificates only for GET_SIGNATURES, then fill signingInfo from them.
-        @Suppress("DEPRECATION")
-        val flags = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-            PackageManager.GET_SIGNING_CERTIFICATES or PackageManager.GET_SIGNATURES
-        } else {
-            PackageManager.GET_SIGNATURES
-        }
-        val archive = checkNotNull(context.packageManager.getPackageArchiveInfo(base.path, flags)) {
+        val archive = checkNotNull(context.packageManager.getPackageArchiveInfo(base.path, SignerFlags)) {
             "The patched APK could not be read"
         }
         val signers = archive.signers()
@@ -41,7 +30,7 @@ class DefaultApkInstaller(private val context: Context) {
         val receiver = object : BroadcastReceiver() {
             override fun onReceive(context: Context, intent: Intent) {
                 if (intent.data?.schemeSpecificPart != archive.packageName) return
-                val current = runCatching { context.packageManager.getPackageInfo(archive.packageName, flags) }.getOrNull() ?: return
+                val current = runCatching { context.packageManager.getPackageInfo(archive.packageName, SignerFlags) }.getOrNull() ?: return
                 if (PackageInfoCompat.getLongVersionCode(current) == PackageInfoCompat.getLongVersionCode(archive) &&
                     current.signers() == signers
                 ) installed.complete(Unit)
@@ -72,11 +61,4 @@ class DefaultApkInstaller(private val context: Context) {
             context.unregisterReceiver(receiver)
         }
     }
-}
-
-private fun PackageInfo.signers(): Set<Signature> = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-    signingInfo?.apkContentsSigners.orEmpty().toSet()
-} else {
-    @Suppress("DEPRECATION")
-    signatures.orEmpty().toSet()
 }
