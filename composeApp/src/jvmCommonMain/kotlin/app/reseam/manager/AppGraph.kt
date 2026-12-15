@@ -67,7 +67,7 @@ class AppGraph(
     dataDirectory: PlatformFile,
     cacheDirectory: PlatformFile,
     val installedApps: InstalledApps?,
-    artifactAction: ArtifactAction,
+    val artifactAction: ArtifactAction,
     val mounter: AppMounter?,
     presentation: ApkPresentationReader,
     sourceSession: SourceSession,

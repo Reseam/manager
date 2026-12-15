@@ -37,6 +37,8 @@ composeApp/src/jvmMain         desktop entry point and platform code
 
 **Trust.** The official bundle is accepted only when it is signed by Reseam's key, which is built into the app. Any other signer has to be approved by the user once.
 
+**Helper apps.** A patched app can carry a helper app in its assets and ask Manager to install it, so it needs no permission to install others itself. It starts `app.reseam.manager.action.INSTALL_HELPER` for a result, with the asset's path in the `asset` extra. Manager installs only helpers signed with its own key, through the installer chosen in Settings. The result is `RESULT_OK`, `RESULT_CANCELED`, or `RESULT_FIRST_USER` when the install failed.
+
 **Engine.** The engine comes from one Maven dependency, `app.reseam:reseam-sdk`, pinned in `gradle/libs.versions.toml`. Patch metadata is read from the installed bundle files at launch, so it always matches the running engine. A bundle the engine can no longer load is removed.
 
 ## Build

@@ -54,6 +54,18 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name=".platform.HelperInstallActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:theme="@style/Theme.Reseam.Invisible"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|locale|layoutDirection|uiMode|fontScale|density">
+            <intent-filter>
+                <action android:name="app.reseam.manager.action.INSTALL_HELPER" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
         <provider
             android:name="rikka.shizuku.ShizukuProvider"
             android:authorities="${applicationId}.shizuku"
