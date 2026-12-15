@@ -43,12 +43,15 @@ import org.jetbrains.compose.resources.stringResource
 internal fun DownloadSection(current: AppSource?, versions: List<VersionOption>, listings: SiteListings?, onChoose: (AppSource) -> Unit) {
     val recommended = versions.recommended()
     val mixed = versions.flatMap { it.sources }.distinct().size > 1
-    var siteId by remember { mutableStateOf((current as? AppSource.Download)?.site) }
-    val site = listings?.site(siteId)
-    val listing = listings?.listing(siteId)
+    var picked by remember { mutableStateOf<DownloadSite?>(null) }
+    val currentId = (current as? AppSource.Download)?.site
+    val site = picked ?: listings?.siteWithApp(currentId)
+    // The default site stays unnamed, as the recommended download has it.
+    val siteId = if (site == listings?.site(currentId)) currentId else site?.id
+    val listing = site?.let { listings?.listing(it) }
     Row(verticalAlignment = Alignment.CenterVertically) {
         SectionLabel(stringResource(Res.string.source_section_download), Modifier.weight(1f))
-        SiteMenu(site, listings?.offered.orEmpty(), checking = listings == null, onPick = { siteId = it.id })
+        SiteMenu(site, listings?.offered.orEmpty(), checking = listings == null, onPick = { picked = it })
     }
     ItemGroup {
         versions.forEach { option ->
@@ -81,7 +84,7 @@ internal fun DownloadSection(current: AppSource?, versions: List<VersionOption>,
 @Composable
 private fun SiteMenu(site: DownloadSite?, offered: List<DownloadSite>, checking: Boolean, onPick: (DownloadSite) -> Unit) {
     var open by remember { mutableStateOf(false) }
-    val choosable = offered.size > 1
+    val choosable = offered.any { it != site }
     val colors = MaterialTheme.colorScheme
     Box {
         Row(

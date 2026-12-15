@@ -37,7 +37,10 @@ class SiteListings(private val bySite: Map<DownloadSite, SiteListing>) {
     /** The site [id] names; null names the default one. */
     fun site(id: String?): DownloadSite? = bySite.keys.firstOrNull { if (id == null) it.default else it.id == id }
 
-    fun listing(id: String?): SiteListing? = site(id)?.let(bySite::get)
+    /** The site [id] names, or one that has the app when that one doesn't. */
+    fun siteWithApp(id: String?): DownloadSite? = site(id).let { named -> if (named in offered) named else offered.firstOrNull() ?: named }
+
+    fun listing(site: DownloadSite): SiteListing = bySite.getValue(site)
 
     /**
      * The site to download [version] from, [preferred] when it has it. The newest version comes from a site with the

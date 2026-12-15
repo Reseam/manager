@@ -93,7 +93,7 @@ class ApkSources(
      * device's, when the user picked the version anyway.
      */
     suspend fun resolve(packageName: String, source: AppSource, fit: Fit, anyAndroid: Boolean = false, onProgress: (ResolveProgress) -> Unit): ResolvedApk = when (source) {
-        is AppSource.Download -> download(packageName, source, fit, anyAndroid, onProgress)
+        is AppSource.Download -> source.fromSiteWith(packageName) { download(packageName, it, fit, anyAndroid, onProgress) }
         is AppSource.Installed -> installed(packageName)
         is AppSource.Saved -> savedApks.find(source.id)?.let { ResolvedApk(it.path, emptyList(), it) } ?: throw Failure.SourceMissing()
         is AppSource.File -> if (withContext(Dispatchers.IO) { PlatformFile(source.path).exists() }) ResolvedApk(source.path, emptyList(), null, identities.read(source.path)) else throw Failure.SourceMissing()
@@ -117,6 +117,14 @@ class ApkSources(
         withContext(Dispatchers.IO) {
             if (apk.splitPaths.isEmpty()) PlatformFile(apk.apkPath).copyTo(file) else writeSplitArchive(listOf(apk.apkPath) + apk.splitPaths, file.absolutePath())
         }
+    }
+
+    /** A download without a site was chosen before the sites were asked, so another one steps in when the default doesn't have the app. */
+    private suspend fun <T> AppSource.Download.fromSiteWith(packageName: String, download: suspend (AppSource.Download) -> T): T = try {
+        download(this)
+    } catch (missing: Failure.DownloadUnavailable) {
+        val other = if (site == null) listings(packageName).best(versionName, preferred = null) else null
+        download(copy(site = (other ?: throw missing).id))
     }
 
     private suspend fun download(packageName: String, source: AppSource.Download, fit: Fit, anyAndroid: Boolean, onProgress: (ResolveProgress) -> Unit): ResolvedApk {
