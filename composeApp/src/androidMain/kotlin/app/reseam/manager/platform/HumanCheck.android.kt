@@ -1,5 +1,6 @@
 package app.reseam.manager.platform
 
+import android.annotation.SuppressLint
 import android.graphics.Bitmap
 import android.webkit.CookieManager
 import android.webkit.WebResourceRequest
@@ -27,6 +28,7 @@ private const val MitigatedHeader = "cf-mitigated"
 private const val CheckHeightFraction = 0.6f
 private val MinCheckHeight = 420.dp
 
+@SuppressLint("SetJavaScriptEnabled", "ClickableViewAccessibility")
 @Composable
 actual fun HumanCheck(url: String, onVerified: () -> Unit, onNotChallenged: () -> Unit) {
     val verified by rememberUpdatedState(onVerified)
@@ -42,6 +44,11 @@ actual fun HumanCheck(url: String, onVerified: () -> Unit, onNotChallenged: () -
                 settings.javaScriptEnabled = true
                 settings.domStorageEnabled = true
                 cookies.setAcceptThirdPartyCookies(this, true)
+                // The sheet would take the drag for its own, and the page's checkbox can be below the fold with a large font.
+                setOnTouchListener { view, _ ->
+                    view.parent.requestDisallowInterceptTouchEvent(true)
+                    false
+                }
                 webViewClient = object : WebViewClient() {
                     private var finished = false
 
