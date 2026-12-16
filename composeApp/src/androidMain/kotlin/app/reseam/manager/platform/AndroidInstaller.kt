@@ -19,14 +19,23 @@ import io.github.vinceglb.filekit.list
 import io.github.vinceglb.filekit.name
 import io.github.vinceglb.filekit.path
 import java.io.File
-import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.selects.select
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 
 private const val PlayProtectConsent = "package_verifier_user_consent"
 
-class AndroidInstaller(private val context: Context) : ArtifactAction {
+private const val ResultTimeoutMillis = 120_000L
+
+/** How long a prompt the system was asked to open may take to cover Manager. */
+private const val PromptTimeoutMillis = 5_000L
+
+class AndroidInstaller(private val context: Context, private val screen: ScreenState) : ArtifactAction {
     override val kind = ArtifactAction.Kind.Install
 
     /** The sessions this process waits on; any other session of Manager's is one an earlier wait left behind. */
@@ -43,7 +52,7 @@ class AndroidInstaller(private val context: Context) : ArtifactAction {
         if (installer == Installer.OtherApp) openInOtherApp(artifact, apks)?.let { return it }
         return when {
             installer == Installer.Shizuku -> installThroughShizuku(apks)
-            context.canInstallApps() -> install(apks)
+            context.canInstallApps() -> install(artifact, apks)
             else -> {
                 context.startActivity(context.installSettings().addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                 ArtifactOutcome.PermissionRequested
@@ -77,7 +86,7 @@ class AndroidInstaller(private val context: Context) : ArtifactAction {
 
     override suspend fun uninstall(packageName: String, installer: Installer): Boolean = withContext(Dispatchers.IO) {
         val packageInstaller = if (installer == Installer.Shizuku) ShizukuPackageInstaller.connect().installer else context.packageManager.packageInstaller
-        awaitResult { packageInstaller.uninstall(packageName, it) }?.status == PackageInstaller.STATUS_SUCCESS
+        awaitResult(ResultTimeoutMillis) { packageInstaller.uninstall(packageName, it) }?.status == PackageInstaller.STATUS_SUCCESS
     }
 
     /**
@@ -91,11 +100,14 @@ class AndroidInstaller(private val context: Context) : ArtifactAction {
         Installer.Android -> Build.VERSION.SDK_INT < Build.VERSION_CODES.S || Settings.Global.getInt(context.contentResolver, PlayProtectConsent, 0) != -1
     }
 
-    /** Runs [start] with a status receiver and waits for the system to report back, null when it never does. */
-    private suspend fun awaitResult(start: (IntentSender) -> Unit): InstallResult? {
+    /**
+     * Runs [start] with a status receiver and waits for the system to report back. Null when it never does, or when the
+     * user can't see it ask: [startTimeoutMillis] pass without a prompt, or the prompt doesn't cover Manager.
+     */
+    private suspend fun awaitResult(startTimeoutMillis: Long, start: (IntentSender) -> Unit): InstallResult? {
         val action = "app.reseam.manager.install.${System.nanoTime()}"
-        val outcome = CompletableDeferred<InstallResult>()
-        InstallResultReceiver.outcomes[action] = outcome
+        val install = PendingInstall()
+        InstallResultReceiver.pending[action] = install
         try {
             val pending = PendingIntent.getBroadcast(
                 context,
@@ -104,19 +116,41 @@ class AndroidInstaller(private val context: Context) : ArtifactAction {
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE,
             )
             start(pending.intentSender)
-            return withTimeoutOrNull(120_000L) { outcome.await() }
+            return withTimeoutOrNull(ResultTimeoutMillis) {
+                coroutineScope {
+                    val unseen = launch { awaitUnseen(install, startTimeoutMillis) }
+                    select<InstallResult?> {
+                        install.result.onAwait { it }
+                        unseen.onJoin { null }
+                    }.also { unseen.cancel() }
+                }
+            }
         } finally {
-            InstallResultReceiver.outcomes.remove(action)
-            InstallResultReceiver.prompted.remove(action)
+            InstallResultReceiver.pending.remove(action)
         }
     }
 
-    /** A session opens the system confirmation directly, where a view intent can land on an OEM store's chooser. */
-    private suspend fun install(apks: List<File>): ArtifactOutcome = withContext(Dispatchers.IO) {
-        val silent = commit(apks, PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED) ?: return@withContext ArtifactOutcome.TimedOut
+    /** Returns once the user looks at Manager while the system should be asking them. */
+    private suspend fun awaitUnseen(install: PendingInstall, startTimeoutMillis: Long) {
+        if (withTimeoutOrNull(startTimeoutMillis) { install.prompt.await() } == null) {
+            screen.inFront.first { it }
+        } else if (withTimeoutOrNull(PromptTimeoutMillis) { screen.inFront.first { !it } } != null) {
+            awaitCancellation()
+        }
+    }
+
+    /**
+     * A session opens the system confirmation directly, where a view intent can land on an OEM store's chooser. Some
+     * phones never show that confirmation, which leaves the view intent.
+     */
+    private suspend fun install(artifact: PlatformFile, apks: List<File>): ArtifactOutcome =
+        installInSession(apks) ?: (if (screen.inFront.value) openInOtherApp(artifact, apks) else null) ?: ArtifactOutcome.TimedOut
+
+    private suspend fun installInSession(apks: List<File>): ArtifactOutcome? = withContext(Dispatchers.IO) {
+        val silent = commit(apks, PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED) ?: return@withContext null
         // HyperOS aborts a silent update instead of asking.
         val result = if (silent.status == PackageInstaller.STATUS_FAILURE_ABORTED && !silent.prompted) {
-            commit(apks, PackageInstaller.SessionParams.USER_ACTION_REQUIRED) ?: return@withContext ArtifactOutcome.TimedOut
+            commit(apks, PackageInstaller.SessionParams.USER_ACTION_REQUIRED) ?: return@withContext null
         } else {
             silent
         }
@@ -128,7 +162,7 @@ class AndroidInstaller(private val context: Context) : ArtifactAction {
         val shizuku = ShizukuPackageInstaller.connect()
         val id = shizuku.createSession()
         try {
-            write(id, apks, shizuku::openSession)?.let { outcome(it, apks) } ?: ArtifactOutcome.TimedOut
+            write(id, apks, ResultTimeoutMillis, shizuku::openSession)?.let { outcome(it, apks) } ?: ArtifactOutcome.TimedOut
         } finally {
             abandonOpen(shizuku.installer, id)
         }
@@ -166,14 +200,14 @@ class AndroidInstaller(private val context: Context) : ArtifactAction {
             installer.createSession(params).also { waiting += it }
         }
         try {
-            return write(id, apks, installer::openSession)
+            return write(id, apks, startTimeout(apks), installer::openSession)
         } finally {
             synchronized(waiting) { waiting -= id }
             abandonOpen(installer, id)
         }
     }
 
-    private suspend fun write(id: Int, apks: List<File>, open: (Int) -> PackageInstaller.Session): InstallResult? = awaitResult { sender ->
+    private suspend fun write(id: Int, apks: List<File>, startTimeoutMillis: Long, open: (Int) -> PackageInstaller.Session): InstallResult? = awaitResult(startTimeoutMillis) { sender ->
         val session = open(id)
         try {
             session.writeApks(apks)
@@ -182,6 +216,9 @@ class AndroidInstaller(private val context: Context) : ArtifactAction {
             runCatching { session.close() }
         }
     }
+
+    /** The system reads and checks every APK before it asks, which takes longer the larger they are. */
+    private fun startTimeout(apks: List<File>): Long = 15_000L + apks.sumOf { it.length() } / 2_000
 
     private fun abandonOpen(installer: PackageInstaller, id: Int) {
         if (installer.getSessionInfo(id) != null) abandon(installer, id)

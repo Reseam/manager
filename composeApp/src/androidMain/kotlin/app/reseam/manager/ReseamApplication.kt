@@ -16,6 +16,7 @@ import app.reseam.manager.platform.DeviceProfile
 import app.reseam.manager.platform.RootAppMounter
 import app.reseam.manager.platform.RootCrashLogs
 import app.reseam.manager.platform.RootMountedSettings
+import app.reseam.manager.platform.ScreenState
 import app.reseam.manager.platform.WorkBackgroundUpdates
 import app.reseam.manager.platform.applyLanguage
 import app.reseam.manager.platform.createNotificationChannels
@@ -40,7 +41,7 @@ class ReseamApplication : Application() {
         Os.setenv("TMPDIR", cacheDir.absolutePath, true)
         ReseamAndroidHost.setClassLoader(classLoader)
         ReseamAndroidHost.setDevice(AndroidPatchDevice(this))
-        val installer = AndroidInstaller(this)
+        val installer = AndroidInstaller(this, ScreenState(this))
         graph = AppGraph(
             dataDirectory = PlatformFile(filesDir),
             cacheDirectory = PlatformFile(cacheDir),
