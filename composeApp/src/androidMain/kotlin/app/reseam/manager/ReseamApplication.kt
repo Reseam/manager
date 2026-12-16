@@ -6,6 +6,7 @@ import android.system.Os
 import app.reseam.manager.platform.AndroidApkPresentationReader
 import app.reseam.manager.platform.AndroidBackgroundRun
 import app.reseam.manager.platform.AndroidInstalledApps
+import app.reseam.manager.platform.AndroidHelperApps
 import app.reseam.manager.platform.AndroidLinkHandling
 import app.reseam.manager.platform.AndroidInstaller
 import app.reseam.manager.platform.AndroidPatchDevice
@@ -41,7 +42,8 @@ class ReseamApplication : Application() {
         Os.setenv("TMPDIR", cacheDir.absolutePath, true)
         ReseamAndroidHost.setClassLoader(classLoader)
         ReseamAndroidHost.setDevice(AndroidPatchDevice(this))
-        val installer = AndroidInstaller(this, ScreenState(this))
+        val screen = ScreenState(this)
+        val installer = AndroidInstaller(this, screen)
         graph = AppGraph(
             dataDirectory = PlatformFile(filesDir),
             cacheDirectory = PlatformFile(cacheDir),
@@ -58,6 +60,7 @@ class ReseamApplication : Application() {
             crashLogs = RootCrashLogs(),
             mountedSettings = RootMountedSettings(),
             linkHandling = AndroidLinkHandling(this),
+            helperApps = AndroidHelperApps(this, installer, screen),
         )
         // Background work has no screen to set the language, and its notifications use it.
         applyLanguage(graph.settings.settings.value.language, resources.configuration)

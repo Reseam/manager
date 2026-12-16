@@ -10,6 +10,7 @@ import app.reseam.manager.platform.ApkSet
 import app.reseam.manager.platform.AppMounter
 import app.reseam.manager.platform.ArtifactAction
 import app.reseam.manager.platform.ArtifactOutcome
+import app.reseam.manager.platform.HelperApps
 import app.reseam.manager.platform.InstallFailure
 import app.reseam.manager.platform.InstalledApps
 import app.reseam.manager.sdk.apkSet
@@ -43,6 +44,7 @@ class PatchedAppActions(
     private val artifactAction: ArtifactAction,
     private val mounter: AppMounter?,
     private val installedApps: InstalledApps?,
+    private val helperApps: HelperApps?,
     private val patchedApps: PatchedAppRepository,
     private val settings: SettingsRepository,
     private val notices: Notices,
@@ -58,6 +60,7 @@ class PatchedAppActions(
         when (outcome) {
             is ArtifactOutcome.Installed -> {
                 patchedApps.markInstalled(key, outcome.packageName)
+                notices.attempt { installHelpers(outcome.packageName) }
                 return Delivery.Installed(outcome.packageName)
             }
             is ArtifactOutcome.Failed -> {
@@ -72,6 +75,17 @@ class PatchedAppActions(
             ArtifactOutcome.Revealed, ArtifactOutcome.PermissionRequested -> Unit
         }
         return Delivery.Other
+    }
+
+    /** Puts in the helper apps the patched app [packageName] carries. One the user turns down waits for its next version. */
+    private suspend fun installHelpers(packageName: String) {
+        val declined = settings.settings.value.declinedHelpers
+        helperApps?.neededBy(packageName, installer)?.filter { declined[it.packageName] != it.versionCode }?.forEach { helper ->
+            if (!helper.installed) notices.post(Notice.HelperNeeded(helper.name))
+            if (helperApps.install(helper, installer) == ArtifactOutcome.Cancelled) {
+                settings.update { it.copy(declinedHelpers = it.declinedHelpers + (helper.packageName to helper.versionCode)) }
+            }
+        }
     }
 
     /**

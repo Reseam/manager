@@ -71,6 +71,8 @@
     <string name="notice_install_cancelled">Install cancelled</string>
     <string name="notice_install_unconfirmed">Opened in your installer. Couldn't confirm the install.</string>
     <string name="notice_install_timed_out">The installer didn't respond. Check if the app installed.</string>
+    <string name="notice_helper_needed">This app needs %1$s. Install it too.</string>
+    <string name="helper_installing">Installing Reseam Keyring</string>
     <string name="notice_mounted">Patched app mounted</string>
     <string name="notice_unmounted">Original app restored</string>
     <string name="notice_links_opened">Links open in %1$s now.</string>

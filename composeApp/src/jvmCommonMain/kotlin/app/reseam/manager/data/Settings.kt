@@ -36,6 +36,8 @@ data class Settings(
     val autoInstalledManager: String? = null,
     /** The patched apps it last said could update, by package. */
     val notifiedAppUpdates: Set<String> = emptySet(),
+    /** The helper apps the user turned down, by package, with the version they were offered. */
+    val declinedHelpers: Map<String, Long> = emptyMap(),
 )
 
 /** What installs patched apps: Android's own prompt, Shizuku without one, or the user's installer app. */

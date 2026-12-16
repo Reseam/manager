@@ -11,6 +11,7 @@ sealed interface Notice {
     data object InstallCancelled : Notice
     data object InstallUnconfirmed : Notice
     data object InstallTimedOut : Notice
+    data class HelperNeeded(val name: String) : Notice
     data object AppMounted : Notice
     data object AppUnmounted : Notice
     data class LinksOpened(val appName: String) : Notice

@@ -40,6 +40,7 @@ import app.reseam.manager.platform.BackgroundRun
 import app.reseam.manager.platform.BackgroundUpdates
 import app.reseam.manager.platform.DeviceProfile
 import app.reseam.manager.platform.InstalledApps
+import app.reseam.manager.platform.HelperApps
 import app.reseam.manager.platform.LinkHandling
 import app.reseam.manager.platform.ManagerInstaller
 import app.reseam.manager.platform.ReportShare
@@ -82,6 +83,7 @@ class AppGraph(
     /** Null where Manager can't mount, as on desktop. */
     mountedSettings: MountedSettings?,
     val linkHandling: LinkHandling?,
+    helperApps: HelperApps?,
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val appIdentities = AppIdentityReader(cacheDirectory / "icons", presentation)
@@ -99,7 +101,7 @@ class AppGraph(
     val androidRequirements = AndroidRequirements(JsonStore(cacheDirectory, "android-requirements.json", AndroidRequirementLibrary.serializer(), AndroidRequirementLibrary()), downloader, device)
     val apkSources = ApkSources(appIdentities, downloader, androidRequirements, savedApks, patchedApps, installedApps, mounter, device, cacheDirectory / "originals")
     val appListings = AppListings(JsonStore(cacheDirectory, "app-listings.json", AppListingLibrary.serializer(), AppListingLibrary()), cacheDirectory / "listing-icons", downloader)
-    val actions = PatchedAppActions(artifactAction, mounter, installedApps, patchedApps, settings, notices)
+    val actions = PatchedAppActions(artifactAction, mounter, installedApps, helperApps, patchedApps, settings, notices)
     val patcher = Patcher(bundles, signingKeys, patchedApps, savedApks, apkSources, settings, device)
     val announcements = AnnouncementRepository(settings)
     val community = CommunityRepository(settings)
