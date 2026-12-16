@@ -7,6 +7,7 @@ import app.reseam.manager.platform.AndroidApkPresentationReader
 import app.reseam.manager.platform.AndroidBackgroundRun
 import app.reseam.manager.platform.AndroidInstalledApps
 import app.reseam.manager.platform.AndroidHelperApps
+import app.reseam.manager.platform.AndroidKeyringIcon
 import app.reseam.manager.platform.AndroidLinkHandling
 import app.reseam.manager.platform.AndroidInstaller
 import app.reseam.manager.platform.AndroidPatchDevice
@@ -61,6 +62,7 @@ class ReseamApplication : Application() {
             mountedSettings = RootMountedSettings(),
             linkHandling = AndroidLinkHandling(this),
             helperApps = AndroidHelperApps(this, installer, screen),
+            keyringIcon = AndroidKeyringIcon(this),
         )
         // Background work has no screen to set the language, and its notifications use it.
         applyLanguage(graph.settings.settings.value.language, resources.configuration)

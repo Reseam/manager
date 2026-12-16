@@ -28,6 +28,7 @@ fun SettingsScreen(viewModel: SettingsViewModel, onBack: () -> Unit, onOpen: (Ro
     val signingKey by viewModel.signingKey.collectAsStateWithLifecycle()
     val patchesVersion by viewModel.patchesVersion.collectAsStateWithLifecycle()
     val askingRoot by viewModel.askingRoot.collectAsStateWithLifecycle()
+    val keyringShown by viewModel.keyringShown.collectAsStateWithLifecycle()
     val permissions = rememberPermissions()
     val open = LocalDetailRoute.current
     val sourcesOpen = open is Route.Sources || open is Route.Source || (open == null && LocalPane.current == Pane.List)
@@ -40,6 +41,7 @@ fun SettingsScreen(viewModel: SettingsViewModel, onBack: () -> Unit, onOpen: (Ro
     var asksBeforeUpdates by remember { mutableStateOf(viewModel.asksBeforeUpdates) }
     LifecycleResumeEffect(viewModel, settings.installer) {
         asksBeforeUpdates = viewModel.asksBeforeUpdates
+        viewModel.loadKeyringShown()
         onPauseOrDispose {}
     }
 
@@ -52,7 +54,7 @@ fun SettingsScreen(viewModel: SettingsViewModel, onBack: () -> Unit, onOpen: (Ro
         filesSection(hasSigningKey = signingKey != null, open, onOpen)
         appearanceSection(viewModel, settings, onChooseLanguage = { choosingLanguage = true }, onChooseTheme = { choosingTheme = true })
         deviceSection(viewModel, settings, permissions, askingRoot)
-        advancedSection(viewModel, settings, onEditServer = { editingServer = true }, onChooseInstaller = { choosingInstaller = true })
+        advancedSection(viewModel, settings, keyringShown, onEditServer = { editingServer = true }, onChooseInstaller = { choosingInstaller = true })
         aboutSection(open, onOpen, onReadLicense = { readingLicense = true })
     }
 

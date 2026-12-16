@@ -41,6 +41,7 @@ import app.reseam.manager.platform.BackgroundUpdates
 import app.reseam.manager.platform.DeviceProfile
 import app.reseam.manager.platform.InstalledApps
 import app.reseam.manager.platform.HelperApps
+import app.reseam.manager.platform.KeyringIcon
 import app.reseam.manager.platform.LinkHandling
 import app.reseam.manager.platform.ManagerInstaller
 import app.reseam.manager.platform.ReportShare
@@ -84,6 +85,7 @@ class AppGraph(
     mountedSettings: MountedSettings?,
     val linkHandling: LinkHandling?,
     helperApps: HelperApps?,
+    val keyringIcon: KeyringIcon?,
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val appIdentities = AppIdentityReader(cacheDirectory / "icons", presentation)

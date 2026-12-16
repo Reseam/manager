@@ -24,8 +24,8 @@ import app.reseam.manager.ui.components.TextField
 import app.reseam.manager.ui.components.itemGroup
 import org.jetbrains.compose.resources.stringResource
 
-/** The server Manager talks to, prereleases of Manager, and what installs patched apps. */
-fun LazyListScope.advancedSection(viewModel: SettingsViewModel, settings: Settings, onEditServer: () -> Unit, onChooseInstaller: () -> Unit) {
+/** The server Manager talks to, prereleases of Manager, what installs patched apps, and Reseam Keyring's icon. */
+fun LazyListScope.advancedSection(viewModel: SettingsViewModel, settings: Settings, keyringShown: Boolean?, onEditServer: () -> Unit, onChooseInstaller: () -> Unit) {
     pageSection(Res.string.settings_advanced)
     itemGroup {
         item { shape ->
@@ -37,6 +37,11 @@ fun LazyListScope.advancedSection(viewModel: SettingsViewModel, settings: Settin
         if (viewModel.installs) {
             item { shape ->
                 GroupedItem(stringResource(Res.string.settings_installer), shape, supporting = settings.installer.label(), icon = Icons.Package, onClick = onChooseInstaller, trailing = { Chevron() })
+            }
+        }
+        if (keyringShown != null) {
+            item { shape ->
+                SwitchItem(stringResource(Res.string.settings_keyring), keyringShown, viewModel::setKeyringShown, shape, supporting = stringResource(Res.string.settings_keyring_supporting), icon = Icons.Key)
             }
         }
     }

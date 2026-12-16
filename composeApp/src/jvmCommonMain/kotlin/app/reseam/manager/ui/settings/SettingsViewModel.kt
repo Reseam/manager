@@ -36,6 +36,23 @@ class SettingsViewModel(private val graph: AppGraph) : ViewModel() {
     private val askingRootState = MutableStateFlow(false)
     val askingRoot: StateFlow<Boolean> = askingRootState.asStateFlow()
 
+    private val keyringShownState = MutableStateFlow<Boolean?>(null)
+
+    /** Whether Reseam Keyring shows in the launcher, null where that can't be changed. */
+    val keyringShown: StateFlow<Boolean?> = keyringShownState.asStateFlow()
+
+    /** Read on every look: Reseam Keyring can be installed or updated while Manager is away. */
+    fun loadKeyringShown() {
+        viewModelScope.launch { keyringShownState.value = graph.keyringIcon?.isShown() }
+    }
+
+    fun setKeyringShown(shown: Boolean) {
+        viewModelScope.launch {
+            graph.notices.attempt { graph.keyringIcon?.show(shown) }
+            loadKeyringShown()
+        }
+    }
+
     fun setAutoUpdateBundles(enabled: Boolean) = update { it.copy(autoUpdateBundles = enabled) }
 
     fun setAutoUpdateApps(enabled: Boolean) = update { it.copy(autoUpdateApps = enabled) }
