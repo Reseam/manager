@@ -72,6 +72,8 @@
     <string name="notice_install_cancelled">أُلغيت عملية التثبيت</string>
     <string name="notice_install_unconfirmed">تم الفتح في أداة التثبيت. تعذّر تأكيد التثبيت.</string>
     <string name="notice_install_timed_out">لم تستجب أداة التثبيت. تحقق مما إذا كان التطبيق قد ثُبِّت.</string>
+    <string name="notice_helper_needed">يحتاج هذا التطبيق إلى %1$s. ثبّته أيضًا.</string>
+    <string name="helper_installing">جارٍ تثبيت Reseam Keyring</string>
     <string name="notice_mounted">تم ربط التطبيق المعدَّل</string>
     <string name="notice_unmounted">تمت استعادة التطبيق الأصلي</string>
     <string name="notice_links_opened">تُفتح الروابط الآن في %1$s.</string>
@@ -520,6 +522,8 @@
     <string name="settings_installer_shizuku_supporting">يثبّت دون طلب إذن أثناء تشغيل Shizuku</string>
     <string name="settings_installer_other">تطبيق آخر</string>
     <string name="settings_installer_other_supporting">يفتح ملفات APK في تطبيق التثبيت لديك. يُفتح ملف APK المقسَّم كملف .apks واحد.</string>
+    <string name="settings_keyring">إظهار Reseam Keyring في قائمة التطبيقات</string>
+    <string name="settings_keyring_supporting">التطبيق الذي يسجّل دخول التطبيقات المعدَّلة إلى Google</string>
     <string name="settings_updates">التحديثات</string>
     <string name="settings_requests">طلب تعديل</string>
     <string name="settings_manager_prereleases">الإصدارات التجريبية من Reseam Manager</string>

@@ -68,6 +68,8 @@
     <string name="notice_install_cancelled">انسٹال منسوخ ہو گیا</string>
     <string name="notice_install_unconfirmed">آپ کے انسٹالر میں کھل گیا۔ انسٹال کی تصدیق نہیں ہو سکی۔</string>
     <string name="notice_install_timed_out">انسٹالر نے جواب نہیں دیا۔ چیک کریں کہ ایپ انسٹال ہوئی یا نہیں۔</string>
+    <string name="notice_helper_needed">اس ایپ کو %1$s کی ضرورت ہے۔ اسے بھی انسٹال کریں۔</string>
+    <string name="helper_installing">Reseam Keyring انسٹال ہو رہی ہے</string>
     <string name="notice_mounted">پیچ شدہ ایپ ماؤنٹ ہو گئی</string>
     <string name="notice_unmounted">اصل ایپ بحال ہو گئی</string>
     <string name="notice_links_opened">لنکس اب %1$s میں کھلیں گے۔</string>
@@ -440,6 +442,8 @@
     <string name="settings_installer_shizuku_supporting">Shizuku کے چلنے کے دوران بغیر پوچھے انسٹال کرتا ہے</string>
     <string name="settings_installer_other">کوئی اور ایپ</string>
     <string name="settings_installer_other_supporting">APKs کو آپ کے انسٹالر ایپ میں کھولتا ہے۔ اسپلٹ APK ایک .apks فائل کے طور پر کھلتا ہے۔</string>
+    <string name="settings_keyring">لانچر میں Reseam Keyring دکھائیں</string>
+    <string name="settings_keyring_supporting">وہ ایپ جو پیچ شدہ ایپس کو Google میں سائن ان کرتی ہے</string>
     <string name="settings_updates">اپ ڈیٹس</string>
     <string name="settings_requests">پیچ کی درخواست کریں</string>
     <string name="settings_manager_prereleases">Reseam Manager کی پری ریلیزز</string>

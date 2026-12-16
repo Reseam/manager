@@ -68,6 +68,8 @@
     <string name="notice_install_cancelled">نصب لغو شد</string>
     <string name="notice_install_unconfirmed">در نصب‌کنندهٔ شما باز شد. تأیید نصب ممکن نشد.</string>
     <string name="notice_install_timed_out">نصب‌کننده پاسخ نداد. بررسی کنید برنامه نصب شده است یا نه.</string>
+    <string name="notice_helper_needed">این برنامه به %1$s نیاز دارد. آن را هم نصب کنید.</string>
+    <string name="helper_installing">در حال نصب Reseam Keyring</string>
     <string name="notice_mounted">برنامهٔ وصله‌شده سوار شد</string>
     <string name="notice_unmounted">برنامهٔ اصلی بازیابی شد</string>
     <string name="notice_links_opened">پیوندها اکنون در %1$s باز می‌شوند.</string>
@@ -440,6 +442,8 @@
     <string name="settings_installer_shizuku_supporting">تا زمانی که Shizuku اجرا باشد بدون پرسش نصب می‌کند</string>
     <string name="settings_installer_other">برنامهٔ دیگر</string>
     <string name="settings_installer_other_supporting">APKها را در برنامهٔ نصب‌کنندهٔ شما باز می‌کند. APK تقسیم‌شده به‌صورت یک فایل .apks باز می‌شود.</string>
+    <string name="settings_keyring">نمایش Reseam Keyring در فهرست برنامه‌ها</string>
+    <string name="settings_keyring_supporting">برنامه‌ای که برنامه‌های وصله‌شده را وارد Google می‌کند</string>
     <string name="settings_updates">به‌روزرسانی‌ها</string>
     <string name="settings_requests">درخواست وصله</string>
     <string name="settings_manager_prereleases">نسخه‌های پیش‌انتشار Reseam Manager</string>

@@ -68,6 +68,8 @@
     <string name="notice_install_cancelled">Instalación cancelada</string>
     <string name="notice_install_unconfirmed">Se abrió en tu instalador. No se pudo confirmar la instalación.</string>
     <string name="notice_install_timed_out">El instalador no respondió. Comprueba si la app se instaló.</string>
+    <string name="notice_helper_needed">Esta app necesita %1$s. Instálala también.</string>
+    <string name="helper_installing">Instalando Reseam Keyring</string>
     <string name="notice_mounted">App parcheada montada</string>
     <string name="notice_unmounted">App original restaurada</string>
     <string name="notice_links_opened">Los enlaces ahora se abren en %1$s.</string>
@@ -440,6 +442,8 @@
     <string name="settings_installer_shizuku_supporting">Instala sin preguntar mientras Shizuku esté activo</string>
     <string name="settings_installer_other">Otra app</string>
     <string name="settings_installer_other_supporting">Abre APKs en tu app de instalación. Un APK dividido se abre como un solo archivo .apks.</string>
+    <string name="settings_keyring">Mostrar Reseam Keyring en el launcher</string>
+    <string name="settings_keyring_supporting">La app que inicia sesión en Google para las apps parcheadas</string>
     <string name="settings_updates">Actualizaciones</string>
     <string name="settings_requests">Pedir un parche</string>
     <string name="settings_manager_prereleases">Versiones preliminares de Reseam Manager</string>

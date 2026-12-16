@@ -68,6 +68,8 @@
     <string name="notice_install_cancelled">इंस्टॉल रद्द कर दिया गया</string>
     <string name="notice_install_unconfirmed">आपके इंस्टॉलर में खोला गया। इंस्टॉल की पुष्टि नहीं हो सकी।</string>
     <string name="notice_install_timed_out">इंस्टॉलर ने जवाब नहीं दिया। जाँचें कि ऐप इंस्टॉल हुआ या नहीं।</string>
+    <string name="notice_helper_needed">इस ऐप्लिकेशन को %1$s की ज़रूरत है। इसे भी इंस्टॉल करें।</string>
+    <string name="helper_installing">Reseam Keyring इंस्टॉल हो रहा है</string>
     <string name="notice_mounted">पैच किया गया ऐप माउंट हो गया</string>
     <string name="notice_unmounted">मूल ऐप वापस आ गया</string>
     <string name="notice_links_opened">लिंक अब %1$s में खुलेंगे।</string>
@@ -440,6 +442,8 @@
     <string name="settings_installer_shizuku_supporting">Shizuku चलने के दौरान बिना पूछे इंस्टॉल करता है</string>
     <string name="settings_installer_other">कोई और ऐप</string>
     <string name="settings_installer_other_supporting">APK को आपके इंस्टॉलर ऐप में खोलता है। स्प्लिट APK एक .apks फ़ाइल के रूप में खुलता है।</string>
+    <string name="settings_keyring">लॉन्चर में Reseam Keyring दिखाएं</string>
+    <string name="settings_keyring_supporting">वह ऐप्लिकेशन जो पैच किए गए ऐप्लिकेशन को Google में साइन इन कराता है</string>
     <string name="settings_updates">अपडेट</string>
     <string name="settings_requests">पैच का अनुरोध करें</string>
     <string name="settings_manager_prereleases">Reseam Manager के प्री-रिलीज़</string>

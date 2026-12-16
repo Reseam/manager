@@ -67,6 +67,8 @@
     <string name="notice_install_cancelled">ยกเลิกการติดตั้งแล้ว</string>
     <string name="notice_install_unconfirmed">เปิดในตัวติดตั้งของคุณแล้ว ยืนยันการติดตั้งไม่ได้</string>
     <string name="notice_install_timed_out">ตัวติดตั้งไม่ตอบสนอง ตรวจสอบว่าแอปติดตั้งแล้วหรือไม่</string>
+    <string name="notice_helper_needed">แอปนี้ต้องใช้ %1$s โปรดติดตั้งด้วย</string>
+    <string name="helper_installing">กำลังติดตั้ง Reseam Keyring</string>
     <string name="notice_mounted">เมานต์แอปที่แพตช์แล้ว</string>
     <string name="notice_unmounted">คืนค่าแอปต้นฉบับแล้ว</string>
     <string name="notice_links_opened">ตอนนี้ลิงก์จะเปิดใน %1$s</string>
@@ -420,6 +422,8 @@
     <string name="settings_installer_shizuku_supporting">ติดตั้งโดยไม่ต้องถามขณะที่ Shizuku ทำงาน</string>
     <string name="settings_installer_other">แอปอื่น</string>
     <string name="settings_installer_other_supporting">เปิด APK ในแอปติดตั้งของคุณ APK แบบแยกจะเปิดเป็นไฟล์ .apks ไฟล์เดียว</string>
+    <string name="settings_keyring">แสดง Reseam Keyring ในตัวเปิดแอป</string>
+    <string name="settings_keyring_supporting">แอปที่ลงชื่อเข้าใช้ Google ให้แอปที่แพตช์แล้ว</string>
     <string name="settings_updates">การอัปเดต</string>
     <string name="settings_requests">ขอแพตช์</string>
     <string name="settings_manager_prereleases">รุ่นก่อนเผยแพร่ของ Reseam Manager</string>

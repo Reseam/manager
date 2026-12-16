@@ -68,6 +68,8 @@
     <string name="notice_install_cancelled">Installation abgebrochen</string>
     <string name="notice_install_unconfirmed">In deinem Installer geöffnet. Die Installation konnte nicht bestätigt werden.</string>
     <string name="notice_install_timed_out">Der Installer hat nicht geantwortet. Prüfe, ob die App installiert wurde.</string>
+    <string name="notice_helper_needed">Diese App braucht %1$s. Installiere sie ebenfalls.</string>
+    <string name="helper_installing">Reseam Keyring wird installiert</string>
     <string name="notice_mounted">Gepatchte App gemountet</string>
     <string name="notice_unmounted">Original-App wiederhergestellt</string>
     <string name="notice_links_opened">Links werden jetzt in %1$s geöffnet.</string>
@@ -440,6 +442,8 @@
     <string name="settings_installer_shizuku_supporting">Installiert ohne Nachfrage, solange Shizuku läuft</string>
     <string name="settings_installer_other">Andere App</string>
     <string name="settings_installer_other_supporting">Öffnet APKs in deiner Installer-App. Ein Split-APK öffnet sich als eine .apks-Datei.</string>
+    <string name="settings_keyring">Reseam Keyring im Launcher anzeigen</string>
+    <string name="settings_keyring_supporting">Die App, die gepatchte Apps bei Google anmeldet</string>
     <string name="settings_updates">Updates</string>
     <string name="settings_requests">Patch anfragen</string>
     <string name="settings_manager_prereleases">Vorabversionen von Reseam Manager</string>

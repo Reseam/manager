@@ -67,6 +67,8 @@
     <string name="notice_install_cancelled">已取消安装</string>
     <string name="notice_install_unconfirmed">已在你的安装程序中打开。无法确认是否已安装。</string>
     <string name="notice_install_timed_out">安装程序没有响应。请检查应用是否已安装。</string>
+    <string name="notice_helper_needed">此应用需要 %1$s，请一并安装。</string>
+    <string name="helper_installing">正在安装 Reseam Keyring</string>
     <string name="notice_mounted">已挂载打好补丁的应用</string>
     <string name="notice_unmounted">已恢复原版应用</string>
     <string name="notice_links_opened">链接现在会在 %1$s 中打开。</string>
@@ -420,6 +422,8 @@
     <string name="settings_installer_shizuku_supporting">Shizuku 运行时无需询问即可安装</string>
     <string name="settings_installer_other">其他应用</string>
     <string name="settings_installer_other_supporting">在你的安装器应用中打开 APK。拆分 APK 会作为一个 .apks 文件打开。</string>
+    <string name="settings_keyring">在启动器中显示 Reseam Keyring</string>
+    <string name="settings_keyring_supporting">为打补丁后的应用登录 Google 的应用</string>
     <string name="settings_updates">更新</string>
     <string name="settings_requests">申请补丁</string>
     <string name="settings_manager_prereleases">Reseam Manager 预发布版</string>

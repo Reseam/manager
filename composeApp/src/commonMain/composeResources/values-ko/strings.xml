@@ -67,6 +67,8 @@
     <string name="notice_install_cancelled">설치를 취소했습니다</string>
     <string name="notice_install_unconfirmed">설치 프로그램에서 열었습니다. 설치 여부를 확인할 수 없습니다.</string>
     <string name="notice_install_timed_out">설치 프로그램이 응답하지 않았습니다. 앱이 설치되었는지 확인하세요.</string>
+    <string name="notice_helper_needed">이 앱에는 %1$s이(가) 필요합니다. 함께 설치하세요.</string>
+    <string name="helper_installing">Reseam Keyring 설치 중</string>
     <string name="notice_mounted">패치된 앱을 마운트했습니다</string>
     <string name="notice_unmounted">원래 앱을 복원했습니다</string>
     <string name="notice_links_opened">이제 링크가 %1$s에서 열립니다.</string>
@@ -420,6 +422,8 @@
     <string name="settings_installer_shizuku_supporting">Shizuku가 실행 중일 때 묻지 않고 설치합니다</string>
     <string name="settings_installer_other">다른 앱</string>
     <string name="settings_installer_other_supporting">APK를 설치 프로그램 앱에서 엽니다. 분할 APK는 하나의 .apks 파일로 열립니다.</string>
+    <string name="settings_keyring">런처에 Reseam Keyring 표시</string>
+    <string name="settings_keyring_supporting">패치된 앱을 Google에 로그인해 주는 앱</string>
     <string name="settings_updates">업데이트</string>
     <string name="settings_requests">패치 요청</string>
     <string name="settings_manager_prereleases">Reseam Manager 사전 출시 버전</string>

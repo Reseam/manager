@@ -67,6 +67,8 @@
     <string name="notice_install_cancelled">インストールをキャンセルしました</string>
     <string name="notice_install_unconfirmed">インストーラーで開きました。インストールは確認できませんでした。</string>
     <string name="notice_install_timed_out">インストーラーから応答がありませんでした。アプリがインストールされたか確認してください。</string>
+    <string name="notice_helper_needed">このアプリには %1$s が必要です。こちらもインストールしてください。</string>
+    <string name="helper_installing">Reseam Keyring をインストールしています</string>
     <string name="notice_mounted">パッチ適用済みアプリをマウントしました</string>
     <string name="notice_unmounted">元のアプリに戻しました</string>
     <string name="notice_links_opened">リンクが %1$s で開くようになりました。</string>
@@ -420,6 +422,8 @@
     <string name="settings_installer_shizuku_supporting">Shizuku の実行中は確認なしでインストールします</string>
     <string name="settings_installer_other">別のアプリ</string>
     <string name="settings_installer_other_supporting">APK を既定のインストーラーアプリで開きます。分割 APK は 1 つの .apks ファイルとして開きます。</string>
+    <string name="settings_keyring">ランチャーに Reseam Keyring を表示</string>
+    <string name="settings_keyring_supporting">パッチを適用したアプリを Google にログインさせるアプリ</string>
     <string name="settings_updates">アップデート</string>
     <string name="settings_requests">パッチをリクエスト</string>
     <string name="settings_manager_prereleases">Reseam Manager のプレリリース</string>

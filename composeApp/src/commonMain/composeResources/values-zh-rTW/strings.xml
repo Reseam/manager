@@ -67,6 +67,8 @@
     <string name="notice_install_cancelled">已取消安裝</string>
     <string name="notice_install_unconfirmed">已在你的安裝程式中開啟。無法確認是否已安裝。</string>
     <string name="notice_install_timed_out">安裝程式沒有回應。請檢查應用程式是否已安裝。</string>
+    <string name="notice_helper_needed">此應用程式需要 %1$s，請一併安裝。</string>
+    <string name="helper_installing">正在安裝 Reseam Keyring</string>
     <string name="notice_mounted">已掛載修補後的應用程式</string>
     <string name="notice_unmounted">已還原原版應用程式</string>
     <string name="notice_links_opened">連結現在會在 %1$s 中開啟。</string>
@@ -420,6 +422,8 @@
     <string name="settings_installer_shizuku_supporting">Shizuku 執行時無需詢問即可安裝</string>
     <string name="settings_installer_other">其他應用程式</string>
     <string name="settings_installer_other_supporting">在你的安裝程式應用中開啟 APK。分割 APK 會以單一 .apks 檔案開啟。</string>
+    <string name="settings_keyring">在啟動器中顯示 Reseam Keyring</string>
+    <string name="settings_keyring_supporting">為修補後的應用程式登入 Google 的應用程式</string>
     <string name="settings_updates">更新</string>
     <string name="settings_requests">申請修補程式</string>
     <string name="settings_manager_prereleases">Reseam Manager 搶先版</string>

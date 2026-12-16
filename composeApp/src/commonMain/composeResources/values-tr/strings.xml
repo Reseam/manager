@@ -68,6 +68,8 @@
     <string name="notice_install_cancelled">Yükleme iptal edildi</string>
     <string name="notice_install_unconfirmed">Yükleyicinizde açıldı. Yükleme doğrulanamadı.</string>
     <string name="notice_install_timed_out">Yükleyici yanıt vermedi. Uygulamanın yüklenip yüklenmediğini kontrol edin.</string>
+    <string name="notice_helper_needed">Bu uygulamanın %1$s uygulamasına ihtiyacı var. Onu da yükleyin.</string>
+    <string name="helper_installing">Reseam Keyring yükleniyor</string>
     <string name="notice_mounted">Yamalanmış uygulama bağlandı</string>
     <string name="notice_unmounted">Orijinal uygulama geri yüklendi</string>
     <string name="notice_links_opened">Bağlantılar artık %1$s içinde açılıyor.</string>
@@ -440,6 +442,8 @@
     <string name="settings_installer_shizuku_supporting">Shizuku çalışırken sormadan yükler</string>
     <string name="settings_installer_other">Başka uygulama</string>
     <string name="settings_installer_other_supporting">APK'leri yükleyici uygulamanızda açar. Bölünmüş APK tek bir .apks dosyası olarak açılır.</string>
+    <string name="settings_keyring">Reseam Keyring uygulamasını başlatıcıda göster</string>
+    <string name="settings_keyring_supporting">Yamalı uygulamaların Google’da oturum açmasını sağlayan uygulama</string>
     <string name="settings_updates">Güncellemeler</string>
     <string name="settings_requests">Yama iste</string>
     <string name="settings_manager_prereleases">Reseam Manager ön sürümleri</string>

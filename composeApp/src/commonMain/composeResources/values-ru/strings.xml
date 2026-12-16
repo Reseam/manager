@@ -70,6 +70,8 @@
     <string name="notice_install_cancelled">Установка отменена</string>
     <string name="notice_install_unconfirmed">Открыто в вашем установщике. Подтвердить установку не удалось.</string>
     <string name="notice_install_timed_out">Установщик не ответил. Проверьте, установилось ли приложение.</string>
+    <string name="notice_helper_needed">Этому приложению нужен %1$s. Установите и его.</string>
+    <string name="helper_installing">Установка Reseam Keyring</string>
     <string name="notice_mounted">Пропатченное приложение смонтировано</string>
     <string name="notice_unmounted">Оригинальное приложение восстановлено</string>
     <string name="notice_links_opened">Теперь ссылки открываются в %1$s.</string>
@@ -480,6 +482,8 @@
     <string name="settings_installer_shizuku_supporting">Устанавливает без запроса, пока работает Shizuku</string>
     <string name="settings_installer_other">Другое приложение</string>
     <string name="settings_installer_other_supporting">Открывает APK в вашем приложении-установщике. Разделённый APK открывается как один файл .apks.</string>
+    <string name="settings_keyring">Показывать Reseam Keyring в лаунчере</string>
+    <string name="settings_keyring_supporting">Приложение, через которое пропатченные приложения входят в Google</string>
     <string name="settings_updates">Обновления</string>
     <string name="settings_requests">Запросить патч</string>
     <string name="settings_manager_prereleases">Предварительные версии Reseam Manager</string>
