@@ -8,7 +8,6 @@ import android.os.Bundle
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-private const val KeyringPackage = "app.reseam.keyring"
 private const val Authority = "app.reseam.keyring.launcher"
 
 /** Only an app can change its own icon, so Reseam Keyring does it when Manager asks. */

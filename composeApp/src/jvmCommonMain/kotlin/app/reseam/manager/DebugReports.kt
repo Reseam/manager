@@ -13,13 +13,18 @@ import app.reseam.manager.data.SettingsRepository
 import app.reseam.manager.data.SigningKeyRepository
 import app.reseam.manager.data.ref
 import app.reseam.manager.platform.DeviceProfile
+import app.reseam.manager.platform.InstalledApp
 import app.reseam.manager.platform.InstalledApps
+import app.reseam.manager.platform.KeyringPackage
 import app.reseam.sdk.InstallMethod
 import app.reseam.sdk.OptionValue
 import app.reseam.sdk.PatchSelection
 import kotlin.time.ExperimentalTime
 import kotlin.time.Instant
 import kotlinx.coroutines.flow.first
+
+private const val PlayServicesPackage = "com.google.android.gms"
+private const val DefaultGmsCoreVendor = "app.reseam"
 
 class DebugReports(
     private val installedApps: InstalledApps?,
@@ -36,7 +41,9 @@ class DebugReports(
 
     @OptIn(ExperimentalTime::class)
     suspend fun of(app: PatchedApp, crash: CrashReport?): String {
-        val installed = installedApps?.query(listOfNotNull(app.packageName, app.installedAs))?.associateBy { it.packageName }
+        val gmsCore = "${app.gmsCoreVendor()}.android.gms"
+        val installed = installedApps?.query(listOfNotNull(app.packageName, app.installedAs, KeyringPackage, gmsCore, PlayServicesPackage))
+            ?.associateBy { it.packageName }
         val settings = settings.settings.value
         return buildString {
             section("Reseam Manager")
@@ -59,6 +66,13 @@ class DebugReports(
             }
             if (app.installMethod == InstallMethod.MOUNT) field("Mounted", actions.isMounted(app.packageName).yesNo)
             field("Signing key", signingKeys.info.value?.fingerprint)
+
+            installed?.let {
+                section("Google sign-in")
+                field("Reseam Keyring", it[KeyringPackage].version)
+                field("GmsCore ($gmsCore)", it[gmsCore].version)
+                field("Google Play services", it[PlayServicesPackage].version)
+            }
 
             section("Patches applied (${app.patches.size})")
             app.patches.forEach { item(it.describe()) }
@@ -140,6 +154,11 @@ private fun StringBuilder.list(label: String, values: List<String>) {
     append("  ").append(label).append(":\n")
     values.forEach { append("    ").append(it).append('\n') }
 }
+
+private val InstalledApp?.version get() = if (this == null) "not installed" else versionName ?: "installed"
+
+private fun PatchedApp.gmsCoreVendor(): String =
+    choice?.options?.values?.firstNotNullOfOrNull { (it["gmsCoreVendorGroupId"] as? OptionValue.Text)?.field0 } ?: DefaultGmsCoreVendor
 
 private val Boolean.yesNo get() = if (this) "yes" else "no"
 
