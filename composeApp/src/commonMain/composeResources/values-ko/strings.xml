@@ -282,6 +282,9 @@
     <string name="option_custom_value">다른 값</string>
     <string name="option_choose_folder">폴더 선택</string>
     <string name="option_clear_folder">폴더 제거</string>
+    <string name="option_pick_color">색상 선택</string>
+    <string name="color_opacity">불투명도</string>
+    <string name="color_code">색상 코드</string>
     <string name="option_outdated">이 패치는 더 이상 이 값을 사용하지 않습니다</string>
     <string name="notify_patching_title">%1$s 패치 중</string>
     <string name="notify_updating_title">%1$s 업데이트 중</string>

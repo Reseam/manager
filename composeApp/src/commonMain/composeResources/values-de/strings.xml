@@ -294,6 +294,9 @@
     <string name="option_custom_value">Anderer Wert</string>
     <string name="option_choose_folder">Ordner auswählen</string>
     <string name="option_clear_folder">Ordner entfernen</string>
+    <string name="option_pick_color">Farbe auswählen</string>
+    <string name="color_opacity">Deckkraft</string>
+    <string name="color_code">Farbcode</string>
     <string name="option_outdated">Dieser Patch nimmt diesen Wert nicht mehr an</string>
     <string name="notify_patching_title">%1$s wird gepatcht</string>
     <string name="notify_updating_title">%1$s wird aktualisiert</string>

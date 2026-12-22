@@ -294,6 +294,9 @@
     <string name="option_custom_value">अन्य मान</string>
     <string name="option_choose_folder">फ़ोल्डर चुनें</string>
     <string name="option_clear_folder">फ़ोल्डर हटाएँ</string>
+    <string name="option_pick_color">रंग चुनें</string>
+    <string name="color_opacity">अपारदर्शिता</string>
+    <string name="color_code">रंग कोड</string>
     <string name="option_outdated">यह पैच अब यह मान नहीं लेता</string>
     <string name="notify_patching_title">%1$s पैच हो रहा है</string>
     <string name="notify_updating_title">%1$s अपडेट हो रहा है</string>

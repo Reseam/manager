@@ -295,6 +295,9 @@
     <string name="option_custom_value">Autre valeur</string>
     <string name="option_choose_folder">Choisir un dossier</string>
     <string name="option_clear_folder">Retirer le dossier</string>
+    <string name="option_pick_color">Choisir une couleur</string>
+    <string name="color_opacity">Opacité</string>
+    <string name="color_code">Code couleur</string>
     <string name="option_outdated">Ce patch n’accepte plus cette valeur</string>
     <string name="notify_patching_title">Patchage de %1$s</string>
     <string name="notify_updating_title">Mise à jour de %1$s</string>

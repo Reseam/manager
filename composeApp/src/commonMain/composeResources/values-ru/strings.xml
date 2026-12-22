@@ -318,6 +318,9 @@
     <string name="option_custom_value">Другое значение</string>
     <string name="option_choose_folder">Выбрать папку</string>
     <string name="option_clear_folder">Убрать папку</string>
+    <string name="option_pick_color">Выбрать цвет</string>
+    <string name="color_opacity">Непрозрачность</string>
+    <string name="color_code">Код цвета</string>
     <string name="option_outdated">Этот патч больше не принимает это значение</string>
     <string name="notify_patching_title">Применение патчей: %1$s</string>
     <string name="notify_updating_title">Обновление %1$s</string>

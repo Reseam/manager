@@ -294,6 +294,9 @@
     <string name="option_custom_value">Altro valore</string>
     <string name="option_choose_folder">Scegli cartella</string>
     <string name="option_clear_folder">Rimuovi cartella</string>
+    <string name="option_pick_color">Scegli un colore</string>
+    <string name="color_opacity">Opacità</string>
+    <string name="color_code">Codice colore</string>
     <string name="option_outdated">Questa patch non accetta più questo valore</string>
     <string name="notify_patching_title">Applicazione delle patch a %1$s</string>
     <string name="notify_updating_title">Aggiornamento di %1$s</string>

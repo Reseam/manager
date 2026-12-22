@@ -282,6 +282,9 @@
     <string name="option_custom_value">其他值</string>
     <string name="option_choose_folder">选择文件夹</string>
     <string name="option_clear_folder">移除文件夹</string>
+    <string name="option_pick_color">选择颜色</string>
+    <string name="color_opacity">不透明度</string>
+    <string name="color_code">颜色代码</string>
     <string name="option_outdated">此补丁已不再接受此值</string>
     <string name="notify_patching_title">正在为 %1$s 打补丁</string>
     <string name="notify_updating_title">正在更新 %1$s</string>

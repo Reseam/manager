@@ -294,6 +294,9 @@
     <string name="option_custom_value">مقدار دیگر</string>
     <string name="option_choose_folder">انتخاب پوشه</string>
     <string name="option_clear_folder">حذف پوشه</string>
+    <string name="option_pick_color">انتخاب رنگ</string>
+    <string name="color_opacity">کدری</string>
+    <string name="color_code">کد رنگ</string>
     <string name="option_outdated">این وصله دیگر این مقدار را نمی‌پذیرد</string>
     <string name="notify_patching_title">در حال وصله کردن %1$s</string>
     <string name="notify_updating_title">در حال به‌روزرسانی %1$s</string>

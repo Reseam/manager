@@ -318,6 +318,9 @@
     <string name="option_custom_value">Inna wartość</string>
     <string name="option_choose_folder">Wybierz folder</string>
     <string name="option_clear_folder">Usuń folder</string>
+    <string name="option_pick_color">Wybierz kolor</string>
+    <string name="color_opacity">Krycie</string>
+    <string name="color_code">Kod koloru</string>
     <string name="option_outdated">Ta łatka nie przyjmuje już tej wartości</string>
     <string name="notify_patching_title">Łatanie: %1$s</string>
     <string name="notify_updating_title">Aktualizowanie: %1$s</string>

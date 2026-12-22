@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -13,10 +14,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
 import app.reseam.manager.platform.rememberFolderPicker
 import app.reseam.manager.resources.*
@@ -24,10 +28,15 @@ import app.reseam.manager.ui.components.Button
 import app.reseam.manager.ui.components.ButtonSize
 import app.reseam.manager.ui.components.ButtonStyle
 import app.reseam.manager.ui.components.Chip
+import app.reseam.manager.ui.components.ColorPickerDialog
+import app.reseam.manager.ui.components.ColorSwatch
 import app.reseam.manager.ui.components.Icons
 import app.reseam.manager.ui.components.ItemText
 import app.reseam.manager.ui.components.TextField
+import app.reseam.manager.ui.components.code
+import app.reseam.manager.ui.components.colorOf
 import app.reseam.manager.ui.describe
+import app.reseam.manager.ui.theme.Sizes
 import app.reseam.manager.ui.theme.Space
 import app.reseam.sdk.OptionDeclaration
 import app.reseam.sdk.OptionProblem
@@ -118,23 +127,42 @@ private fun ValueField(
     onChange: (OptionValue?) -> Unit,
 ) {
     val problem = entered.takeIf { it.isNotBlank() }?.let { option.read(it).problem }
+    val enter: (String) -> Unit = { next ->
+        onEntered(next)
+        if (next.isBlank()) {
+            onChange(null)
+        } else {
+            option.read(next).value?.let(onChange)
+        }
+    }
     TextField(
         value = entered,
-        onValueChange = { next ->
-            onEntered(next)
-            if (next.isBlank()) {
-                onChange(null)
-            } else {
-                option.read(next).value?.let(onChange)
-            }
-        },
+        onValueChange = enter,
         label = label,
         modifier = Modifier.fillMaxWidth(),
         supporting = supporting,
         error = problem?.text(),
         keyboardType = if (option.optionType == OptionType.INT || option.optionType == OptionType.FLOAT) KeyboardType.Decimal else KeyboardType.Text,
         singleLine = option.optionType != OptionType.STRING_LIST,
+        trailing = option.defaultColor?.let { default -> { ColorButton(label, entered, default, enter) } },
     )
+}
+
+/** The code of the option's default color. Colors have no option type of their own, so a color for a default marks one. */
+private val OptionDeclaration.defaultColor: String?
+    get() = defaultValue?.takeIf { optionType == OptionType.STRING }?.let(::optionText)?.takeIf { it.startsWith('#') && colorOf(it) != null }
+
+/** Shows the color of [entered] and opens a picker for it, which enters codes in the form of [default]. */
+@Composable
+private fun ColorButton(title: String, entered: String, default: String, onEnter: (String) -> Unit) {
+    var picking by rememberSaveable { mutableStateOf(false) }
+    val color = colorOf(entered) ?: colorOf(default) ?: return
+    val opacity = default.length > "#RRGGBB".length
+    val description = stringResource(Res.string.option_pick_color)
+    IconButton(onClick = { picking = true }, modifier = Modifier.semantics { contentDescription = description }) {
+        ColorSwatch(color, Sizes.iconMd)
+    }
+    if (picking) ColorPickerDialog(title, color, opacity, onPick = { onEnter(it.code(opacity)) }, onDismiss = { picking = false })
 }
 
 /** [text] read as a value of this option, or why it isn't one. */

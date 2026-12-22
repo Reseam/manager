@@ -294,6 +294,9 @@
     <string name="option_custom_value">Başka değer</string>
     <string name="option_choose_folder">Klasör seç</string>
     <string name="option_clear_folder">Klasörü kaldır</string>
+    <string name="option_pick_color">Renk seç</string>
+    <string name="color_opacity">Opaklık</string>
+    <string name="color_code">Renk kodu</string>
     <string name="option_outdated">Bu yama artık bu değeri kabul etmiyor</string>
     <string name="notify_patching_title">%1$s yamalanıyor</string>
     <string name="notify_updating_title">%1$s güncelleniyor</string>

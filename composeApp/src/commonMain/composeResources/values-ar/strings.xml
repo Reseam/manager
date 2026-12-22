@@ -342,6 +342,9 @@
     <string name="option_custom_value">قيمة أخرى</string>
     <string name="option_choose_folder">اختيار مجلد</string>
     <string name="option_clear_folder">إزالة المجلد</string>
+    <string name="option_pick_color">اختيار لون</string>
+    <string name="color_opacity">العتامة</string>
+    <string name="color_code">رمز اللون</string>
     <string name="option_outdated">لم يعد هذا التعديل يقبل هذه القيمة</string>
     <string name="notify_patching_title">جارٍ تعديل %1$s</string>
     <string name="notify_updating_title">جارٍ تحديث %1$s</string>

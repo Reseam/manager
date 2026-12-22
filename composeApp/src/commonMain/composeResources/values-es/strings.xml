@@ -294,6 +294,9 @@
     <string name="option_custom_value">Otro valor</string>
     <string name="option_choose_folder">Elegir carpeta</string>
     <string name="option_clear_folder">Quitar carpeta</string>
+    <string name="option_pick_color">Elegir un color</string>
+    <string name="color_opacity">Opacidad</string>
+    <string name="color_code">Código de color</string>
     <string name="option_outdated">Este parche ya no acepta este valor</string>
     <string name="notify_patching_title">Parcheando %1$s</string>
     <string name="notify_updating_title">Actualizando %1$s</string>

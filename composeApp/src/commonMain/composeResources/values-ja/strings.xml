@@ -282,6 +282,9 @@
     <string name="option_custom_value">その他の値</string>
     <string name="option_choose_folder">フォルダを選択</string>
     <string name="option_clear_folder">フォルダを解除</string>
+    <string name="option_pick_color">色を選択</string>
+    <string name="color_opacity">不透明度</string>
+    <string name="color_code">カラーコード</string>
     <string name="option_outdated">このパッチはこの値に対応しなくなりました</string>
     <string name="notify_patching_title">%1$s にパッチを適用中</string>
     <string name="notify_updating_title">%1$s をアップデート中</string>

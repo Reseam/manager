@@ -282,6 +282,9 @@
     <string name="option_custom_value">ค่าอื่น</string>
     <string name="option_choose_folder">เลือกโฟลเดอร์</string>
     <string name="option_clear_folder">นำโฟลเดอร์ออก</string>
+    <string name="option_pick_color">เลือกสี</string>
+    <string name="color_opacity">ความทึบ</string>
+    <string name="color_code">รหัสสี</string>
     <string name="option_outdated">แพตช์นี้ไม่รับค่านี้แล้ว</string>
     <string name="notify_patching_title">กำลังแพตช์ %1$s</string>
     <string name="notify_updating_title">กำลังอัปเดต %1$s</string>

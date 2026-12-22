@@ -282,6 +282,9 @@
     <string name="option_custom_value">Giá trị khác</string>
     <string name="option_choose_folder">Chọn thư mục</string>
     <string name="option_clear_folder">Xóa thư mục</string>
+    <string name="option_pick_color">Chọn màu</string>
+    <string name="color_opacity">Độ mờ đục</string>
+    <string name="color_code">Mã màu</string>
     <string name="option_outdated">Bản vá này không còn nhận giá trị này</string>
     <string name="notify_patching_title">Đang vá %1$s</string>
     <string name="notify_updating_title">Đang cập nhật %1$s</string>

@@ -282,6 +282,9 @@
     <string name="option_custom_value">其他值</string>
     <string name="option_choose_folder">選擇資料夾</string>
     <string name="option_clear_folder">移除資料夾</string>
+    <string name="option_pick_color">選擇顏色</string>
+    <string name="color_opacity">不透明度</string>
+    <string name="color_code">顏色代碼</string>
     <string name="option_outdated">這個修補程式已不再接受這個值</string>
     <string name="notify_patching_title">正在修補 %1$s</string>
     <string name="notify_updating_title">正在更新 %1$s</string>

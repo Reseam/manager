@@ -282,6 +282,9 @@
     <string name="option_custom_value">Nilai lain</string>
     <string name="option_choose_folder">Pilih folder</string>
     <string name="option_clear_folder">Hapus folder</string>
+    <string name="option_pick_color">Pilih warna</string>
+    <string name="color_opacity">Opasitas</string>
+    <string name="color_code">Kode warna</string>
     <string name="option_outdated">Patch ini tidak lagi menerima nilai ini</string>
     <string name="notify_patching_title">Mem-patch %1$s</string>
     <string name="notify_updating_title">Mengupdate %1$s</string>

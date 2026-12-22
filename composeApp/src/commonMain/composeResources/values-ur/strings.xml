@@ -294,6 +294,9 @@
     <string name="option_custom_value">دوسری ویلیو</string>
     <string name="option_choose_folder">فولڈر منتخب کریں</string>
     <string name="option_clear_folder">فولڈر ہٹائیں</string>
+    <string name="option_pick_color">رنگ منتخب کریں</string>
+    <string name="color_opacity">دھندلاپن</string>
+    <string name="color_code">رنگ کوڈ</string>
     <string name="option_outdated">یہ پیچ اب یہ قدر قبول نہیں کرتا</string>
     <string name="notify_patching_title">%1$s پیچ ہو رہی ہے</string>
     <string name="notify_updating_title">%1$s اپ ڈیٹ ہو رہی ہے</string>
