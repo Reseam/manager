@@ -18,16 +18,15 @@ import app.reseam.manager.resources.notify_update_failed_title
 import app.reseam.manager.resources.notify_updated_title
 import app.reseam.manager.resources.notify_updates_available_title
 import app.reseam.manager.resources.notify_updates_ready_title
-import app.reseam.sdk.InstallMethod
 import kotlinx.coroutines.flow.first
 import org.jetbrains.compose.resources.getPluralString
 import org.jetbrains.compose.resources.getString
 
 /**
  * Checks for a new Manager, new patches and new app versions, as opening Manager does. With auto-update on and
- * notifications allowed, so nothing changes without the user hearing, Manager and patched apps update; when installing
- * would ask first (Play Protect), they get ready and wait for one tap. Otherwise the user hears they can update. Each
- * finding is told once. Mounted builds' crashes are told here too: they reach Manager only when it reads Android's logs.
+ * notifications allowed, so nothing changes without the user hearing, Manager and patched apps update; the ones that
+ * would ask first get ready and wait for one tap. Otherwise the user hears they can update. Each finding is told once.
+ * Mounted builds' crashes are told here too: they reach Manager only when it reads Android's logs.
  */
 class AppUpdateWorker(context: Context, parameters: WorkerParameters) : CoroutineWorker(context, parameters) {
     private val notifications = UpdateNotifications(context)
@@ -42,8 +41,7 @@ class AppUpdateWorker(context: Context, parameters: WorkerParameters) : Coroutin
                 notifications.appUpdates(getPluralString(Res.plurals.notify_updates_available_title, count, count), names)
             }
             else -> {
-                // Play Protect stands between an install and the device, never a mount.
-                val (asking, silent) = updates.partition { graph.actions.asksBeforeUpdates && it.app.installMethod == InstallMethod.INSTALL }
+                val (asking, silent) = updates.partition { graph.actions.asksBeforeUpdating(it.app) }
                 update(graph, silent)
                 prepare(graph, asking)
             }

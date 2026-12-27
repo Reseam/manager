@@ -53,6 +53,10 @@ class PatchedAppActions(
 
     val asksBeforeUpdates: Boolean get() = artifactAction.asksBeforeUpdates(installer)
 
+    /** A mount replaces nothing, so only installs ask. */
+    fun asksBeforeUpdating(app: PatchedApp): Boolean =
+        app.installMethod == InstallMethod.INSTALL && artifactAction.asksBeforeUpdating(app.installedAs ?: app.packageName, installer)
+
     private val installer get() = settings.settings.value.installer
 
     suspend fun deliver(key: PatchedAppKey, artifact: PlatformFile): Delivery {

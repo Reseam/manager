@@ -17,6 +17,9 @@ interface ArtifactAction {
     /** Whether replacing an installed app through [installer] asks the user first, so it can't happen while they're away. */
     fun asksBeforeUpdates(installer: Installer): Boolean
 
+    /** The same for [packageName], which can ask when other apps don't. */
+    fun asksBeforeUpdating(packageName: String, installer: Installer): Boolean = asksBeforeUpdates(installer)
+
     enum class Kind { Install, Reveal }
 }
 

@@ -8,18 +8,41 @@ import android.content.IntentFilter
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import androidx.core.content.pm.PackageInfoCompat
+import app.reseam.manager.data.exportArtifact
+import app.reseam.manager.sdk.openApkArchive
+import io.github.vinceglb.filekit.PlatformFile
+import io.github.vinceglb.filekit.name
 import java.io.File
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 
 internal const val ApkMimeType = "application/vnd.android.package-archive"
 
+/** The split set [artifact] as one `.apks` file other apps can open. */
+internal suspend fun Context.splitArchive(artifact: PlatformFile): File {
+    val file = sharedFolder().resolve("${artifact.name}.apks")
+    exportArtifact(artifact, PlatformFile(file))
+    return file
+}
+
 class DefaultApkInstaller(private val context: Context) {
+    /** Opens [artifact], made of [apks], as [install] does. */
+    suspend fun install(artifact: PlatformFile, apks: List<File>): ArtifactOutcome? {
+        apks.singleOrNull()?.let { return install(it) }
+        val base = withContext(Dispatchers.IO) {
+            openApkArchive(apks.first().path, apks.drop(1).map { it.path }).use { File(it.basePath) }
+        }
+        val archive = context.splitArchive(artifact)
+        return install(archive, base).also { if (it == null) archive.delete() }
+    }
+
     /**
      * Opens [file], an APK or a split set as one `.apks` file, in the user's installer app and waits for the app to
      * install from it. [base] is the APK the installed app must match. Null when no app opens the file.
      */
-    suspend fun install(file: File, base: File = file): ArtifactOutcome? {
+    private suspend fun install(file: File, base: File = file): ArtifactOutcome? {
         val type = if (file.extension == "apks") "application/octet-stream" else ApkMimeType
         val archive = checkNotNull(context.packageManager.getPackageArchiveInfo(base.path, SignerFlags)) {
             "The patched APK could not be read"

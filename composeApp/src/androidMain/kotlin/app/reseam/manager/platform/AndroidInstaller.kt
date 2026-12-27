@@ -6,17 +6,13 @@ import android.content.Intent
 import android.content.IntentSender
 import android.content.pm.PackageInstaller
 import android.os.Build
-import android.provider.Settings
 import app.reseam.manager.data.Failure
 import app.reseam.manager.data.Installer
-import app.reseam.manager.data.exportArtifact
-import app.reseam.manager.sdk.openApkArchive
 import app.reseam.sdk.writeApks
 import io.github.vinceglb.filekit.PlatformFile
 import io.github.vinceglb.filekit.exists
 import io.github.vinceglb.filekit.isDirectory
 import io.github.vinceglb.filekit.list
-import io.github.vinceglb.filekit.name
 import io.github.vinceglb.filekit.path
 import java.io.File
 import kotlinx.coroutines.Dispatchers
@@ -28,8 +24,6 @@ import kotlinx.coroutines.selects.select
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 
-private const val PlayProtectConsent = "package_verifier_user_consent"
-
 private const val ResultTimeoutMillis = 120_000L
 
 /** How long a prompt the system was asked to open may take to cover Manager. */
@@ -37,6 +31,8 @@ private const val PromptTimeoutMillis = 5_000L
 
 class AndroidInstaller(private val context: Context, private val screen: ScreenState) : ArtifactAction {
     override val kind = ArtifactAction.Kind.Install
+
+    private val otherInstaller = DefaultApkInstaller(context)
 
     /** The sessions this process waits on; any other session of Manager's is one an earlier wait left behind. */
     private val waiting = mutableSetOf<Int>()
@@ -49,7 +45,7 @@ class AndroidInstaller(private val context: Context, private val screen: ScreenS
             listOf(File(artifact.path))
         }
         if (apks.isEmpty()) throw Failure.OutputMissing()
-        if (installer == Installer.OtherApp) openInOtherApp(artifact, apks)?.let { return it }
+        if (installer == Installer.OtherApp) otherInstaller.install(artifact, apks)?.let { return it }
         return when {
             installer == Installer.Shizuku -> installThroughShizuku(apks)
             context.canInstallApps() -> install(artifact, apks)
@@ -63,25 +59,9 @@ class AndroidInstaller(private val context: Context, private val screen: ScreenS
     /** A split set goes out as one `.apks` file, which split-aware installers open. */
     override suspend fun share(artifact: PlatformFile): Boolean {
         if (!artifact.exists()) throw Failure.OutputMissing()
-        val file = if (artifact.isDirectory()) splitArchive(artifact) else File(artifact.path)
+        val file = if (artifact.isDirectory()) context.splitArchive(artifact) else File(artifact.path)
         context.shareFile(file, ApkMimeType)
         return true
-    }
-
-    private suspend fun openInOtherApp(artifact: PlatformFile, apks: List<File>): ArtifactOutcome? {
-        val installer = DefaultApkInstaller(context)
-        apks.singleOrNull()?.let { return installer.install(it) }
-        val base = withContext(Dispatchers.IO) {
-            openApkArchive(apks.first().path, apks.drop(1).map { it.path }).use { File(it.basePath) }
-        }
-        val archive = splitArchive(artifact)
-        return installer.install(archive, base).also { if (it == null) archive.delete() }
-    }
-
-    private suspend fun splitArchive(artifact: PlatformFile): File {
-        val file = context.sharedFolder().resolve("${artifact.name}.apks")
-        exportArtifact(artifact, PlatformFile(file))
-        return file
     }
 
     override suspend fun uninstall(packageName: String, installer: Installer): Boolean = withContext(Dispatchers.IO) {
@@ -89,16 +69,9 @@ class AndroidInstaller(private val context: Context, private val screen: ScreenS
         awaitResult(ResultTimeoutMillis) { packageInstaller.uninstall(packageName, it) }?.status == PackageInstaller.STATUS_SUCCESS
     }
 
-    /**
-     * Android's own prompt asks before every install until Android 12. After, Play Protect still asks about every patched
-     * build, since it can't have seen one before, unless its app scanning is off: an undocumented global, -1 when off.
-     * Anything else counts as on.
-     */
-    override fun asksBeforeUpdates(installer: Installer): Boolean = when (installer) {
-        Installer.Shizuku -> false
-        Installer.OtherApp -> true
-        Installer.Android -> Build.VERSION.SDK_INT < Build.VERSION_CODES.S || Settings.Global.getInt(context.contentResolver, PlayProtectConsent, 0) != -1
-    }
+    override fun asksBeforeUpdates(installer: Installer): Boolean = context.asksBeforeUpdates(installer)
+
+    override fun asksBeforeUpdating(packageName: String, installer: Installer): Boolean = context.asksBeforeUpdating(packageName, installer)
 
     /**
      * Runs [start] with a status receiver and waits for the system to report back. Null when it never does, or when the
@@ -144,7 +117,7 @@ class AndroidInstaller(private val context: Context, private val screen: ScreenS
      * phones never show that confirmation, which leaves the view intent.
      */
     private suspend fun install(artifact: PlatformFile, apks: List<File>): ArtifactOutcome =
-        installInSession(apks) ?: (if (screen.inFront.value) openInOtherApp(artifact, apks) else null) ?: ArtifactOutcome.TimedOut
+        installInSession(apks) ?: (if (screen.inFront.value) otherInstaller.install(artifact, apks) else null) ?: ArtifactOutcome.TimedOut
 
     private suspend fun installInSession(apks: List<File>): ArtifactOutcome? = withContext(Dispatchers.IO) {
         val silent = commit(apks, PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED) ?: return@withContext null

@@ -3,7 +3,6 @@ package app.reseam.manager.platform
 import android.content.Context
 import android.content.pm.PackageInfo
 import android.content.pm.Signature
-import android.os.Build
 import androidx.core.content.pm.PackageInfoCompat
 import app.reseam.manager.data.Installer
 import io.github.vinceglb.filekit.PlatformFile
@@ -23,7 +22,7 @@ class AndroidHelperApps(private val context: Context, private val apkInstaller: 
         val needed = withContext(Dispatchers.IO) {
             packages.getResourcesForApplication(packageName).assets.list(HelperAssets).orEmpty().mapNotNull { carried(packageName, "$HelperAssets/$it") }
         }
-        return if (needed.isEmpty() || userIsBack()) needed else needed.filter { it.installed && updatesUnasked(it, installer) }
+        return if (needed.isEmpty() || userIsBack()) needed else needed.filter { it.installed && !apkInstaller.asksBeforeUpdating(it.packageName, installer) }
     }
 
     override suspend fun install(helper: HelperApp, installer: Installer): ArtifactOutcome =
@@ -41,15 +40,6 @@ class AndroidHelperApps(private val context: Context, private val apkInstaller: 
 
     /** Android can report an install before its prompt has closed. In the background nobody comes back. */
     private suspend fun userIsBack(): Boolean = withTimeoutOrNull(BackTimeoutMillis) { screen.inFront.first { it } } != null
-
-    /** Android updates an app without asking only for whoever installed it. */
-    private fun updatesUnasked(helper: HelperApp, installer: Installer): Boolean = when (installer) {
-        Installer.Shizuku -> true
-        Installer.OtherApp -> false
-        Installer.Android -> Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
-            !apkInstaller.asksBeforeUpdates(installer) &&
-            packages.getInstallSourceInfo(helper.packageName).installingPackageName == context.packageName
-    }
 
     private val PackageInfo.version get() = PackageInfoCompat.getLongVersionCode(this)
 }
