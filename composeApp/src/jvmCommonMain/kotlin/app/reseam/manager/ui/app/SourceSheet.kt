@@ -26,7 +26,7 @@ fun SourceSheet(viewModel: AppPageViewModel, onDismiss: () -> Unit) {
     val fit by session.fit.collectAsStateWithLifecycle()
     val mount by session.mount.collectAsStateWithLifecycle()
     val saved by viewModel.savedApks.collectAsStateWithLifecycle()
-    val presence by viewModel.presence.collectAsStateWithLifecycle()
+    val original by viewModel.original.collectAsStateWithLifecycle()
     val choose = { source: AppSource ->
         session.choose(source)
         onDismiss()
@@ -42,7 +42,7 @@ fun SourceSheet(viewModel: AppPageViewModel, onDismiss: () -> Unit) {
                 }
             }
         }
-        (presence as? Presence.Installed)?.let { installed ->
+        original?.let { installed ->
             val source = AppSource.Installed(installed.versionName)
             SectionLabel(stringResource(Res.string.source_section_installed))
             ItemGroup {

@@ -36,7 +36,7 @@ internal fun ColumnScope.PatchedSection(build: BuildState, viewModel: AppPageVie
     val busy = job?.takeIf { it.build == app.key }?.task
     SectionLabel(stringResource(if (app.installMethod == InstallMethod.MOUNT) Res.string.app_patched_mount else Res.string.app_patched))
     ItemGroup(Modifier.padding(bottom = Space.sm)) {
-        if (installed && viewModel.canOpenApps) {
+        if (installed != null && viewModel.canOpenApps) {
             item { shape ->
                 GroupedItem(stringResource(Res.string.patched_open, app.name), shape, icon = Icons.ExternalLink, enabled = idle, onClick = { viewModel.openPatched(app) })
             }

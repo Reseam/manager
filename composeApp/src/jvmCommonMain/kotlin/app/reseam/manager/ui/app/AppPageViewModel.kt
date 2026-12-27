@@ -10,7 +10,6 @@ import app.reseam.manager.data.SavedApk
 import app.reseam.manager.platform.ArtifactAction
 import app.reseam.manager.platform.InstalledApp
 import app.reseam.manager.platform.InstalledApps
-import app.reseam.manager.platform.Transfer
 import app.reseam.manager.sdk.text
 import app.reseam.manager.ui.ArtifactTasks
 import app.reseam.manager.ui.ShownUpdate
@@ -35,28 +34,6 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-
-sealed interface MountStatus {
-    data object Checking : MountStatus
-    data object Mounted : MountStatus
-    data object NotMounted : MountStatus
-    data object NotInstalled : MountStatus
-
-    data class Updated(val installedVersion: String?) : MountStatus
-}
-
-/** What the device says about a patched build. */
-data class BuildStatus(val outputExists: Boolean = false, val installed: Boolean = false, val mount: MountStatus = MountStatus.Checking)
-
-/** Adding the sources waiting patches need, with the download of the one being added. */
-data class AddingSources(val transfer: Transfer? = null)
-
-data class BuildState(val app: PatchedApp, val status: BuildStatus)
-
-sealed interface Presence {
-    data class Installed(val versionName: String?) : Presence
-    data object NotInstalled : Presence
-}
 
 @OptIn(ExperimentalTime::class)
 class AppPageViewModel(private val graph: AppGraph, val session: PatchSession) : ViewModel() {
@@ -97,7 +74,13 @@ class AppPageViewModel(private val graph: AppGraph, val session: PatchSession) :
 
     private val presenceState = MutableStateFlow<Presence?>(null)
 
+    /** The app on this device: the patched copy, or the original while none is installed. */
     val presence: StateFlow<Presence?> = presenceState.asStateFlow()
+
+    private val originalState = MutableStateFlow<InstalledApp?>(null)
+
+    /** The original app on this device, which a run can start from. */
+    val original: StateFlow<InstalledApp?> = originalState.asStateFlow()
 
     val tasks = ArtifactTasks(viewModelScope, graph) { refresh() }
 
@@ -177,8 +160,12 @@ class AppPageViewModel(private val graph: AppGraph, val session: PatchSession) :
     private suspend fun refresh() {
         val installed = graph.installedApps
         val original = installed?.query(listOf(packageName))?.firstOrNull()
-        if (installed != null) presenceState.value = original?.let { Presence.Installed(it.versionName) } ?: Presence.NotInstalled
-        statuses.value = graph.patchedApps.builds(packageName).first().associate { it.key to status(it, installed, original) }
+        val current = graph.patchedApps.builds(packageName).first().associate { it.key to status(it, installed, original) }
+        originalState.value = original
+        statuses.value = current
+        if (installed == null) return
+        val shown = current.values.firstNotNullOfOrNull { it.installed } ?: original
+        presenceState.value = shown?.let { Presence.Installed(it.versionName) } ?: Presence.NotInstalled
     }
 
     private suspend fun status(patched: PatchedApp, installed: InstalledApps?, original: InstalledApp?): BuildStatus {
@@ -186,7 +173,7 @@ class AppPageViewModel(private val graph: AppGraph, val session: PatchSession) :
         if (installed == null) return BuildStatus(outputExists)
         return BuildStatus(
             outputExists = outputExists,
-            installed = patched.installedAs?.let { installed.query(listOf(it)).isNotEmpty() } == true,
+            installed = patched.installedAs?.let { installed.query(listOf(it)).firstOrNull() },
             mount = when {
                 patched.installMethod != InstallMethod.MOUNT -> MountStatus.NotMounted
                 original == null -> MountStatus.NotInstalled

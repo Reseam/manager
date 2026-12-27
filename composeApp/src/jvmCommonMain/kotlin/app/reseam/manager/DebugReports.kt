@@ -61,8 +61,8 @@ class DebugReports(
             field("Install method", app.installMethod.name.lowercase())
             field("Installed as", app.installedAs)
             installed?.let {
-                field("Installed version", it[app.packageName]?.versionName ?: "not installed")
-                field("Patched copy installed", (app.installedAs in it).yesNo)
+                field("Installed version", it[app.installedAs]?.versionName ?: "not installed")
+                if (app.installedAs != app.packageName) field("Original app", it[app.packageName]?.versionName ?: "not installed")
             }
             if (app.installMethod == InstallMethod.MOUNT) field("Mounted", actions.isMounted(app.packageName).yesNo)
             field("Signing key", signingKeys.info.value?.fingerprint)
