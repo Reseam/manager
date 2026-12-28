@@ -7,7 +7,6 @@
     <string name="save">Save</string>
     <string name="remove">Remove</string>
     <string name="try_again">Try again</string>
-    <string name="more_options">More options</string>
     <string name="close">Close</string>
 
     <string name="error_official_signer">The official patches are signed with an unknown key. Reinstall Reseam Manager from reseam.app.</string>
@@ -167,6 +166,9 @@
     <string name="selected">Selected</string>
     <string name="app_patches">Patches</string>
     <string name="app_file">APK</string>
+    <string name="app_presets">Presets</string>
+    <string name="presets_settings">Settings</string>
+    <string name="profile_default_supporting">Each patch starts as its author set it</string>
     <string name="app_patched">Patched app</string>
     <string name="app_patched_mount">Patched for mounting</string>
     <string name="app_patch">Patch</string>

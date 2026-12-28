@@ -2,7 +2,6 @@ package app.reseam.manager.ui.app
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
@@ -17,10 +16,7 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -53,7 +49,6 @@ import app.reseam.manager.ui.components.Loading
 import app.reseam.manager.ui.components.PatchRow
 import app.reseam.manager.ui.components.SearchBar
 import app.reseam.manager.ui.components.SectionLabel
-import app.reseam.manager.ui.components.SelectedMark
 import app.reseam.manager.ui.components.StateMessage
 import app.reseam.manager.ui.components.SwitchItem
 import app.reseam.manager.ui.components.TopBar
@@ -81,13 +76,7 @@ fun PatchesScreen(session: PatchSession, onDone: () -> Unit, onReview: () -> Uni
     val sourceFilters = current != null && (current.sources.size > 1 || current.allSourcesOff)
     val shown = current?.sources?.firstOrNull { it.id == shownSource }?.takeIf { sourceFilters }
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surfaceContainer).windowInsetsPadding(WindowInsets.statusBars)) {
-        TopBar(stringResource(Res.string.patches_title), onBack = onDone.takeUnless { beside }) {
-            when {
-                current == null || current.allSourcesOff -> Unit
-                shown == null -> PresetMenu(current.preset, session::apply)
-                shown.used -> PresetMenu(current.preset(shown.name)) { session.apply(it, shown.name) }
-            }
-        }
+        TopBar(stringResource(Res.string.patches_title), onBack = onDone.takeUnless { beside })
         AppHeader(
             app = app,
             supporting = current?.let { patchCounts(it) },
@@ -236,25 +225,3 @@ private fun missingSourceActions(row: PatchRow, editor: PatchEditor, addable: Ma
                 })
             }
     }
-
-@Composable
-private fun PresetMenu(current: PatchPreset?, onApply: (PatchPreset) -> Unit) {
-    var open by remember { mutableStateOf(false) }
-    Box {
-        IconButton(Icons.More, stringResource(Res.string.more_options), onClick = { open = true })
-        DropdownMenu(expanded = open, onDismissRequest = { open = false }, containerColor = MaterialTheme.colorScheme.surfaceContainerHigh) {
-            PatchPreset.entries.forEach { preset ->
-                DropdownMenuItem(
-                    text = { Text(presetLabel(preset), style = MaterialTheme.typography.bodyLarge) },
-                    onClick = {
-                        onApply(preset)
-                        open = false
-                    },
-                    trailingIcon = {
-                        if (preset == current) SelectedMark()
-                    },
-                )
-            }
-        }
-    }
-}

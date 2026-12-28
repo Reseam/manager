@@ -87,11 +87,11 @@ fun Chip(label: String, modifier: Modifier = Modifier, outlined: Boolean = false
 }
 
 @Composable
-fun PatchesCard(title: String, supporting: String, chips: List<String>, more: String?, onClick: () -> Unit, modifier: Modifier = Modifier, note: RowNote? = null) {
+fun PatchesCard(title: String, chips: List<String>, more: String?, onClick: () -> Unit, modifier: Modifier = Modifier, note: RowNote? = null) {
     Surface(onClick = onClick, modifier = modifier.fillMaxWidth(), shape = RoundedCornerShape(Radius.lg), color = MaterialTheme.colorScheme.surfaceContainer) {
         Column(Modifier.padding(Space.xl), verticalArrangement = Arrangement.spacedBy(Space.lg)) {
             Row(horizontalArrangement = Arrangement.spacedBy(Space.md), verticalAlignment = Alignment.CenterVertically) {
-                ItemText(title, supporting, Modifier.weight(1f))
+                ItemText(title, null, Modifier.weight(1f))
                 Chevron()
             }
             note?.let { NoteText(it) }

@@ -137,6 +137,8 @@ class PatchSession(private val graph: AppGraph, val packageName: String, picked:
 
     fun use(source: String, used: Boolean) = userEdit { it.use(source, used) }
 
+    fun start(bundle: String, profile: String?) = userEdit { it.start(bundle, profile) }
+
     fun review(source: CommunityBundle) = graph.sourceImports.open(SourceInput.Link(source.indexUrl))
 
     /** The editor once the builds and edits already asked for have planned. */

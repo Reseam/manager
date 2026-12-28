@@ -134,6 +134,7 @@ private fun StringBuilder.selection(selection: PatchSelection) {
     list("Enabled", selection.enable)
     list("Disabled", selection.disable)
     list("Options", selection.options.flatMap { (patch, options) -> options.map { (key, value) -> "$patch.$key = ${value.describe()}" } })
+    list("Profiles", selection.profiles.orEmpty().map { (bundle, profile) -> "$bundle/$profile" })
 }
 
 private fun StringBuilder.section(title: String) {

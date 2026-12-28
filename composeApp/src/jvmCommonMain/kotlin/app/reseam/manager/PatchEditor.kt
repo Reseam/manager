@@ -22,6 +22,7 @@ import app.reseam.sdk.PatchText
 import app.reseam.sdk.PlanRequest
 import app.reseam.sdk.PlannedPatch
 import app.reseam.sdk.PlannedRun
+import app.reseam.sdk.ProfileSpec
 import app.reseam.sdk.SdkError
 import app.reseam.sdk.SelectionPlan
 import app.reseam.sdk.plan
@@ -67,6 +68,9 @@ class PatchTexts {
 
 data class PatchCount(val universal: Boolean, val selected: Int, val total: Int)
 
+/** The profiles the source named [bundle] offers for its settings in the app, as the user reads them, and the key of the one they start from. */
+data class ProfileChoice(val bundle: String, val profiles: List<ProfileSpec>, val chosen: String?)
+
 /** A patch source with patches for the app, and whether the app's builds use it. */
 data class PatchSource(val id: String, val name: String, val used: Boolean)
 
@@ -90,6 +94,13 @@ class PatchEditor private constructor(
 
     private val metadata: Map<PatchRef, PatchMetadata> = patches.associateBy { it.reference }
 
+    /** The settings hosts of the sources in use that offer the app profiles. */
+    private val hosts: List<PatchMetadata> = patches.filter { patch -> patch.spec.profiles.isNotEmpty() && patch.declared.any { it.`package` == app.packageName } }
+
+    /** The profiles of the choice that those hosts offer, by source name. The SDK refuses a choice with any other. */
+    private val profiles: Map<String, String> =
+        choice.profiles.orEmpty().filter { (bundle, key) -> hosts.any { host -> host.spec.bundle == bundle && host.spec.profiles.any { it.key == key } } }
+
     /** A patch of the sources in use is made for the app's version. */
     val versionTested: Boolean = patches.any { patch -> patch.declared.any { it.`package` == app.packageName && app.versionName in it.versions } }
 
@@ -103,7 +114,7 @@ class PatchEditor private constructor(
 
     init {
         // The SDK ignores the values of patches the choice leaves off, so they stay set while the user turns a patch off.
-        val request = PlanRequest(patches, app, choice.copy(options = values.mapKeys { it.key.text }, ignoreVersions = allowIncompatible), installMethod)
+        val request = PlanRequest(patches, app, choice.copy(options = values.mapKeys { it.key.text }, ignoreVersions = allowIncompatible, profiles = profiles), installMethod)
         val (planned, failure) = try {
             plan(request) to null
         } catch (error: SdkError) {
@@ -134,6 +145,12 @@ class PatchEditor private constructor(
     }
 
     val allSourcesOff: Boolean get() = sources.isNotEmpty() && sources.none { it.used }
+
+    /** What the settings of each source start from, for the sources whose settings the run writes. */
+    val profileChoices: List<ProfileChoice> by lazy {
+        val running = planned?.patches.orEmpty().filter { it.runs }.map { it.patch }.toSet()
+        hosts.filter { it.reference in running }.map { host -> ProfileChoice(host.spec.bundle, texts.of(host).profiles, profiles[host.spec.bundle]) }
+    }
 
     /** The choice without entries that name no patch here, such as those of sources the app leaves out, which a run fails on. */
     private val known: PatchSelection = planned?.unknown.orEmpty().toSet().let { unknown -> choice.copy(enable = choice.enable - unknown, disable = choice.disable - unknown) }
@@ -228,6 +245,10 @@ class PatchEditor private constructor(
         return PatchEditor(bundles, unused, app, installMethod, choice, (values - reference) + listOfNotNull(patch.takeIf { it.isNotEmpty() }?.let { reference to it }), texts)
     }
 
+    /** Starts the settings of the source named [bundle] from [profile], or from their own defaults without one. */
+    fun start(bundle: String, profile: String?): PatchEditor =
+        choose(choice.copy(profiles = choice.profiles.orEmpty() - bundle + listOfNotNull(profile?.let { bundle to it })))
+
     fun apply(preset: PatchPreset): PatchEditor = choose(choice.copy(preset = preset, enable = emptyList(), disable = emptyList()))
 
     /** [preset] for the patches of the source named [bundle]; the other sources keep their choice. */
@@ -256,7 +277,7 @@ class PatchEditor private constructor(
     /** What a run takes: the choice, with the options the user set on the patches it takes up. */
     fun selection(): PatchSelection {
         val taken = planned?.patches.orEmpty().filter { it.run != PlannedRun.Off }.map { it.patch }.toSet()
-        return known.copy(ignoreVersions = allowIncompatible, options = values.filterKeys { it in taken }.mapKeys { it.key.text })
+        return known.copy(ignoreVersions = allowIncompatible, options = values.filterKeys { it in taken }.mapKeys { it.key.text }, profiles = profiles)
     }
 
     private fun choose(choice: PatchSelection) = PatchEditor(bundles, unused, app, installMethod, choice, values, texts)

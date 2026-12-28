@@ -4,6 +4,9 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.reseam.manager.resources.*
@@ -26,17 +29,29 @@ internal fun ColumnScope.SetupSection(session: PatchSession, canMount: Boolean, 
     val versions by session.versions.collectAsStateWithLifecycle()
     val listings by session.listings.collectAsStateWithLifecycle()
     val mount by session.mount.collectAsStateWithLifecycle()
+    var choosingPresets by remember { mutableStateOf(false) }
     SectionLabel(stringResource(Res.string.app_patches))
     editor?.let { editor ->
         val enabled = editor.listed.filter(editor::on)
         PatchesCard(
             title = patchCounts(editor),
-            supporting = presetLabel(editor.preset),
             chips = enabled.take(PreviewChips).map { it.text.name },
             more = (enabled.size - PreviewChips).takeIf { it > 0 }?.let { stringResource(Res.string.app_more, it) },
             onClick = onSelectPatches,
             note = editorNote(editor),
         )
+        ItemGroup {
+            item { shape ->
+                GroupedItem(
+                    title = stringResource(Res.string.app_presets),
+                    supporting = presetsLabel(editor),
+                    shape = shape,
+                    icon = Icons.Sliders,
+                    onClick = { choosingPresets = true },
+                    trailing = { Chevron() },
+                )
+            }
+        }
     }
     SectionLabel(stringResource(Res.string.app_file), Modifier.padding(top = Space.sm))
     ItemGroup {
@@ -58,4 +73,5 @@ internal fun ColumnScope.SetupSection(session: PatchSession, canMount: Boolean, 
             }
         }
     }
+    if (choosingPresets) PresetsSheet(session, onDismiss = { choosingPresets = false })
 }
