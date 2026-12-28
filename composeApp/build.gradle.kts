@@ -16,7 +16,9 @@ plugins {
 }
 
 val managerVersion: String = providers.gradleProperty("managerVersion").get().removePrefix("v")
-val managerVersionCode: Int = managerVersion.split('.').map(String::toInt).let { (major, minor, patch) -> major * 10_000 + minor * 100 + patch }
+// The release a pre-release leads to, 1.15.0 for 1.15.0-dev.1. Android installs a build over one with the same code, so a pre-release shares its release's.
+val managerRelease: String = managerVersion.substringBefore('-')
+val managerVersionCode: Int = managerRelease.split('.').map(String::toInt).let { (major, minor, patch) -> major * 10_000 + minor * 100 + patch }
 
 abstract class GenerateVersion : DefaultTask() {
     @get:Input
@@ -242,9 +244,12 @@ compose.desktop {
         nativeDistributions {
             targetFormats(TargetFormat.Dmg, TargetFormat.Deb, TargetFormat.Rpm)
             packageName = "app.reseam.manager"
-            packageVersion = managerVersion
+            packageVersion = managerRelease
             fileAssociation("application/vnd.reseam.bundle", "reseam", "Reseam patch source", linuxIconFile = project.file("packaging/icon.png"))
             linux {
+                // rpm takes no dash, and both sort 1.15.0~dev.1 before 1.15.0.
+                debPackageVersion = managerVersion.replace('-', '~')
+                rpmPackageVersion = managerVersion.replace('-', '~')
                 modules("jdk.security.auth")
                 iconFile.set(project.file("packaging/icon.png"))
             }
@@ -257,7 +262,8 @@ val packageArch by tasks.registering(Exec::class) {
     val output = layout.buildDirectory.dir("compose/binaries/main/arch")
     outputs.dir(output)
     workingDir("packaging/arch")
-    environment("MANAGER_VERSION", managerVersion)
+    // pkgver takes no dash, and pacman sorts 1.15.0dev.1 before 1.15.0.
+    environment("MANAGER_VERSION", managerVersion.replace("-", ""))
     environment("APP_IMAGE", layout.buildDirectory.dir("compose/binaries/main/app/app.reseam.manager").get().asFile.path)
     environment("BUILDDIR", layout.buildDirectory.dir("tmp/makepkg").get().asFile.path)
     environment("PKGDEST", output.get().asFile.path)
@@ -357,7 +363,7 @@ val packageWindows by tasks.registering(Exec::class) {
     outputs.file(windowsPackages.map { it.file("reseam-manager-$managerVersion-windows-x64.exe") })
     doFirst { outputs.files.singleFile.parentFile.mkdirs() }
     commandLine(
-        nsis.get(), "-DAPP_DIR=${windowsApp.get().asFile.path}", "-DVERSION=$managerVersion",
+        nsis.get(), "-DAPP_DIR=${windowsApp.get().asFile.path}", "-DVERSION=$managerVersion", "-DRELEASE=$managerRelease",
         "-DOUTPUT_DIR=${windowsPackages.get().asFile.path}", "packaging/windows/installer.nsi",
     )
 }
