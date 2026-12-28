@@ -7,6 +7,7 @@ import app.reseam.sdk.OptionText
 import app.reseam.sdk.PatchMetadata
 import app.reseam.sdk.PatchRef
 import app.reseam.sdk.PatchText
+import app.reseam.sdk.everythingOnProfile
 import app.reseam.sdk.patchText
 import java.text.Collator
 
@@ -20,6 +21,9 @@ val PatchMetadata.declared: List<CompatiblePackage> get() = when (val value = sp
     is Compatibility.Universal -> emptyList()
     is Compatibility.Packages -> value.packages
 }
+/** The key of the profile every source's settings take, which starts each toggle switched on. No source lists it. */
+val EverythingOn: String by lazy(::everythingOnProfile)
+
 /** The languages the user reads, most preferred first. */
 fun userLanguages(): List<String> = LocaleList.current.localeList.map { it.toLanguageTag() }
 

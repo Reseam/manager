@@ -2,6 +2,7 @@ package app.reseam.manager
 
 import app.reseam.manager.data.PatchDraft
 import app.reseam.manager.data.PatchedApp
+import app.reseam.manager.sdk.EverythingOn
 import app.reseam.manager.sdk.declared
 import app.reseam.manager.sdk.parse
 import app.reseam.manager.sdk.reference
@@ -68,7 +69,7 @@ class PatchTexts {
 
 data class PatchCount(val universal: Boolean, val selected: Int, val total: Int)
 
-/** The profiles the source named [bundle] offers for its settings in the app, as the user reads them, and the key of the one they start from. */
+/** The profiles of its own the source named [bundle] offers for its settings in the app, as the user reads them, and the key of the one they start from. */
 data class ProfileChoice(val bundle: String, val profiles: List<ProfileSpec>, val chosen: String?)
 
 /** A patch source with patches for the app, and whether the app's builds use it. */
@@ -97,9 +98,10 @@ class PatchEditor private constructor(
     /** The settings hosts of the sources in use that offer the app profiles. */
     private val hosts: List<PatchMetadata> = patches.filter { patch -> patch.spec.profiles.isNotEmpty() && patch.declared.any { it.`package` == app.packageName } }
 
-    /** The profiles of the choice that those hosts offer, by source name. The SDK refuses a choice with any other. */
-    private val profiles: Map<String, String> =
-        choice.profiles.orEmpty().filter { (bundle, key) -> hosts.any { host -> host.spec.bundle == bundle && host.spec.profiles.any { it.key == key } } }
+    /** The profiles of the choice that the sources in use take, by source name: [EverythingOn], or one a host offers. The SDK refuses any other. */
+    private val profiles: Map<String, String> = choice.profiles.orEmpty().filter { (bundle, key) ->
+        if (key == EverythingOn) patches.any { it.spec.bundle == bundle } else hosts.any { host -> host.spec.bundle == bundle && host.spec.profiles.any { it.key == key } }
+    }
 
     /** A patch of the sources in use is made for the app's version. */
     val versionTested: Boolean = patches.any { patch -> patch.declared.any { it.`package` == app.packageName && app.versionName in it.versions } }
@@ -146,10 +148,12 @@ class PatchEditor private constructor(
 
     val allSourcesOff: Boolean get() = sources.isNotEmpty() && sources.none { it.used }
 
-    /** What the settings of each source start from, for the sources whose settings the run writes. */
+    /** What the settings of each source in use start from, with the profiles of the hosts the run takes up. */
     val profileChoices: List<ProfileChoice> by lazy {
         val running = planned?.patches.orEmpty().filter { it.runs }.map { it.patch }.toSet()
-        hosts.filter { it.reference in running }.map { host -> ProfileChoice(host.spec.bundle, texts.of(host).profiles, profiles[host.spec.bundle]) }
+        sources.filter { it.used }.map { source ->
+            ProfileChoice(source.name, hosts.filter { it.spec.bundle == source.name && it.reference in running }.flatMap { texts.of(it).profiles }, profiles[source.name])
+        }
     }
 
     /** The choice without entries that name no patch here, such as those of sources the app leaves out, which a run fails on. */
