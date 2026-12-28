@@ -7,7 +7,6 @@
     <string name="save">Simpan</string>
     <string name="remove">Hapus</string>
     <string name="try_again">Coba lagi</string>
-    <string name="more_options">Opsi lainnya</string>
     <string name="close">Tutup</string>
     <string name="error_official_signer">Patch resmi ditandatangani dengan kunci yang tidak dikenal. Pasang ulang Reseam Manager dari reseam.app.</string>
     <string name="error_not_signed_by_publisher">%1$s tidak ditandatangani dengan kunci penerbitnya, jadi tidak ditambahkan.</string>
@@ -157,6 +156,9 @@
     <string name="selected">Dipilih</string>
     <string name="app_patches">Patch</string>
     <string name="app_file">APK</string>
+    <string name="app_presets">Preset</string>
+    <string name="presets_settings">Setelan</string>
+    <string name="profile_default_supporting">Setiap patch dimulai sesuai setelan pembuatnya</string>
     <string name="app_patched">Aplikasi yang di-patch</string>
     <string name="app_patched_mount">Di-patch untuk mount</string>
     <string name="app_patch">Patch</string>

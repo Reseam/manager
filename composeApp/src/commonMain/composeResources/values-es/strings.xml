@@ -7,7 +7,6 @@
     <string name="save">Guardar</string>
     <string name="remove">Quitar</string>
     <string name="try_again">Reintentar</string>
-    <string name="more_options">Más opciones</string>
     <string name="close">Cerrar</string>
     <string name="error_official_signer">Los parches oficiales están firmados con una clave desconocida. Reinstala Reseam Manager desde reseam.app.</string>
     <string name="error_not_signed_by_publisher">%1$s no está firmado con la clave de su autor, así que no se añadió.</string>
@@ -163,6 +162,9 @@
     <string name="selected">Seleccionados</string>
     <string name="app_patches">Parches</string>
     <string name="app_file">APK</string>
+    <string name="app_presets">Preajustes</string>
+    <string name="presets_settings">Ajustes</string>
+    <string name="profile_default_supporting">Cada parche empieza como lo dejó su autor</string>
     <string name="app_patched">App parcheada</string>
     <string name="app_patched_mount">Parcheada para montar</string>
     <string name="app_patch">Parchear</string>

@@ -7,7 +7,6 @@
     <string name="save">บันทึก</string>
     <string name="remove">นำออก</string>
     <string name="try_again">ลองอีกครั้ง</string>
-    <string name="more_options">ตัวเลือกเพิ่มเติม</string>
     <string name="close">ปิด</string>
     <string name="error_official_signer">แพตช์ทางการลงนามด้วยคีย์ที่ไม่รู้จัก ติดตั้ง Reseam Manager ใหม่จาก reseam.app</string>
     <string name="error_not_signed_by_publisher">%1$s ไม่ได้ลงนามด้วยคีย์ของผู้เผยแพร่ จึงไม่ได้เพิ่ม</string>
@@ -157,6 +156,9 @@
     <string name="selected">เลือกแล้ว</string>
     <string name="app_patches">แพตช์</string>
     <string name="app_file">APK</string>
+    <string name="app_presets">ค่าที่ตั้งไว้ล่วงหน้า</string>
+    <string name="presets_settings">การตั้งค่า</string>
+    <string name="profile_default_supporting">แต่ละแพตช์เริ่มต้นตามที่ผู้สร้างตั้งไว้</string>
     <string name="app_patched">แอปที่แพตช์แล้ว</string>
     <string name="app_patched_mount">แพตช์สำหรับการเมานต์แล้ว</string>
     <string name="app_patch">แพตช์</string>

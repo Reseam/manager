@@ -7,7 +7,6 @@
     <string name="save">सेव करें</string>
     <string name="remove">हटाएँ</string>
     <string name="try_again">फिर कोशिश करें</string>
-    <string name="more_options">और विकल्प</string>
     <string name="close">बंद करें</string>
     <string name="error_official_signer">आधिकारिक पैच किसी अनजान कुंजी से साइन किए गए हैं। Reseam Manager को reseam.app से दोबारा इंस्टॉल करें।</string>
     <string name="error_not_signed_by_publisher">%1$s पर उसके पब्लिशर की कुंजी से साइन नहीं है, इसलिए इसे जोड़ा नहीं गया।</string>
@@ -163,6 +162,9 @@
     <string name="selected">चुने गए</string>
     <string name="app_patches">पैच</string>
     <string name="app_file">APK</string>
+    <string name="app_presets">प्रीसेट</string>
+    <string name="presets_settings">सेटिंग</string>
+    <string name="profile_default_supporting">हर पैच वैसे ही शुरू होता है जैसा उसके लेखक ने सेट किया है</string>
     <string name="app_patched">पैच किया गया ऐप</string>
     <string name="app_patched_mount">माउंट के लिए पैच किया गया</string>
     <string name="app_patch">पैच करें</string>

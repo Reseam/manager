@@ -7,7 +7,6 @@
     <string name="save">ذخیره</string>
     <string name="remove">حذف</string>
     <string name="try_again">امتحان دوباره</string>
-    <string name="more_options">گزینه‌های بیشتر</string>
     <string name="close">بستن</string>
     <string name="error_official_signer">وصله‌های رسمی با کلید ناشناخته‌ای امضا شده‌اند. Reseam Manager را دوباره از reseam.app نصب کنید.</string>
     <string name="error_not_signed_by_publisher">%1$s با کلید ناشرش امضا نشده است، بنابراین اضافه نشد.</string>
@@ -163,6 +162,9 @@
     <string name="selected">انتخاب‌شده</string>
     <string name="app_patches">وصله‌ها</string>
     <string name="app_file">APK</string>
+    <string name="app_presets">پیش‌تنظیم‌ها</string>
+    <string name="presets_settings">تنظیمات</string>
+    <string name="profile_default_supporting">هر وصله همان‌طور که سازنده‌اش تنظیم کرده شروع می‌شود</string>
     <string name="app_patched">برنامهٔ وصله‌شده</string>
     <string name="app_patched_mount">وصله‌شده برای سوار کردن</string>
     <string name="app_patch">وصله کردن</string>

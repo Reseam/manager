@@ -7,7 +7,6 @@
     <string name="save">حفظ</string>
     <string name="remove">إزالة</string>
     <string name="try_again">إعادة المحاولة</string>
-    <string name="more_options">خيارات إضافية</string>
     <string name="close">إغلاق</string>
     <string name="error_official_signer">التعديلات الرسمية موقَّعة بمفتاح غير معروف. أعِد تثبيت Reseam Manager من reseam.app.</string>
     <string name="error_not_signed_by_publisher">لم تتم إضافة %1$s لأنه غير موقَّع بمفتاح ناشره.</string>
@@ -187,6 +186,9 @@
     <string name="selected">محدَّد</string>
     <string name="app_patches">التعديلات</string>
     <string name="app_file">APK</string>
+    <string name="app_presets">الإعدادات المسبقة</string>
+    <string name="presets_settings">الإعدادات</string>
+    <string name="profile_default_supporting">يبدأ كل تعديل كما ضبطه مؤلفه</string>
     <string name="app_patched">التطبيق المعدَّل</string>
     <string name="app_patched_mount">معدَّل للربط</string>
     <string name="app_patch">تعديل</string>

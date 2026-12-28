@@ -7,7 +7,6 @@
     <string name="save">Zapisz</string>
     <string name="remove">Usuń</string>
     <string name="try_again">Spróbuj ponownie</string>
-    <string name="more_options">Więcej opcji</string>
     <string name="close">Zamknij</string>
     <string name="error_official_signer">Oficjalne łatki są podpisane nieznanym kluczem. Zainstaluj ponownie Reseam Manager z reseam.app.</string>
     <string name="error_not_signed_by_publisher">%1$s nie jest podpisane kluczem wydawcy, więc nie zostało dodane.</string>
@@ -175,6 +174,9 @@
     <string name="selected">Wybrano</string>
     <string name="app_patches">Łatki</string>
     <string name="app_file">APK</string>
+    <string name="app_presets">Ustawienia wstępne</string>
+    <string name="presets_settings">Ustawienia</string>
+    <string name="profile_default_supporting">Każda łatka zaczyna tak, jak ustawił ją autor</string>
     <string name="app_patched">Załatana aplikacja</string>
     <string name="app_patched_mount">Załatana do montowania</string>
     <string name="app_patch">Załataj</string>

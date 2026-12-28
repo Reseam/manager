@@ -7,7 +7,6 @@
     <string name="save">Salvar</string>
     <string name="remove">Remover</string>
     <string name="try_again">Tentar de novo</string>
-    <string name="more_options">Mais opções</string>
     <string name="close">Fechar</string>
     <string name="error_official_signer">Os patches oficiais estão assinados com uma chave desconhecida. Reinstale o Reseam Manager pelo reseam.app.</string>
     <string name="error_not_signed_by_publisher">%1$s não está assinado com a chave de quem o publicou, por isso não foi adicionado.</string>
@@ -163,6 +162,9 @@
     <string name="selected">Selecionado</string>
     <string name="app_patches">Patches</string>
     <string name="app_file">APK</string>
+    <string name="app_presets">Predefinições</string>
+    <string name="presets_settings">Configurações</string>
+    <string name="profile_default_supporting">Cada patch começa como o autor definiu</string>
     <string name="app_patched">App com patches</string>
     <string name="app_patched_mount">Com patches para montagem</string>
     <string name="app_patch">Aplicar patches</string>

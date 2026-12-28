@@ -7,7 +7,6 @@
     <string name="save">保存</string>
     <string name="remove">削除</string>
     <string name="try_again">再試行</string>
-    <string name="more_options">その他のオプション</string>
     <string name="close">閉じる</string>
     <string name="error_official_signer">公式パッチが不明な鍵で署名されています。reseam.app から Reseam Manager を再インストールしてください。</string>
     <string name="error_not_signed_by_publisher">%1$s は公開者の鍵で署名されていないため、追加されませんでした。</string>
@@ -157,6 +156,9 @@
     <string name="selected">選択中</string>
     <string name="app_patches">パッチ</string>
     <string name="app_file">APK</string>
+    <string name="app_presets">プリセット</string>
+    <string name="presets_settings">設定</string>
+    <string name="profile_default_supporting">各パッチは作者が設定した状態で始まります</string>
     <string name="app_patched">パッチ適用済みアプリ</string>
     <string name="app_patched_mount">マウント用にパッチ適用済み</string>
     <string name="app_patch">パッチを適用</string>

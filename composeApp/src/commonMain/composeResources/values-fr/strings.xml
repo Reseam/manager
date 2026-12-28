@@ -7,7 +7,6 @@
     <string name="save">Enregistrer</string>
     <string name="remove">Retirer</string>
     <string name="try_again">Réessayer</string>
-    <string name="more_options">Plus d’options</string>
     <string name="close">Fermer</string>
     <string name="error_official_signer">Les patchs officiels sont signés avec une clé inconnue. Réinstallez Reseam Manager depuis reseam.app.</string>
     <string name="error_not_signed_by_publisher">%1$s n’est pas signé avec la clé de son éditeur et n’a donc pas été ajouté.</string>
@@ -163,6 +162,9 @@
     <string name="selected">Sélectionnés</string>
     <string name="app_patches">Patchs</string>
     <string name="app_file">APK</string>
+    <string name="app_presets">Préréglages</string>
+    <string name="presets_settings">Paramètres</string>
+    <string name="profile_default_supporting">Chaque patch démarre tel que son auteur l’a réglé</string>
     <string name="app_patched">Application patchée</string>
     <string name="app_patched_mount">Patchée pour le montage</string>
     <string name="app_patch">Patcher</string>

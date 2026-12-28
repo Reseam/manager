@@ -7,7 +7,6 @@
     <string name="save">Kaydet</string>
     <string name="remove">Kaldır</string>
     <string name="try_again">Yeniden dene</string>
-    <string name="more_options">Diğer seçenekler</string>
     <string name="close">Kapat</string>
     <string name="error_official_signer">Resmi yamalar bilinmeyen bir anahtarla imzalanmış. Reseam Manager'ı reseam.app adresinden yeniden yükleyin.</string>
     <string name="error_not_signed_by_publisher">%1$s yayıncısının anahtarıyla imzalanmadığı için eklenmedi.</string>
@@ -163,6 +162,9 @@
     <string name="selected">Seçildi</string>
     <string name="app_patches">Yamalar</string>
     <string name="app_file">APK</string>
+    <string name="app_presets">Ön ayarlar</string>
+    <string name="presets_settings">Ayarlar</string>
+    <string name="profile_default_supporting">Her yama, yazarının ayarladığı şekilde başlar</string>
     <string name="app_patched">Yamalanmış uygulama</string>
     <string name="app_patched_mount">Bağlama için yamalandı</string>
     <string name="app_patch">Yamala</string>

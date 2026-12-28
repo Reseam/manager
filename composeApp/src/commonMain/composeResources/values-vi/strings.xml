@@ -7,7 +7,6 @@
     <string name="save">Lưu</string>
     <string name="remove">Xóa</string>
     <string name="try_again">Thử lại</string>
-    <string name="more_options">Tùy chọn khác</string>
     <string name="close">Đóng</string>
     <string name="error_official_signer">Các bản vá chính thức được ký bằng một khóa không xác định. Hãy cài lại Reseam Manager từ reseam.app.</string>
     <string name="error_not_signed_by_publisher">%1$s không được ký bằng khóa của nhà phát hành nên chưa được thêm.</string>
@@ -157,6 +156,9 @@
     <string name="selected">Đã chọn</string>
     <string name="app_patches">Bản vá</string>
     <string name="app_file">APK</string>
+    <string name="app_presets">Thiết lập sẵn</string>
+    <string name="presets_settings">Cài đặt</string>
+    <string name="profile_default_supporting">Mỗi bản vá bắt đầu theo thiết lập của tác giả</string>
     <string name="app_patched">Ứng dụng đã vá</string>
     <string name="app_patched_mount">Đã vá để gắn</string>
     <string name="app_patch">Vá</string>

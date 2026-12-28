@@ -7,7 +7,6 @@
     <string name="save">Зберегти</string>
     <string name="remove">Видалити</string>
     <string name="try_again">Спробувати ще</string>
-    <string name="more_options">Інші параметри</string>
     <string name="close">Закрити</string>
     <string name="error_official_signer">Офіційні патчі підписано невідомим ключем. Перевстановіть Reseam Manager з reseam.app.</string>
     <string name="error_not_signed_by_publisher">%1$s не підписано ключем видавця, тому його не додано.</string>
@@ -175,6 +174,9 @@
     <string name="selected">Вибрано</string>
     <string name="app_patches">Патчі</string>
     <string name="app_file">APK</string>
+    <string name="app_presets">Пресети</string>
+    <string name="presets_settings">Налаштування</string>
+    <string name="profile_default_supporting">Кожен патч запускається так, як налаштував автор</string>
     <string name="app_patched">Пропатчений застосунок</string>
     <string name="app_patched_mount">Пропатчено для монтування</string>
     <string name="app_patch">Пропатчити</string>
