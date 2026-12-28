@@ -165,6 +165,8 @@
     <string name="app_presets">Ön ayarlar</string>
     <string name="presets_settings">Ayarlar</string>
     <string name="profile_default_supporting">Her yama, yazarının ayarladığı şekilde başlar</string>
+    <string name="profile_everything_on">Hepsi açık</string>
+    <string name="profile_everything_on_supporting">Her yama açık olarak başlar</string>
     <string name="app_patched">Yamalanmış uygulama</string>
     <string name="app_patched_mount">Bağlama için yamalandı</string>
     <string name="app_patch">Yamala</string>

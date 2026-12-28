@@ -159,6 +159,8 @@
     <string name="app_presets">Preset</string>
     <string name="presets_settings">Setelan</string>
     <string name="profile_default_supporting">Setiap patch dimulai sesuai setelan pembuatnya</string>
+    <string name="profile_everything_on">Semua aktif</string>
+    <string name="profile_everything_on_supporting">Setiap patch dimulai dalam keadaan aktif</string>
     <string name="app_patched">Aplikasi yang di-patch</string>
     <string name="app_patched_mount">Di-patch untuk mount</string>
     <string name="app_patch">Patch</string>

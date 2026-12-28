@@ -177,6 +177,8 @@
     <string name="app_presets">Ustawienia wstępne</string>
     <string name="presets_settings">Ustawienia</string>
     <string name="profile_default_supporting">Każda łatka zaczyna tak, jak ustawił ją autor</string>
+    <string name="profile_everything_on">Wszystko włączone</string>
+    <string name="profile_everything_on_supporting">Każda łatka zaczyna jako włączona</string>
     <string name="app_patched">Załatana aplikacja</string>
     <string name="app_patched_mount">Załatana do montowania</string>
     <string name="app_patch">Załataj</string>

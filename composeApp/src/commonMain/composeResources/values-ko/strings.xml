@@ -159,6 +159,8 @@
     <string name="app_presets">프리셋</string>
     <string name="presets_settings">설정</string>
     <string name="profile_default_supporting">각 패치는 제작자가 설정한 대로 시작합니다</string>
+    <string name="profile_everything_on">모두 켜기</string>
+    <string name="profile_everything_on_supporting">모든 패치가 켜진 상태로 시작합니다</string>
     <string name="app_patched">패치된 앱</string>
     <string name="app_patched_mount">마운트용으로 패치됨</string>
     <string name="app_patch">패치</string>

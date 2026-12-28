@@ -165,6 +165,8 @@
     <string name="app_presets">Voreinstellungen</string>
     <string name="presets_settings">Einstellungen</string>
     <string name="profile_default_supporting">Jeder Patch startet so, wie sein Autor ihn eingestellt hat</string>
+    <string name="profile_everything_on">Alles an</string>
+    <string name="profile_everything_on_supporting">Jeder Patch startet eingeschaltet</string>
     <string name="app_patched">Gepatchte App</string>
     <string name="app_patched_mount">Zum Mounten gepatcht</string>
     <string name="app_patch">Patchen</string>

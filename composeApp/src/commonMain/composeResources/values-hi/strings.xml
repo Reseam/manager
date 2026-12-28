@@ -165,6 +165,8 @@
     <string name="app_presets">प्रीसेट</string>
     <string name="presets_settings">सेटिंग</string>
     <string name="profile_default_supporting">हर पैच वैसे ही शुरू होता है जैसा उसके लेखक ने सेट किया है</string>
+    <string name="profile_everything_on">सब कुछ चालू</string>
+    <string name="profile_everything_on_supporting">हर पैच चालू रहकर शुरू होता है</string>
     <string name="app_patched">पैच किया गया ऐप</string>
     <string name="app_patched_mount">माउंट के लिए पैच किया गया</string>
     <string name="app_patch">पैच करें</string>

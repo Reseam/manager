@@ -165,6 +165,8 @@
     <string name="app_presets">پیش‌تنظیم‌ها</string>
     <string name="presets_settings">تنظیمات</string>
     <string name="profile_default_supporting">هر وصله همان‌طور که سازنده‌اش تنظیم کرده شروع می‌شود</string>
+    <string name="profile_everything_on">همه روشن</string>
+    <string name="profile_everything_on_supporting">همهٔ وصله‌ها روشن شروع می‌شوند</string>
     <string name="app_patched">برنامهٔ وصله‌شده</string>
     <string name="app_patched_mount">وصله‌شده برای سوار کردن</string>
     <string name="app_patch">وصله کردن</string>

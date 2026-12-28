@@ -159,6 +159,8 @@
     <string name="app_presets">預設組合</string>
     <string name="presets_settings">設定</string>
     <string name="profile_default_supporting">每個修補程式依作者的設定啟動</string>
+    <string name="profile_everything_on">全部開啟</string>
+    <string name="profile_everything_on_supporting">每個修補程式啟動時皆為開啟</string>
     <string name="app_patched">修補後的應用程式</string>
     <string name="app_patched_mount">已針對掛載修補</string>
     <string name="app_patch">修補</string>

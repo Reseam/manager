@@ -165,6 +165,8 @@
     <string name="app_presets">پری سیٹس</string>
     <string name="presets_settings">ترتیبات</string>
     <string name="profile_default_supporting">ہر پیچ ویسے شروع ہوتا ہے جیسے اس کے مصنف نے سیٹ کیا</string>
+    <string name="profile_everything_on">سب کچھ آن</string>
+    <string name="profile_everything_on_supporting">ہر پیچ آن حالت میں شروع ہوتا ہے</string>
     <string name="app_patched">پیچ شدہ ایپ</string>
     <string name="app_patched_mount">ماؤنٹ کرنے کے لیے پیچ شدہ</string>
     <string name="app_patch">پیچ کریں</string>

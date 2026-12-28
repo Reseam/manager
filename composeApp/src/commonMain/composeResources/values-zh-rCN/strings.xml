@@ -159,6 +159,8 @@
     <string name="app_presets">预设</string>
     <string name="presets_settings">设置</string>
     <string name="profile_default_supporting">每个补丁按作者的设置启动</string>
+    <string name="profile_everything_on">全部开启</string>
+    <string name="profile_everything_on_supporting">每个补丁启动时均为开启</string>
     <string name="app_patched">已打补丁的应用</string>
     <string name="app_patched_mount">已为挂载打补丁</string>
     <string name="app_patch">打补丁</string>

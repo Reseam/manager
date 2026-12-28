@@ -177,6 +177,8 @@
     <string name="app_presets">Пресеты</string>
     <string name="presets_settings">Настройки</string>
     <string name="profile_default_supporting">Каждый патч запускается так, как настроил автор</string>
+    <string name="profile_everything_on">Всё включено</string>
+    <string name="profile_everything_on_supporting">Все патчи запускаются включёнными</string>
     <string name="app_patched">Пропатченное приложение</string>
     <string name="app_patched_mount">Пропатчено для монтирования</string>
     <string name="app_patch">Пропатчить</string>

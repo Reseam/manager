@@ -165,6 +165,8 @@
     <string name="app_presets">Préréglages</string>
     <string name="presets_settings">Paramètres</string>
     <string name="profile_default_supporting">Chaque patch démarre tel que son auteur l’a réglé</string>
+    <string name="profile_everything_on">Tout activé</string>
+    <string name="profile_everything_on_supporting">Chaque patch démarre activé</string>
     <string name="app_patched">Application patchée</string>
     <string name="app_patched_mount">Patchée pour le montage</string>
     <string name="app_patch">Patcher</string>

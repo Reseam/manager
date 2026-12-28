@@ -159,6 +159,8 @@
     <string name="app_presets">Thiết lập sẵn</string>
     <string name="presets_settings">Cài đặt</string>
     <string name="profile_default_supporting">Mỗi bản vá bắt đầu theo thiết lập của tác giả</string>
+    <string name="profile_everything_on">Bật tất cả</string>
+    <string name="profile_everything_on_supporting">Mọi bản vá đều bắt đầu ở trạng thái bật</string>
     <string name="app_patched">Ứng dụng đã vá</string>
     <string name="app_patched_mount">Đã vá để gắn</string>
     <string name="app_patch">Vá</string>

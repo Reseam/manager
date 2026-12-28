@@ -189,6 +189,8 @@
     <string name="app_presets">الإعدادات المسبقة</string>
     <string name="presets_settings">الإعدادات</string>
     <string name="profile_default_supporting">يبدأ كل تعديل كما ضبطه مؤلفه</string>
+    <string name="profile_everything_on">تشغيل الكل</string>
+    <string name="profile_everything_on_supporting">يبدأ كل تعديل وهو مفعَّل</string>
     <string name="app_patched">التطبيق المعدَّل</string>
     <string name="app_patched_mount">معدَّل للربط</string>
     <string name="app_patch">تعديل</string>

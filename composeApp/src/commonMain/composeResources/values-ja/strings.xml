@@ -159,6 +159,8 @@
     <string name="app_presets">プリセット</string>
     <string name="presets_settings">設定</string>
     <string name="profile_default_supporting">各パッチは作者が設定した状態で始まります</string>
+    <string name="profile_everything_on">すべてオン</string>
+    <string name="profile_everything_on_supporting">すべてのパッチがオンの状態で始まります</string>
     <string name="app_patched">パッチ適用済みアプリ</string>
     <string name="app_patched_mount">マウント用にパッチ適用済み</string>
     <string name="app_patch">パッチを適用</string>
