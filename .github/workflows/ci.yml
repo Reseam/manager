@@ -27,6 +27,7 @@ jobs:
       GMSCORE_KEYSTORE_PASSWORD: ${{ secrets.GMSCORE_KEYSTORE_PASSWORD }}
       GMSCORE_KEY_ALIAS: ${{ secrets.GMSCORE_KEY_ALIAS }}
       GMSCORE_KEY_PASSWORD: ${{ secrets.GMSCORE_KEY_PASSWORD }}
+      DOKPLOY_WEBHOOK: ${{ secrets.DOKPLOY_WEBHOOK }}
     steps:
       - uses: actions/checkout@v7
         with:
